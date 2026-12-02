@@ -1,0 +1,82 @@
+/* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
+const CACHE_VERSION = 'japao2027-v1';
+const STATIC_CACHE = `${CACHE_VERSION}-static`;
+const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+const CACHEABLE_EXTERNAL_HOSTS = [
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'unpkg.com',
+  'upload.wikimedia.org'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(STATIC_CACHE)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys
+          .filter(k => k !== STATIC_CACHE && k !== RUNTIME_CACHE)
+          .map(k => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // 1. Same-origin navigations & app shell: Network-first with instant Cache fallback
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(STATIC_CACHE).then(cache => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true })
+            .then(cached => cached || caches.match('./index.html') || caches.match('./'))
+        )
+    );
+    return;
+  }
+
+  // 2. Cacheable static external assets (fonts, Leaflet, Wikimedia photos): Cache-first + background refresh
+  if (CACHEABLE_EXTERNAL_HOSTS.some(h => url.hostname === h || url.hostname.endsWith('.' + h))) {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        const net = fetch(req).then(res => {
+          if (res && (res.ok || res.type === 'opaque')) {
+            const copy = res.clone();
+            caches.open(RUNTIME_CACHE).then(cache => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => cached);
+        return cached || net;
+      })
+    );
+  }
+});

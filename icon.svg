@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161F29"/>
+      <stop offset="100%" stop-color="#0D131A"/>
+    </linearGradient>
+    <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EFE9"/>
+      <stop offset="46%" stop-color="#DDD6C8"/>
+      <stop offset="100%" stop-color="#283442"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="232" r="134" fill="#C44941"/>
+  <path d="M74 398 C142 356 206 244 234 202 L278 202 C306 244 370 356 438 398 Z" fill="url(#fuji)"/>
+  <path d="M234 202 L278 202 L298 242 L274 230 L256 246 L238 230 L214 242 Z" fill="#F2EFE9"/>
+  <path d="M98 424 Q138 408 178 424 T258 424 T338 424 T418 424" fill="none" stroke="#D4A359" stroke-width="10" stroke-linecap="round" opacity="0.88"/>
+</svg>

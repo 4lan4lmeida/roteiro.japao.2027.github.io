@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Japão 2027",
+  "short_name": "Japão 2027",
+  "description": "Guia de viagem offline-first para 21 dias no Japão (Tóquio, Quioto, Osaka, Nara e Hiroshima).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "background_color": "#0D131A",
+  "theme_color": "#0D131A",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
