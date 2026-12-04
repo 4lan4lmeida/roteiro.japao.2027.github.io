@@ -5385,6 +5385,37 @@ html[data-theme="washi"] .board-time-row .plat-box .jr-capsule {
   grid-template-columns: 1fr 1fr auto;
   gap: 6px;
 }
+
+/* ===== Sistema Inteligente de Refeições (Horário, GPS & Preço) ===== */
+.sm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px; }
+.sm-head-lbl { font: 700 12px/1.2 var(--font-sans); color: var(--text2); }
+.sm-gps-btn {
+  background: var(--info-bg); color: var(--info-ink); border: 1px solid var(--info-border);
+  border-radius: 999px; padding: 4px 10px; font: 700 11px/1.1 var(--font-sans); cursor: pointer; white-space: nowrap;
+}
+.sm-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.sm-chip {
+  flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--line); color: var(--text2);
+  border-radius: 999px; padding: 4px 10px; font: 700 11px/1.2 var(--font-sans); cursor: pointer;
+}
+.sm-chip.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); }
+.sm-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.sm-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.sm-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.sm-name { font: 700 13px/1.25 var(--font-sans); color: var(--text); }
+.sm-badges { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.sm-pill {
+  font: 700 10px/1 var(--font-mono); padding: 3px 6px; border-radius: 6px;
+  background: var(--surface-2); color: var(--text2); border: 1px solid var(--line); white-space: nowrap;
+}
+.sm-pill.near { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.sm-pill.p1 { color: var(--ok); }
+.sm-pill.p2 { color: var(--warn); }
+.sm-pill.p3 { color: #FFB4AE; }
+.sm-desc { font: 400 12px/1.35 var(--font-sans); color: var(--text3); }
 </style>
 </head>
 <body>
@@ -8774,6 +8805,89 @@ function renderHoje() {
   ${(ml.horario || ml.pagamento) ? `<div class="meal-rich-meta">${ml.horario ? `<span class="meal-meta-tag">${esc(ml.horario)}</span>` : ''}${ml.pagamento ? `<span class="meal-meta-tag">${esc(ml.pagamento)}</span>` : ''}</div>` : ''}
  </div>`).join('');
  $('hoje-meals-count').textContent = `${mealsArr.length} sugestões`;
+ {
+  const SPOT_META = {
+   'Yakiniku Like': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.691, lng:139.701},
+   'Yakiniku Jumbo': {c:'Tóquio', p:3, t:['jantar'], lat:35.708, lng:139.760},
+   'Yakiniku M': {c:'Osaka', p:3, t:['jantar'], lat:34.668, lng:135.502},
+   'Maisen': {c:'Tóquio', p:2, t:['almoco','jantar'], lat:35.667, lng:139.712},
+   'Katsukura': {c:'Quioto', p:2, t:['almoco','jantar'], lat:35.009, lng:135.768},
+   'Kushikatsu Daruma': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.652, lng:135.506},
+   'Kaneko Hannosuke': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.685, lng:139.774},
+   'Shin Udon': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.686, lng:139.698},
+   'CoCo Ichibanya': {c:'Todos', p:1, t:['almoco','jantar'], lat:35.693, lng:139.701},
+   'Fuunji': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.686, lng:139.698},
+   'Ramen Sen no Kaze': {c:'Quioto', p:1, t:['almoco','jantar'], lat:35.005, lng:135.767},
+   'Uobei': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.659, lng:139.699},
+   'Sushiro': {c:'Todos', p:1, t:['almoco','jantar'], lat:35.693, lng:139.703},
+   'Takoyaki Wanaka': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.665, lng:135.504},
+   'Kukuru': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.669, lng:135.502},
+   'Mizuno': {c:'Osaka', p:2, t:['almoco','jantar'], lat:34.668, lng:135.502},
+   'Chibo': {c:'Osaka', p:2, t:['almoco','jantar'], lat:34.669, lng:135.503},
+   'Mitchan': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.394, lng:132.463},
+   'Ichiran': {c:'Tóquio', p:1, t:['manha','almoco','jantar'], lat:35.691, lng:139.703},
+   'Omoide Yokocho': {c:'Tóquio', p:2, t:['jantar'], lat:35.693, lng:139.699},
+   'Tsukiji': {c:'Tóquio', p:2, t:['manha','almoco'], lat:35.665, lng:139.770},
+   'Gyukatsu Motomura': {c:'Tóquio', p:2, t:['almoco','jantar'], lat:35.691, lng:139.702},
+   'Nishiki': {c:'Quioto', p:1, t:['manha','almoco'], lat:35.005, lng:135.765},
+   'Pontocho': {c:'Quioto', p:3, t:['jantar'], lat:35.006, lng:135.771},
+   'Dotonbori': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.669, lng:135.501},
+   'Kuromon': {c:'Osaka', p:2, t:['manha','almoco'], lat:34.665, lng:135.507},
+   'Okonomimura': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.391, lng:132.462}
+  };
+  const haversineKm = (a1, o1, a2, o2) => {
+   const R = 6371, dLat = (a2 - a1) * Math.PI / 180, dLon = (o2 - o1) * Math.PI / 180;
+   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a1 * Math.PI / 180) * Math.cos(a2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+   return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  };
+  const getMeta = g => {
+   for (const [k, v] of Object.entries(SPOT_META)) {
+    if (g.nome.includes(k)) return v;
+   }
+   return {c: d.base, p: 2, t: ['almoco', 'jantar'], lat: (RT_COORD[d.base] || [35.69, 139.70])[0], lng: (RT_COORD[d.base] || [35.69, 139.70])[1]};
+  };
+  window.__mealPriceF = window.__mealPriceF || 0;
+  const paintSmartMeals = () => {
+   const ml = $('meal-list');
+   if (!ml) return;
+   let box = $('smart-meals-box');
+   if (!box) { box = document.createElement('div'); box.id = 'smart-meals-box'; ml.appendChild(box); }
+   const jstH = getTokyoNow().hour;
+   const curTurn = jstH < 11 ? 'manha' : jstH < 16 ? 'almoco' : 'jantar';
+   const turnLbl = curTurn === 'manha' ? 'Manhã' : curTurn === 'almoco' ? 'Almoço' : 'Jantar';
+   const refGeo = window.__userGeo || {lat: (RT_COORD[d.base] || [35.69, 139.70])[0], lng: (RT_COORD[d.base] || [35.69, 139.70])[1], isGps: false};
+   const pf = window.__mealPriceF || 0;
+   const items = (GUIAS.gastronomia || []).map(g => {
+    const mt = getMeta(g);
+    const sameCity = mt.c === d.base || mt.c === 'Todos';
+    const dist = haversineKm(refGeo.lat, refGeo.lng, mt.lat, mt.lng);
+    const turnMatch = mt.t.includes(curTurn);
+    return {g, mt, sameCity, dist, turnMatch};
+   }).filter(x => (x.sameCity || refGeo.isGps) && (pf === 0 || x.mt.p === pf))
+    .sort((a, b) => (b.turnMatch - a.turnMatch) || (a.dist - b.dist))
+    .slice(0, 6);
+   const pLbl = p => p === 1 ? '¥ Barato' : p === 2 ? '¥¥ Médio' : '¥¥¥ Especial';
+   const dLbl = km => km < 1 ? ('Perto · ' + Math.round(km * 1000) + 'm') : km < 3 ? ('Perto · ' + km.toFixed(1) + ' km') : (km < 25 ? (km.toFixed(1) + ' km') : 'Outra área');
+   box.innerHTML = '<div class="sm-head"><span class="sm-head-lbl">Opções p/ ' + turnLbl + ' · ' + esc(d.base) + (refGeo.isGps ? ' (GPS)' : '') + '</span><button type="button" class="sm-gps-btn" id="btn-sm-gps">' + (refGeo.isGps ? '📍 GPS ativo' : '📍 Perto de mim') + '</button></div>'
+    + '<div class="sm-chips">'
+    + [0, 1, 2, 3].map(v => '<button type="button" class="sm-chip ' + (pf === v ? 'active' : '') + '" data-sm-p="' + v + '">' + (v === 0 ? 'Todos' : pLbl(v)) + '</button>').join('')
+    + '</div><div class="sm-list">'
+    + (items.length ? items.map(x => '<div class="sm-card"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist) + '</span></div></div><div class="sm-desc">' + esc(x.g.desc) + '</div><a class="ext-link-btn" style="margin-top:2px;align-self:flex-start" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Abrir Maps</a></div>').join('') : '<div class="sm-desc">Nenhuma opção nessa faixa de preço nesta cidade.</div>')
+    + '</div>';
+   box.querySelectorAll('[data-sm-p]').forEach(b => { b.onclick = () => { window.__mealPriceF = Number(b.dataset.smP); paintSmartMeals(); }; });
+   const gb = $('btn-sm-gps');
+   if (gb) gb.onclick = () => {
+    if (!navigator.geolocation) { showToast('GPS não disponível neste navegador'); return; }
+    gb.textContent = 'Buscando GPS…';
+    navigator.geolocation.getCurrentPosition(pos => {
+     window.__userGeo = {lat: pos.coords.latitude, lng: pos.coords.longitude, isGps: true};
+     paintSmartMeals();
+     showToast('Restaurantes ordenados pela sua localização!');
+    }, () => { gb.textContent = '📍 Perto de mim'; showToast('Permita o GPS para ordenar por distância real'); }, {timeout: 7000});
+   };
+  };
+  paintSmartMeals();
+ }
  $('day-detail').classList.add('is-hidden');
  E.showDetail = false;
  $('ver-mais').setAttribute('aria-expanded', 'false');
