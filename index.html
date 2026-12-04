@@ -5643,7 +5643,7 @@ details.ck-bag-group[open] > summary.ckx-gt::after {
 
 #hoje-cron-acc .day-prog-wrap, #hoje-cron-acc .day-prog-head, #hoje-cron-acc .day-prog-bar, #hoje-cron-acc .hoje-sec-head { display: none !important; }
 #hoje-cron-acc .hoje-acc-body { padding-top: 8px !important; }
-</style>
+details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-items:center}</style>
 </head>
 <body>
 
@@ -9892,9 +9892,13 @@ function renderCK() {
   const isMao = x => !isRes(x) && String(x.c.momento || '').includes('embarque');
   window.__ckOpenGrp = window.__ckOpenGrp || {0: true};
    const grp = (t, arr, gi) => arr.length ? `<details class="ck-bag-group" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span>${t}</span><span class="mono" style="margin-left:auto">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
-  html = grp('Etapa 1 · Reservas & Prazos', ix.filter(isRes), 0)
-   + grp('Etapa 2 · Mala de bordo', ix.filter(isMao), 1)
-   + grp('Etapa 3 · Mala despachada', ix.filter(x => !isRes(x) && !isMao(x)), 2);
+  const icoMao = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--info-bg);color:var(--info-ink);margin-right:8px;flex-shrink:0">' + svgIcon('bag', 'ui-ico-sm') + '</span>';
+   const icoDesp = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--ok-bg);color:var(--ok);margin-right:8px;flex-shrink:0">' + svgIcon('box', 'ui-ico-sm') + '</span>';
+   const icoRes = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-right:8px;flex-shrink:0">' + svgIcon('ticket', 'ui-ico-sm') + '</span>';
+   const resArr = ix.filter(isRes), maoArr = ix.filter(isMao), despArr = ix.filter(x => !isRes(x) && !isMao(x));
+   html = (resArr.length ? grp(icoRes + 'Etapa 1 · Reservas & Prazos', resArr, 0) : '')
+    + grp(icoMao + (resArr.length ? 'Etapa 2' : 'Etapa 1') + ' · Mala de bordo', maoArr, resArr.length ? 1 : 0)
+    + grp(icoDesp + (resArr.length ? 'Etapa 3' : 'Etapa 2') + ' · Mala despachada', despArr, resArr.length ? 2 : 1);
  } else {
   html = fil.map((c, i) => card(c, i)).join('');
  }
