@@ -5483,6 +5483,38 @@ html[data-theme="washi"] #s-gastos #gastos-hero {
   border-radius: 18px !important;
   padding: 14px 16px !important;
 }
+
+/* ===== Passo a Passo Numerado (Roteiro & Hoje) ===== */
+.step-by-step {
+  list-style: none;
+  counter-reset: sbs;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 0;
+}
+.step-by-step li {
+  counter-increment: sbs;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 400 13px/1.42 var(--font-sans);
+  color: var(--text2);
+}
+.step-by-step li::before {
+  content: counter(sbs);
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font: 700 10.5px/19px var(--font-mono);
+  text-align: center;
+}
 </style>
 </head>
 <body>
@@ -8707,7 +8739,7 @@ function renderHoje() {
    </div>
    <div class="board-dest-block">
     <h3 class="board-act-title">${esc(nc.a)}</h3>
-    ${nc.como ? `<p class="board-act-sub">${esc(nc.como)}</p>` : ''}
+    ${nc.como ? `<div class="board-act-sub">${formatStepByStep(nc.como)}</div>` : ''}
    </div>
    <div class="board-actions-triple">
     <button type="button" class="btn-board primary" id="btn-complete-next-now" data-nkey="${nKey}">
@@ -9061,6 +9093,16 @@ function rtMin(txt, turno) {
  return 99999;
 }
 
+function formatStepByStep(txt) {
+ const raw = String(txt || '').trim();
+ if (!raw) return '<p>Siga a orientação desta etapa.</p>';
+ const parts = raw
+  .split(/(?<=[.!?])\s+|\s*;\s+/)
+  .map(s => s.trim().replace(/^\d+[.)]\s*/, ''))
+  .filter(s => s.length > 2);
+ if (parts.length <= 1) return '<p>' + esc(raw) + '</p>';
+ return '<ol class="step-by-step">' + parts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
+}
 function rtTimeline(d) {
  const it = [];
  (d.cron || []).forEach((c, i) => it.push({m: rtMin(c.h), o: i, k: 'c', c}));
@@ -9072,7 +9114,7 @@ function rtTimeline(d) {
    return `<div class="rt-tl-it meal"><div class="rt-dot">${svgIcon('meal', 'ui-ico-sm')}</div><div class="rt-tl-c"><div class="rt-tl-top"><span class="rt-time">${esc(c.horario || '')}</span><span class="rt-tag">${esc(c.turno)}</span></div><h5>${esc(c.local)}</h5><p>${esc(c.detalhe)}</p><div class="rt-tl-ft">${c.pagamento ? `<span class="rt-pill">${esc(c.pagamento)}</span>` : ''}${c.url ? `<a class="rt-map" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Mapa</span></a>` : ''}</div></div></div>`;
   }
   const tr = /trem|metr|jr |linha|line|ônibus|onibus|shinkansen|skyliner|n'ex/i.test(c.a);
-  return `<div class="rt-tl-it"><div class="rt-dot">${svgIcon(tr ? 'train' : 'ticket', 'ui-ico-sm')}</div><div class="rt-tl-c"><div class="rt-tl-top"><span class="rt-time">${esc(c.h)}</span></div><h5>${esc(c.a)}</h5><details class="rt-step-how"><summary>Como fazer</summary><p>${esc(c.como || 'Siga a orientação desta etapa.')}</p></details><div class="rt-step-place"><div><span>PONTO NO MAPA</span><b>${esc(c.mapNome || 'Local indicado')}</b></div>${c.mapUrl ? `<a class="rt-map" href="${esc(c.mapUrl)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir mapa</span></a>` : ''}</div></div></div>`;
+  return `<div class="rt-tl-it"><div class="rt-dot">${svgIcon(tr ? 'train' : 'ticket', 'ui-ico-sm')}</div><div class="rt-tl-c"><div class="rt-tl-top"><span class="rt-time">${esc(c.h)}</span></div><h5>${esc(c.a)}</h5><details class="rt-step-how" open><summary>Passo a passo</summary>${formatStepByStep(c.como)}</details><div class="rt-step-place"><div><span>PONTO NO MAPA</span><b>${esc(c.mapNome || 'Local indicado')}</b></div>${c.mapUrl ? `<a class="rt-map" href="${esc(c.mapUrl)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir mapa</span></a>` : ''}</div></div></div>`;
  }).join('');
 }
 
