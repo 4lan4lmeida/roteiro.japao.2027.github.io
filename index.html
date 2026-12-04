@@ -5515,6 +5515,25 @@ html[data-theme="washi"] #s-gastos #gastos-hero {
   font: 700 10.5px/19px var(--font-mono);
   text-align: center;
 }
+
+/* ===== Alinhamento Simétrico no Painel Hoje ===== */
+.st-weather { justify-content: center !important; }
+.st-effort:has(.st-daytype-pill:empty) { justify-content: center !important; }
+.board-time-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.board-time-row .board-clock-col:first-child { order: 1; }
+.board-time-row .plat-box {
+  order: 2;
+  margin-top: 0 !important;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.board-time-row .board-clock-col:nth-child(2) { order: 3; }
 </style>
 </head>
 <body>
