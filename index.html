@@ -5687,6 +5687,39 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
 #hoje-rail-acc[open] > .hoje-acc-body {
   padding: 14px 16px calc(104px + var(--safe-bot)) !important;
 }
+
+/* ===== Hoje: Sem Ficha Completa, Ajustes & Alerta limpo, Refeições com Escolha ===== */
+#s-hoje #ver-mais, #s-hoje #day-detail { display: none !important; }
+#hoje-planb-acc .smart-alert-stack { display: flex; flex-direction: column; gap: 8px; }
+#hoje-planb-acc .smart-alert-card, #hoje-planb-acc .card {
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+}
+.sm-turn-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 8px; }
+.sm-turn-btn {
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--text2);
+  border-radius: 10px; padding: 7px 6px; font: 700 11.5px/1.1 var(--font-sans); cursor: pointer;
+}
+.sm-turn-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); }
+.sm-ctx-strip {
+  font: 600 11.5px/1.3 var(--font-sans); color: var(--info-ink);
+  background: var(--info-bg); border: 1px solid var(--info-border);
+  border-radius: 10px; padding: 7px 10px; margin-bottom: 8px;
+}
+.sm-card.picked {
+  border-color: var(--ok-border) !important;
+  background: var(--ok-bg) !important;
+}
+.sm-actions { display: flex; gap: 6px; margin-top: 4px; align-items: center; }
+.sm-pick-btn {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--line-strong);
+  border-radius: 8px; padding: 5px 10px; font: 700 11px/1.1 var(--font-sans); cursor: pointer;
+}
+.sm-pick-btn.picked {
+  background: var(--ok); color: #0B120E; border-color: var(--ok);
+}
 </style>
 </head>
 <body>
@@ -5805,7 +5838,7 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-            <span>Refeições &amp; Ficha Completa</span>
+            <span>Refeições do Dia</span>
           </span>
           <span class="hoje-sum-right"><span class="sub-tag" id="hoje-meals-count">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
@@ -9124,7 +9157,18 @@ function renderHoje() {
    let box = $('smart-meals-box');
    if (!box) { box = document.createElement('div'); box.id = 'smart-meals-box'; ml.appendChild(box); }
    const jstH = getTokyoNow().hour;
-   const curTurn = jstH < 11 ? 'manha' : jstH < 16 ? 'almoco' : 'jantar';
+   const defaultTurn = jstH < 11 ? 'manha' : jstH < 16 ? 'almoco' : 'jantar';
+   if (!window.__mealTurn) window.__mealTurn = defaultTurn;
+   const curTurn = window.__mealTurn;
+   const targetH = curTurn === 'manha' ? 9 : curTurn === 'almoco' ? 13 : 19;
+   const nearStep = (d.cron || []).reduce((best, c) => {
+    const ch = parseInt(String(c.h || '12').split(':')[0], 10) || 12;
+    const diff = Math.abs(ch - targetH);
+    return (!best || diff < best.diff) ? {c, diff} : best;
+   }, null)?.c;
+   const pickKey = d.dia + '-' + curTurn;
+   if (!E.mealPick) E.mealPick = {};
+   const pickedName = E.mealPick[pickKey] || '';
    const turnLbl = curTurn === 'manha' ? 'Manhã' : curTurn === 'almoco' ? 'Almoço' : 'Jantar';
    const refGeo = window.__userGeo || {lat: (RT_COORD[d.base] || [35.69, 139.70])[0], lng: (RT_COORD[d.base] || [35.69, 139.70])[1], isGps: false};
    const pf = window.__mealPriceF || 0;
@@ -9139,12 +9183,21 @@ function renderHoje() {
     .slice(0, 6);
    const pLbl = p => p === 1 ? '¥ Barato' : p === 2 ? '¥¥ Médio' : '¥¥¥ Especial';
    const dLbl = km => km < 1 ? ('Perto · ' + Math.round(km * 1000) + 'm') : km < 3 ? ('Perto · ' + km.toFixed(1) + ' km') : (km < 25 ? (km.toFixed(1) + ' km') : 'Outra área');
-   box.innerHTML = '<div class="sm-head"><span class="sm-head-lbl">Opções p/ ' + turnLbl + ' · ' + esc(d.base) + (refGeo.isGps ? ' (GPS)' : '') + '</span><button type="button" class="sm-gps-btn" id="btn-sm-gps">' + (refGeo.isGps ? '📍 GPS ativo' : '📍 Perto de mim') + '</button></div>'
+   box.innerHTML = '<div class="sm-turn-bar">'
+    + [['manha','Manhã'],['almoco','Almoço'],['jantar','Jantar']].map(([k,l]) => '<button type="button" class="sm-turn-btn ' + (curTurn === k ? 'active' : '') + '" data-sm-turn="' + k + '">' + l + (E.mealPick[d.dia + '-' + k] ? ' ✓' : '') + '</button>').join('')
+    + '</div>'
+    + (nearStep ? '<div class="sm-ctx-strip">Alinhado ao cronograma (' + esc(nearStep.h) + '): ' + esc(nearStep.mapNome || nearStep.a.split('(')[0].trim()) + ' · ' + esc(d.base) + '</div>' : '')
+    + '<div class="sm-head"><span class="sm-head-lbl">Opções p/ ' + turnLbl + (refGeo.isGps ? ' (GPS)' : '') + '</span><button type="button" class="sm-gps-btn" id="btn-sm-gps">' + (refGeo.isGps ? '📍 GPS ativo' : '📍 Perto de mim') + '</button></div>'
     + '<div class="sm-chips">'
     + [0, 1, 2, 3].map(v => '<button type="button" class="sm-chip ' + (pf === v ? 'active' : '') + '" data-sm-p="' + v + '">' + (v === 0 ? 'Todos' : pLbl(v)) + '</button>').join('')
     + '</div><div class="sm-list">'
-    + (items.length ? items.map(x => '<div class="sm-card"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist) + '</span></div></div><div class="sm-desc">' + esc(x.g.desc) + '</div><a class="ext-link-btn" style="margin-top:2px;align-self:flex-start" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Abrir Maps</a></div>').join('') : '<div class="sm-desc">Nenhuma opção nessa faixa de preço nesta cidade.</div>')
+    + (items.length ? items.map(x => {
+     const isPicked = pickedName === x.g.nome;
+     return '<div class="sm-card ' + (isPicked ? 'picked' : '') + '"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist) + '</span></div></div><div class="sm-desc">' + esc(x.g.desc) + '</div><div class="sm-actions"><button type="button" class="sm-pick-btn ' + (isPicked ? 'picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? '✓ Escolhido' : 'Escolher') + '</button><a class="ext-link-btn" style="margin:0" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a></div></div>';
+    }).join('') : '<div class="sm-desc">Nenhuma opção nessa faixa de preço nesta cidade.</div>')
     + '</div>';
+   box.querySelectorAll('[data-sm-turn]').forEach(b => { b.onclick = () => { window.__mealTurn = b.dataset.smTurn; paintSmartMeals(); }; });
+   box.querySelectorAll('[data-sm-pick]').forEach(b => { b.onclick = () => { const nm = b.dataset.smPick; E.mealPick[pickKey] = (E.mealPick[pickKey] === nm ? '' : nm); save(); paintSmartMeals(); showToast(E.mealPick[pickKey] ? ('Escolhido: ' + nm) : 'Escolha removida'); }; });
    box.querySelectorAll('[data-sm-p]').forEach(b => { b.onclick = () => { window.__mealPriceF = Number(b.dataset.smP); paintSmartMeals(); }; });
    const gb = $('btn-sm-gps');
    if (gb) gb.onclick = () => {
