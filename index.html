@@ -5197,6 +5197,101 @@ html[data-theme="washi"] .board-focus::before {
 .gx-seg-leg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font: 600 10.5px/1.2 var(--font-sans); color: var(--text3); }
 .gx-seg-leg span { display: inline-flex; align-items: center; gap: 4px; }
 .gx-seg-leg b { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+/* ===== Alma Japonesa: Paleta Viva por Cidade, Saudação JST & Eki Stamp ===== */
+html[data-city="Quioto"] {
+  --accent: #D4873B;
+  --accent-deep: #A66524;
+  --accent-soft: rgba(212, 135, 59, 0.16);
+  --accent-border: rgba(212, 135, 59, 0.44);
+}
+html[data-city="Osaka"] {
+  --accent: #4E7AE8;
+  --accent-deep: #3558B8;
+  --accent-soft: rgba(78, 122, 232, 0.16);
+  --accent-border: rgba(78, 122, 232, 0.44);
+}
+html[data-city="Voo"] {
+  --accent: #34D399;
+  --accent-deep: #1E9E6E;
+  --accent-soft: rgba(52, 211, 153, 0.15);
+  --accent-border: rgba(52, 211, 153, 0.42);
+}
+.jp-greet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 14px 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+html[data-theme="washi"] .jp-greet-bar {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(26, 25, 23, 0.09);
+}
+.jp-greet-txt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.jp-greet-jp {
+  font: 800 13px/1 var(--font-jp);
+  color: var(--text);
+  white-space: nowrap;
+}
+.jp-greet-sub {
+  font: 500 11px/1.2 var(--font-sans);
+  color: var(--text3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jp-washi-quick-btn {
+  flex-shrink: 0;
+  background: var(--washi-bg);
+  color: var(--washi-ink);
+  border: 1px solid rgba(26, 25, 23, 0.18);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: 700 11px/1.1 var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jp-washi-quick-btn:active { transform: scale(0.95); }
+@keyframes hankoStamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-18deg); }
+  65% { opacity: 1; transform: scale(0.92) rotate(-7deg); }
+  100% { opacity: 0.92; transform: scale(1) rotate(-9deg); }
+}
+.eki-stamp-seal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 6;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #C44941;
+  background: rgba(196, 73, 65, 0.14);
+  color: #E55A51;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  line-height: 1.05;
+  pointer-events: none;
+  animation: hankoStamp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow: inset 0 0 0 1px rgba(196, 73, 65, 0.35);
+}
+.eki-stamp-seal small { font-size: 9px; letter-spacing: 0.05em; }
+.eki-stamp-seal b { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -8320,6 +8415,9 @@ function answerTabiQuestion(rawQ) {
 }
 
 function renderHoje() {
+ const dCurCity = (DIAS[E.diaV - 1] || DIAS[0]).base;
+ document.documentElement.dataset.city = dCurCity;
+
  const d = DIAS[E.diaV - 1] || DIAS[0];
  const phase = getTripPhase();
  const todayDia = getDia();
@@ -8605,6 +8703,32 @@ function renderHoje() {
  const totalAlerts = alertCount + smartCardsCount + advice.filter(a => a.cls !== 'ok').length;
  if ($('hoje-planb-tag')) $('hoje-planb-tag').textContent = totalAlerts ? `${totalAlerts} alerta(s)` : 'Cortes & chuva';
  loadWx(d, false);
+ {
+  const jstH = getTokyoNow().hour;
+  const gr = jstH >= 5 && jstH < 12 ? ['おはよう', 'Ohayou · Bom dia'] : jstH >= 12 && jstH < 18 ? ['こんにちは', 'Konnichiwa · Boa tarde'] : ['こんばんは', 'Konbanwa · Boa noite'];
+  let gb = $('jp-greet-bar');
+  const sHoje = $('s-hoje');
+  if (sHoje && !gb) {
+   gb = document.createElement('div');
+   gb.id = 'jp-greet-bar';
+   gb.className = 'jp-greet-bar';
+   sHoje.insertBefore(gb, sHoje.firstChild);
+  }
+  if (gb) {
+   const hCur = HOTEIS.find(x => x.cidade === d.base) || HOTEIS[0];
+   gb.innerHTML = '<div class="jp-greet-txt"><span class="jp-greet-jp">' + gr[0] + '</span><span class="jp-greet-sub">' + gr[1] + ' · ' + esc(CITY_JP[d.base] || '日本') + '</span></div><button type="button" class="jp-washi-quick-btn" id="btn-washi-quick">Mostrar JP</button>';
+   const wb = $('btn-washi-quick');
+   if (wb) wb.onclick = () => openPhraseModal(hCur ? ('Táxi · ' + hCur.nome) : 'A conta, por favor', hCur ? (hCur.jpName + '\n' + hCur.jpAddr) : 'お会計をお願いします', hCur ? (hCur.cidade + ' · Mostre ao motorista') : 'Okaikei o onegaishimasu');
+  }
+  const allDoneToday = d.cron.length > 0 && d.cron.every((_, i) => E.cronCheck[d.dia + '-' + i]);
+  const bf = document.querySelector('#s-hoje .board-focus');
+  if (bf) {
+   bf.querySelector('.eki-stamp-seal')?.remove();
+   if (allDoneToday) {
+    bf.insertAdjacentHTML('beforeend', '<div class="eki-stamp-seal" aria-label="Dia concluído"><small>' + esc(CITY_JP[d.base] || '日本') + '</small><b>済</b></div>');
+   }
+  }
+ }
  const hjBg=$('hj-hero-bg');if(hjBg&&!wikiPhotoCache[d.dia]?.[0]?.src){const lm=WIKI_DAY_LANDMARK[d.dia];if(lm?.slugs?.[0]){fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+lm.slugs[0]).then(r=>r.ok?r.json():null).then(j=>{const u=j?.thumbnail?.source||j?.originalimage?.source;if(u){wikiPhotoCache[d.dia]=[{src:u,url:u,caption:lm.label||''}];const p=new Image();p.referrerPolicy='no-referrer';p.onload=()=>{const el=$('hj-hero-bg');if(el)el.src=u;};p.src=u;}}).catch(()=>{});}}
  tickJst();
  if (!window.__jst) window.__jst = setInterval(tickJst, 15000);
