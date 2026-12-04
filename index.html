@@ -6387,7 +6387,7 @@ const DIAS = [
   "rotaGuia": "Reserve ida e volta do ônibus expresso e confira o terminal Busta e os horários de retorno. Na estação Kawaguchiko, confirme a partida do ônibus antes de iniciar a trilha de Chureito."
  },
  {
-  "dia": 10, "base": "Quioto", "foco": "Shinkansen Tóquio → Quioto (fora do pico) + Check-in", "risco": "baixo", "tag": null,
+  "dia": 10, "base": "Quioto", "foco": "Shinkansen Tóquio → Quioto + teamLab Biovortex", "risco": "baixo", "tag": null,
   "hotel": "Sotetsu Fresa Inn Kyoto-Shijo Karasuma", "hotelEnd": "160 Dojisyacho, Shimogyo-ku, Kyoto 600-8421",
   "transporte": "JR Chuo Line (Shinjuku → Tokyo Station) + Tokaido Shinkansen (EX Hayatoku 21, fora do pico, ~2h15–2h35) → Metrô Karasuma Line até Shijo",
   "horarios": "Saída ~10:00 · Chegada Quioto ~12:30 · Check-in 14:00", "atrHorarios": "Gion / centro: livre",
@@ -6406,7 +6406,8 @@ const DIAS = [
    {"h": "12:30", "a": "Metrô Karasuma → Shijo + Check-in Sotetsu Fresa Inn + mala Takkyubin", "como": "Na Kyoto Station, pegue o Metrô Karasuma Line (2 paradas, ~4 min) até Shijo, use a Saída 24 ou 26 (elevador) e caminhe ~2 min até o Sotetsu Fresa Inn. Retire sua mala na recepção.", "mapNome": "Sotetsu Fresa Inn Kyoto-Shijo Karasuma", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Kyoto-Shijo+Karasuma+160+Dojisyacho+Kyoto"},
    {"h": "15:30", "a": "Passeio leve a pé por Gion / Shirakawa / Pontocho", "como": "A partir do hotel, caminhe ~15–20 min para leste pela Shijo-dori cruzando o rio Kamo até Gion (aproveite o fim de tarde antes do pôr do sol ~16:45).", "mapNome": "Gion (Quioto)", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gion+Higashiyama+Kyoto"},
    {"h": "19:00", "a": "Jantar em Quioto (Men-ya Inoichi ou Katsukura)", "como": "Ambos ficam a poucos minutos a pé do hotel no eixo Shijo/Kawaramachi/Sanjo. Para Men-ya Inoichi, passe antes para pegar senha se houver fila.", "mapNome": "Men-ya Inoichi (Ramen — Quioto)", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Men-ya+Inoichi+Kyoto"}
-  ],
+  ,
+   {"h": "17:00", "a": "teamLab Biovortex Kyoto (ingresso com horário marcado)", "como": "A ~7 min a pé da Kyoto Station (saída Hachijo East). Chegue 15 min antes com o QR code do ingresso salvo offline.", "mapNome": "teamLab Biovortex Kyoto", "mapUrl": "https://maps.google.com/?q=teamLab+Biovortex+Kyoto"}],
   "mapLinks": [
    {"nome": "Sotetsu Fresa Inn Kyoto-Shijo Karasuma", "url": "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Kyoto-Shijo+Karasuma+160+Dojisyacho+Kyoto"},
    {"nome": "Gion (Quioto)", "url": "https://www.google.com/maps/search/?api=1&query=Gion+Higashiyama+Kyoto"},
@@ -6959,6 +6960,7 @@ const guiasLoaded = true;
 function ensureGuiasLoaded() { return Promise.resolve(GUIAS); }
 
 const PRE_RESERVAS = [
+ {"key": "pre-teamlab-kyo", "dia": 10, "base": "Quioto", "item": "Ingresso teamLab Biovortex Kyoto (02/11 · 17:00)", "canal": "teamLab Oficial", "url": "https://www.teamlab.art/e/biovortex-kyoto/", "prazo": "1–2 meses antes (horário marcado)", "urgencia": "media"},
  {"key": "pre-voos", "dia": 0, "base": "Voos", "item": "Voos multi-city (GRU → NRT 24/10 · KIX → GRU 13/11)", "canal": "Google Flights / Cias Aéreas", "url": "https://www.google.com/travel/flights", "prazo": "330–360 dias antes (janela JÁ ABERTA — nov/dez 2026)", "urgencia": "critica"},
  {"key": "pre-hotel-tyo", "dia": 1, "base": "Tóquio", "item": "Hotel Gracery Shinjuku (9 noites · D1–D9)", "canal": "Site oficial / Booking (cancelamento grátis)", "url": "https://gracery.com/shinjuku/", "prazo": "6–9 meses antes (validar tarifa vs. teto + taxa municipal 3%)", "urgencia": "alta"},
  {"key": "pre-hotel-kyo", "dia": 10, "base": "Quioto", "item": "Sotetsu Fresa Inn Kyoto-Shijo Karasuma (6 noites · D10–D15)", "canal": "Site oficial / Booking + e-mail Takkyubin", "url": "https://sotetsu-hotels.com/en/fresa-inn/karasuma/", "prazo": "6–9 meses antes (confirmar recebimento da mala D8)", "urgencia": "alta"},
