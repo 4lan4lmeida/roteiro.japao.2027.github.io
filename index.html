@@ -10075,75 +10075,147 @@ document.addEventListener('DOMContentLoaded', () => {
 
  // Header controls
  $('btn-dados').onclick = () => openDados();
+ const GS_STOP = new Set(['o','a','os','as','de','do','da','dos','das','em','no','na','nos','nas','para','pra','com','por','um','uma','que','qual','quais','onde','como','quando','quanto','preciso','quero','fazer','ir','ver','tem','posso','meu','minha','sobre','e','ou','se','me','te','ja','vai','vou','esta','estao','dia','dias']);
+ const GS_SYN = {
+  comer: ['ramen','gastronomia','restaurante','almoco','jantar','mercado','ichiran','wagyu','sushi','refeicao'],
+  comida: ['ramen','gastronomia','restaurante','mercado','konbini','refeicao'],
+  restaurante: ['ramen','gastronomia','ichiran','gyukatsu','mercado','dotonbori','pontocho'],
+  trem: ['shinkansen','jr','metro','estacao','suica','pass','narita','skyliner','yamanote'],
+  metro: ['suica','estacao','jr','trem','saida','ic'],
+  passagem: ['shinkansen','smartex','pass','jr','ingresso','reserva'],
+  mala: ['takkyubin','bagagem','locker','despacho','yamato','peso','23kg'],
+  bagagem: ['takkyubin','mala','locker','despacho','yamato','shinkansen'],
+  dinheiro: ['iene','yen','saque','atm','suica','cartao','cambio','moeda','7-eleven'],
+  sacar: ['atm','saque','7-eleven','dinheiro','cartao','iene'],
+  comprar: ['compras','loja','sakazen','don quijote','tenis','roupa','tax-free','bic camera'],
+  roupa: ['sakazen','3l','5l','big','tall','uniqlo','compras'],
+  tenis: ['abc-mart','29','30','compras','nike','asics'],
+  parque: ['disney','disneyland','disneysea','usj','universal','nintendo','single rider','dpa'],
+  disney: ['disneyland','disneysea','fantasy springs','dpa','single rider','maihama'],
+  doente: ['hospital','119','seguro','emergencia','ambulancia','medico'],
+  medico: ['hospital','119','seguro','emergencia','st. luke'],
+  policia: ['110','emergencia','koban','passaporte','consulado'],
+  perdi: ['passaporte','koban','consulado','emergencia','contingencia'],
+  falar: ['frases','japones','sumimasen','obrigado','conta','alergia','banheiro'],
+  reserva: ['reservar','ingresso','prazo','smartex','disney','usj','hotel','shibuya sky'],
+  chuva: ['plano b','guarda-chuva','contingencia','coberto','shopping','museu'],
+  fuji: ['kawaguchiko','hakone','chureito','nuvens','webcam']
+ };
  const runGlobalSearch = raw => {
   const resEl = $('gs-results');
   if (!resEl) return;
-  const q = norm(raw || '').trim();
-  if (!q) {
-   resEl.innerHTML = '<div class="gs-item-sub" style="padding:8px 2px">Digite para buscar nos 21 dias, frases em japonês, restaurantes, hotéis e emergências.</div>';
+  const qFull = norm(raw || '').trim();
+  if (!qFull) {
+   resEl.innerHTML = '<div class="gs-item-sub" style="padding:8px 2px">Pergunte naturalmente (ex.: "onde comer ramen", "como enviar mala", "que horas ir na Disney", "tenho alergia") ou toque nos atalhos acima.</div>';
    return;
   }
-  const tokens = q.split(/\s+/).filter(Boolean);
-  const match = txt => { const n = norm(txt || ''); return tokens.every(t => n.includes(t)); };
-  const hits = [];
+  const rawTokens = qFull.split(/[^a-z0-9]+/).filter(Boolean);
+  const coreTokens = rawTokens.filter(t => t.length > 1 && !GS_STOP.has(t));
+  const tokens = coreTokens.length ? coreTokens : rawTokens;
+  const expanded = new Set(tokens);
+  for (const t of tokens) {
+   for (const [k, syns] of Object.entries(GS_SYN)) {
+    if (t === k || t.startsWith(k) || k.startsWith(t)) syns.forEach(s => expanded.add(s));
+   }
+  }
+  const expArr = [...expanded];
+  const scoreText = (title, body = '') => {
+   const nt = norm(title || ''), nb = norm(body || ''), all = nt + ' ' + nb;
+   let s = 0;
+   if (nt.includes(qFull)) s += 14;
+   else if (nb.includes(qFull)) s += 8;
+   let matchedCore = 0;
+   for (const t of tokens) {
+    if (nt.includes(t)) { s += 6; matchedCore++; }
+    else if (nb.includes(t)) { s += 3; matchedCore++; }
+   }
+   for (const syn of expArr) {
+    if (tokens.includes(syn)) continue;
+    if (nt.includes(syn)) s += 3;
+    else if (nb.includes(syn)) s += 1.5;
+   }
+   if (tokens.length > 1 && matchedCore === tokens.length) s += 6;
+   return s;
+  };
 
-  // 0. Resposta inteligente offline (ex-Perguntas integrado à Busca)
+  const scored = [];
+  const pushHit = (score, htmlStr) => { if (score >= 2.5) scored.push({score, html: htmlStr}); };
+
+  // 0. Resposta inteligente offline (ex-Perguntas integrado)
   try {
    if (typeof answerTabiQuestion === 'function') {
     answerTabiQuestion(raw);
     const ansEl = $('tabi-ask-ans');
-    if (ansEl && !ansEl.classList.contains('is-hidden') && ansEl.innerHTML.trim()) {
-     hits.push(`<div class="gs-item" style="border-color:var(--accent-border);background:var(--accent-soft);flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;width:100%;align-items:center"><span class="gs-item-title">Resposta rápida</span><span class="gs-cat-tag" style="color:var(--accent-ink);border-color:var(--accent-border)">Offline</span></div><div class="gs-item-sub" style="color:var(--text);font-size:13px">${ansEl.innerHTML}</div></div>`);
+    const ansTxt = ansEl ? ansEl.textContent.trim() : '';
+    const isGenericFallback = /não encontrei|consulte a aba|tente perguntar/i.test(ansTxt);
+    if (ansEl && !ansEl.classList.contains('is-hidden') && ansTxt && !isGenericFallback) {
+     scored.push({score: 100, html: '<div class="gs-item" style="border-color:var(--accent-border);background:var(--accent-soft);flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;width:100%;align-items:center"><span class="gs-item-title">Resposta rápida</span><span class="gs-cat-tag" style="color:var(--accent-ink);border-color:var(--accent-border)">Inteligente</span></div><div class="gs-item-sub" style="color:var(--text);font-size:13px">' + ansEl.innerHTML + '</div></div>'});
     }
    }
   } catch (_) {}
 
-  // 1. Dias do roteiro
+  // 1. Dias do roteiro (incluindo etapas, refeições, transporte, dicas e Plano B)
   for (const d of DIAS) {
-   const blob = `${d.foco} ${d.base} ${d.transporte} ${d.dica || ''} ${(d.cron || []).map(c => c.a).join(' ')}`;
-   if (match(blob)) {
-    hits.push(`<button type="button" class="gs-item" data-gs-dia="${d.dia}"><div><div class="gs-item-title">D${d.dia} · ${esc(d.foco)}</div><div class="gs-item-sub">${esc(d.base)} · ${formatDiaDate(d.dia)}</div></div><span class="gs-cat-tag">Roteiro</span></button>`);
-   }
+   const stepsBlob = (d.cron || []).map(c => c.h + ' ' + c.a + ' ' + (c.d || '')).join(' ');
+   const sc = scoreText('D' + d.dia + ' ' + d.foco + ' ' + d.base, (d.transporte || '') + ' ' + (d.dica || '') + ' ' + (d.refeicoes || '') + ' ' + (d.planoB || '') + ' ' + stepsBlob);
+   pushHit(sc, '<button type="button" class="gs-item" data-gs-dia="' + d.dia + '"><div><div class="gs-item-title">D' + d.dia + ' · ' + esc(d.foco) + '</div><div class="gs-item-sub">' + esc(d.base) + ' · ' + formatDiaDate(d.dia) + '</div></div><span class="gs-cat-tag">Roteiro</span></button>');
   }
   // 2. Hotéis
   for (const h of HOTEIS) {
-   if (match(`${h.nome} ${h.cidade} ${h.bairro || ''} ${h.endereco || ''} ${h.jp || ''}`)) {
-    hits.push(`<button type="button" class="gs-item" data-gs-hotel-jp="${esc(h.jp || h.endereco || h.nome)}" data-gs-hotel-name="${esc(h.nome)}"><div><div class="gs-item-title">${esc(h.nome)}</div><div class="gs-item-sub">${esc(h.cidade)} · Toque para copiar endereço JP</div></div><span class="gs-cat-tag">Hotel</span></button>`);
-   }
+   const sc = scoreText('Hotel ' + h.nome + ' ' + h.cidade, (h.bairro || '') + ' ' + (h.endereco || '') + ' ' + (h.jpName || '') + ' ' + (h.jpAddr || ''));
+   pushHit(sc, '<button type="button" class="gs-item" data-gs-hotel-jp="' + esc((h.jpName || '') + ' ' + (h.jpAddr || h.endereco || h.nome)) + '" data-gs-hotel-name="' + esc(h.nome) + '"><div><div class="gs-item-title">' + esc(h.nome) + '</div><div class="gs-item-sub">' + esc(h.cidade) + ' · Toque para copiar endereço JP</div></div><span class="gs-cat-tag">Hotel</span></button>');
   }
   // 3. Frases em japonês
   for (const fr of (GUIAS.frases_jp || [])) {
-   if (match(`${fr.pt} ${fr.jp} ${fr.romaji}`)) {
-    hits.push(`<button type="button" class="gs-item" data-gs-phrase-pt="${esc(fr.pt)}" data-gs-phrase-jp="${esc(fr.jp)}" data-gs-phrase-rm="${esc(fr.romaji)}"><div><div class="gs-item-title">${esc(fr.pt)}</div><div class="gs-item-sub">${esc(fr.jp)} · ${esc(fr.romaji)}</div></div><span class="gs-cat-tag">Frase JP</span></button>`);
-   }
+   const sc = scoreText(fr.pt, fr.jp + ' ' + fr.romaji + ' frase japones falar dizer');
+   pushHit(sc, '<button type="button" class="gs-item" data-gs-phrase-pt="' + esc(fr.pt) + '" data-gs-phrase-jp="' + esc(fr.jp) + '" data-gs-phrase-rm="' + esc(fr.romaji) + '"><div><div class="gs-item-title">' + esc(fr.pt) + '</div><div class="gs-item-sub">' + esc(fr.jp) + ' · ' + esc(fr.romaji) + '</div></div><span class="gs-cat-tag">Frase JP</span></button>');
   }
-  // 4. Gastronomia e Compras
+  // 4. Gastronomia & Lojas
   for (const g of [...(GUIAS.gastronomia || []), ...(GUIAS.lembrancinhas_eletronicos || [])]) {
-   if (match(`${g.nome} ${g.desc}`)) {
-    hits.push(`<a class="gs-item" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer"><div><div class="gs-item-title">${esc(g.nome)}</div><div class="gs-item-sub">${esc(g.desc)}</div></div><span class="gs-cat-tag">Maps</span></a>`);
-   }
+   const sc = scoreText(g.nome, g.desc + ' comida restaurante loja compras');
+   pushHit(sc, '<a class="gs-item" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"><div><div class="gs-item-title">' + esc(g.nome) + '</div><div class="gs-item-sub">' + esc(g.desc) + '</div></div><span class="gs-cat-tag">Maps</span></a>');
   }
-  // 5. Checklist
+  // 5. Pré-Reservas & Takkyubin
+  for (const r of PRE_RESERVAS) {
+   const sc = scoreText(r.item, r.base + ' ' + r.canal + ' ' + r.prazo + ' reserva ingresso');
+   pushHit(sc, '<a class="gs-item" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div><div class="gs-item-title">' + esc(r.item) + '</div><div class="gs-item-sub">' + esc(r.canal) + ' · ' + esc(r.prazo) + '</div></div><span class="gs-cat-tag">Reserva</span></a>');
+  }
+  for (const tk of TAKKYUBIN_CARDS) {
+   const sc = scoreText('Takkyubin ' + tk.dia + ' ' + tk.rota, tk.hotel + ' ' + tk.checkin + ' mala bagagem envio');
+   pushHit(sc, '<button type="button" class="gs-item" data-gs-phrase-pt="' + esc('Takkyubin · ' + tk.dia) + '" data-gs-phrase-jp="' + esc(tk.jp) + '" data-gs-phrase-rm="' + esc(tk.hotel + ' · ' + tk.checkin) + '"><div><div class="gs-item-title">Takkyubin · ' + esc(tk.dia) + ' (' + esc(tk.rota) + ')</div><div class="gs-item-sub">' + esc(tk.hotel) + ' · Toque para abrir cartão JP</div></div><span class="gs-cat-tag">Mala</span></button>');
+  }
+  // 6. Checklist
   for (const ck of getAllCK()) {
-   if (match(`${ck.t} ${ck.d || ''} ${ck.c || ''}`)) {
-    const done = Boolean(E.ck[ck.id]);
-    hits.push(`<button type="button" class="gs-item" data-gs-ck="1"><div><div class="gs-item-title">${done ? '✓ ' : ''}${esc(ck.t)}</div><div class="gs-item-sub">${esc(ck.d || ck.c || 'Checklist')}</div></div><span class="gs-cat-tag">Checklist</span></button>`);
-   }
+   const sc = scoreText(ck.t, (ck.d || '') + ' ' + (ck.c || '') + ' checklist mala levar');
+   const done = Boolean(E.ck[ck.id]);
+   pushHit(sc, '<button type="button" class="gs-item" data-gs-ck="1"><div><div class="gs-item-title">' + (done ? '✓ ' : '') + esc(ck.t) + '</div><div class="gs-item-sub">' + esc(ck.d || ck.c || 'Checklist') + '</div></div><span class="gs-cat-tag">Checklist</span></button>');
   }
-  // 6. Emergências e Guias
+  // 7. Emergências, Parques, Compras, Transporte, Bagagem, Tax-Free, Alfândega, Etiqueta, Contingência
   for (const em of (GUIAS.emergencias || [])) {
-   if (match(`${em.t} ${em.c} ${em.d}`)) {
-    hits.push(`<div class="gs-item"><div><div class="gs-item-title">${esc(em.t)} · ${esc(em.c)}</div><div class="gs-item-sub">${esc(em.d)}</div></div><span class="gs-cat-tag">SOS</span></div>`);
+   const sc = scoreText(em.t + ' ' + em.c, em.d + ' emergencia sos telefone ajuda');
+   pushHit(sc, '<div class="gs-item"><div><div class="gs-item-title">' + esc(em.t) + ' · ' + esc(em.c) + '</div><div class="gs-item-sub">' + esc(em.d) + '</div></div><span class="gs-cat-tag">SOS</span></div>');
+  }
+  const allGuides = [
+   ...(GUIAS.parques_vjw || []), ...(GUIAS.transporte_estacoes || []),
+   ...(GUIAS.regras_bagagem || []), ...(GUIAS.taxfree || []),
+   ...(GUIAS.alfandega_brasil || []), ...(GUIAS.valores_moeda_jp || []),
+   ...(GUIAS.etiqueta || []), ...(GUIAS.contingencia || [])
+  ];
+  for (const g of allGuides) {
+   const sc = scoreText(g.t, g.d);
+   pushHit(sc, '<div class="gs-item"><div><div class="gs-item-title">' + esc(g.t) + '</div><div class="gs-item-sub">' + esc(g.d) + '</div></div><span class="gs-cat-tag">Guia</span></div>');
+  }
+  for (const c of (GUIAS.compras || [])) {
+   for (const it of (c.itens || [])) {
+    const sc = scoreText(it.l + ' ' + c.cidade, it.d + ' compras loja');
+    pushHit(sc, '<div class="gs-item"><div><div class="gs-item-title">' + esc(it.l) + ' (' + esc(c.cidade) + ')</div><div class="gs-item-sub">' + esc(it.d) + '</div></div><span class="gs-cat-tag">Compras</span></div>');
    }
   }
-  for (const g of [...(GUIAS.transporte_estacoes || []), ...(GUIAS.etiqueta || []), ...(GUIAS.contingencia || [])]) {
-   if (match(`${g.t} ${g.d}`)) {
-    hits.push(`<div class="gs-item"><div><div class="gs-item-title">${esc(g.t)}</div><div class="gs-item-sub">${esc(g.d)}</div></div><span class="gs-cat-tag">Guia</span></div>`);
-   }
-  }
-  resEl.innerHTML = hits.length
-   ? hits.slice(0, 24).join('')
-   : '<div class="gs-item-sub" style="padding:8px 2px">Nenhum resultado encontrado para esta busca.</div>';
+
+  scored.sort((a, b) => b.score - a.score);
+  resEl.innerHTML = scored.length
+   ? scored.slice(0, 20).map(x => x.html).join('')
+   : '<div class="gs-item-sub" style="padding:8px 2px">Nenhum resultado encontrado. Tente palavras-chave como "ramen", "Disney", "mala", "Suica" ou "hotel".</div>';
  };
  const openGlobalSearch = () => {
   setModalOpen('global-search-modal', true);
