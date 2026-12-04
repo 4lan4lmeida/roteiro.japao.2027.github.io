@@ -10075,7 +10075,6 @@ function renderGuias() {
    </div>`;
   }).join('');
   blocks.push(maAcc('hotel', 'var(--warn)', 'Táxi JP<span class="noren-jp" aria-hidden="true">運転手</span>', `${HOTEIS.length} hotéis`, taxiBody, autoOpen));
-  blocks.push(maAcc('bag', 'var(--ok)', 'Takkyubin<span class="noren-jp" aria-hidden="true">宅急便</span>', `${TAKKYUBIN_CARDS.length} envios`, renderTakkyubinCardsHtml(), false));
   blocks.push(maAcc('shield', 'var(--text2)', 'Contingência', `${cont.length} dicas`, `<div class="inf-list">${cont.join('')}</div>`, false));
  }
 
@@ -10119,7 +10118,6 @@ function renderGuias() {
    <p>${esc(r.canal)} · Prazo: ${esc(r.prazo)}</p>
    ${r.url ? `<div style="margin-top:8px"><a class="ext-link-btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Acessar ${esc(r.canal)}</a></div>` : ''}
   </div>`).join('');
-  blocks.push(maAcc('ticket', 'var(--accent)', 'Reservas<span class="noren-jp" aria-hidden="true">予約</span>', `${pend.length} em aberto`, resBody, autoOpen));
  }
 
  if (show('transporte')) {
@@ -10129,7 +10127,6 @@ function renderGuias() {
    ['alert', 'Último Trem (Shuden · 00:30–00:50)', 'Trens param entre 23:30 e 00:50. Perdeu? Use o cartão Washi do hotel para táxi.'],
    ['train', 'Shinkansen & Passes (D10, D16–D20)', 'D10: SmartEX EX Hayatoku 21 (assentos E/D p/ Fuji). D16–D20: Kansai-Hiroshima Area Pass. Malas >160 cm exigem reserva de bagageiro.']
   ].map(x => card(...x));
-  blocks.push(maAcc('train', '#67D8FF', 'Transporte', 'JR / IC', `<div class="inf-list">${[...transpCards, ...td('train', GUIAS.transporte_estacoes)].join('')}</div>`, autoOpen));
   const backupBody = `<div class="ut-storage-card" style="margin:0;border:none;padding:0;background:transparent">
    <h4 style="margin:0 0 4px" class="mono">${totalSaved} itens salvos offline</h4>
    <p>Gastos, checklist, status de reservas e notas ficam gravados no dispositivo.</p>
@@ -10141,14 +10138,12 @@ function renderGuias() {
    </div>
    <button type="button" class="backup-btn" data-ut-action="factory-reset" style="margin-top:10px;width:100%;border-color:var(--bad-border);background:var(--bad-bg);color:#FF948D">↻ Zerar tudo (primeiro acesso)</button>
   </div>`;
-  blocks.push(maAcc('box', 'var(--text2)', 'Backup', `${totalSaved} itens`, backupBody, false));
  }
 
  if (show('guias')) {
   blocks.push(maAcc('bag', 'var(--ok)', 'Bagagem', `${bagIntl.length} regras`, `<div class="inf-list">${bagIntl.join('')}</div>`, autoOpen));
   blocks.push(maAcc('info', 'var(--info-ink)', 'Etiqueta', `${restNormas.length} itens`, `<div class="inf-list">${restNormas.join('')}<div class="reference-note"><b>Fonte oficial · Japan Customs</b><p>Reconfirme regras e pontos de atendimento antes de viajar.</p><a class="ext-link-btn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">Regras tax-free</a></div></div>`, false));
   blocks.push(maAcc('bag', 'var(--warn)', 'Compras', 'Tóquio / Osaka', GUIAS.compras.map(c => `<div class="acc-row"><b>${esc(c.cidade)}</b>${c.itens.map(i => `<p class="acc-item-p"><b>${esc(i.l)}:</b> ${esc(i.d)}</p>`).join('')}</div>`).join(''), false));
-  blocks.push(maAcc('ticket', 'var(--accent)', 'Parques', 'D3 / D5 / D17', row(GUIAS.parques_vjw || []), false));
   blocks.push(maAcc('meal', 'var(--ok)', 'Gastronomia', `${GUIAS.gastronomia.length} locais`, GUIAS.gastronomia.map(g => `<div class="acc-row"><b>${esc(g.nome)}</b><p class="acc-item-p">${esc(g.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
   blocks.push(maAcc('phone', '#67D8FF', 'Lojas', `${GUIAS.lembrancinhas_eletronicos.length} lojas`, GUIAS.lembrancinhas_eletronicos.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
   blocks.push(maAcc('bag', 'var(--text2)', 'Alfândega', 'US$ 1.000', row(GUIAS.alfandega_brasil || []), false));
