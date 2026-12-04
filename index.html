@@ -5292,6 +5292,65 @@ html[data-theme="washi"] .jp-greet-bar {
 }
 .eki-stamp-seal small { font-size: 9px; letter-spacing: 0.05em; }
 .eki-stamp-seal b { font-size: 16px; }
+
+/* ===== Polimento Final do Painel Hoje (Relógios, Placa JR, Capa & Respiro) ===== */
+.st-daytype-pill:empty { display: none !important; }
+.hj-hero-bg { opacity: 0.56 !important; }
+.board-focus::before {
+  background: linear-gradient(90deg, rgba(13, 19, 26, 0.86) 0%, rgba(13, 19, 26, 0.36) 52%, rgba(13, 19, 26, 0.82) 100%) !important;
+}
+.board-time-row {
+  padding: 10px 14px 8px !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+.board-clock-col:first-child {
+  align-items: flex-start !important;
+}
+.board-clock-col:first-child .board-clock {
+  font-size: 2.05rem !important;
+  letter-spacing: -0.02em;
+}
+.board-clock-col:nth-child(2) {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  border-radius: 12px;
+  padding: 5px 11px;
+  align-items: center !important;
+  justify-self: end;
+}
+.board-clock-col:nth-child(2) .board-clock.live-jst {
+  font-size: 1.15rem !important;
+  line-height: 1.15 !important;
+}
+.board-time-row .plat-box {
+  margin-top: 2px !important;
+}
+.board-time-row .plat-box .jr-capsule {
+  background: rgba(13, 19, 26, 0.72) !important;
+  color: var(--text) !important;
+  border-width: 1.5px !important;
+  padding: 4px 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+html[data-theme="washi"] .board-time-row .plat-box .jr-capsule {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: var(--washi-ink) !important;
+}
+.board-dest-block {
+  border-top: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding: 10px 12px !important;
+}
+.hj-bud-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 </style>
 </head>
 <body>
