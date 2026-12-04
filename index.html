@@ -5720,6 +5720,89 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
 .sm-pick-btn.picked {
   background: var(--ok); color: #0B120E; border-color: var(--ok);
 }
+
+/* ===== Hoje: Botões interativos (Estação, Cronograma, Refeições) + Voltar Passo + Gasto Enxuto ===== */
+.board-time-row .plat-box,
+.board-time-row .board-clock-col:first-child {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 6px 8px !important;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+.board-time-row .plat-box:active,
+.board-time-row .board-clock-col:first-child:active {
+  background: rgba(255, 255, 255, 0.09);
+  transform: scale(0.95);
+}
+.board-time-row .plat-box::after {
+  content: "Estação ›";
+  font: 700 8.5px/1 var(--font-mono);
+  color: var(--text3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+.board-time-row .board-clock-col:first-child::after {
+  content: "Cronograma ›";
+  font: 700 8.5px/1 var(--font-mono);
+  color: var(--text3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+#hoje-cron-acc[open], #hoje-meals-acc[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1040 !important;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--bg) !important;
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  animation: appOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#hoje-cron-acc[open].app-closing, #hoje-meals-acc[open].app-closing {
+  animation: appMinimize 0.21s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+#hoje-cron-acc[open] > summary, #hoje-meals-acc[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: calc(14px + var(--safe-top)) 16px 14px !important;
+  background: var(--hdr-bg) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+#hoje-cron-acc[open] > summary .hoje-acc-chev, #hoje-meals-acc[open] > summary .hoje-acc-chev { display: none !important; }
+#hoje-cron-acc[open] > .hoje-acc-body, #hoje-meals-acc[open] > .hoje-acc-body {
+  padding: 14px 16px calc(104px + var(--safe-bot)) !important;
+}
+.btn-undo-step {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line-strong);
+  color: var(--text2);
+  border-radius: 10px;
+  padding: 0 10px;
+  font: 700 12px/1 var(--font-sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-undo-step:active { transform: scale(0.94); }
+#hoje-quick-widgets .hj-bud-sub { display: none !important; }
+#hoje-quick-widgets .hj-bud-card {
+  padding: 12px 14px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #182230 0%, #111822 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
 </style>
 </head>
 <body>
@@ -8946,7 +9029,7 @@ function renderHoje() {
     <h3 class="board-act-title">${esc(nc.a)}</h3>
     ${nc.como ? `<div class="board-act-sub">${formatStepByStep(nc.como)}</div>` : ''}
    </div>
-   <div class="board-actions-triple">
+   <div class="board-actions-triple">${doneCount > 0 ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">↺</button>` : ''}
     <button type="button" class="btn-board primary" id="btn-complete-next-now" data-nkey="${nKey}">
      <span class="btn-board-ico">${svgIcon('check', 'ui-ico-sm')}</span><span>CONCLUIR</span>
     </button>
@@ -11387,7 +11470,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
  }, true);
  $('btn-app-close-fab').onclick = () => {
-  const openDet = $('info-guias')?.querySelector('details.hoje-extras-acc[open]') || ($('hoje-rail-acc')?.open ? $('hoje-rail-acc') : null);
+  const openDet = $('info-guias')?.querySelector('details.hoje-extras-acc[open]') || [$('hoje-rail-acc'), $('hoje-cron-acc'), $('hoje-meals-acc')].find(el => el && el.open) || null;
   if (openDet) closeOpenInfoApp(openDet);
   else $('btn-app-close-fab').classList.add('is-hidden');
  };
@@ -11407,6 +11490,39 @@ document.addEventListener('DOMContentLoaded', () => {
   if (rSum) {
    e.preventDefault();
    closeOpenInfoApp($('hoje-rail-acc'));
+  }
+ });
+
+ 
+ document.addEventListener('click', e => {
+  if (e.target.closest('#s-hoje .board-time-row .board-clock-col:first-child')) {
+   const ca = $('hoje-cron-acc');
+   if (ca) { ca.open = true; $('btn-app-close-fab')?.classList.remove('is-hidden'); }
+   return;
+  }
+  if (e.target.closest('#btn-hoje-open-meals')) {
+   const ma = $('hoje-meals-acc');
+   if (ma) { ma.open = true; $('btn-app-close-fab')?.classList.remove('is-hidden'); }
+   return;
+  }
+  const openHojeSum = e.target.closest('#hoje-cron-acc[open] > summary, #hoje-meals-acc[open] > summary');
+  if (openHojeSum) {
+   e.preventDefault();
+   closeOpenInfoApp(openHojeSum.parentElement);
+   return;
+  }
+  if (e.target.closest('#btn-undo-prev-step')) {
+   const d = DIAS[E.diaV - 1] || DIAS[0];
+   for (let i = (d.cron || []).length - 1; i >= 0; i--) {
+    const k = d.dia + '-' + i;
+    if (E.cronCheck[k]) {
+     delete E.cronCheck[k];
+     save();
+     renderHoje();
+     showToast('Etapa anterior reaberta');
+     break;
+    }
+   }
   }
  });
 
