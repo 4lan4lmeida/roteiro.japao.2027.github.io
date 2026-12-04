@@ -5534,7 +5534,49 @@ html[data-theme="washi"] #s-gastos #gastos-hero {
   justify-content: center;
 }
 .board-time-row .board-clock-col:nth-child(2) { order: 3; }
-#jp-greet-bar{display:none!important}.st-effort{justify-content:center!important}</style>
+#jp-greet-bar{display:none!important}.st-effort{justify-content:center!important}
+/* ===== Painel Hoje: 3 Colunas (Próxima | Agora JST | Metrô Empilhado) ===== */
+.board-time-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px 12px !important;
+}
+.board-time-row .board-clock-col:first-child {
+  order: 1 !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.board-time-row .board-clock-col:first-child .board-clock {
+  font-size: 1.55rem !important;
+}
+.board-time-row .board-clock-col:nth-child(2) {
+  order: 2 !important;
+  justify-self: center !important;
+  padding: 5px 8px !important;
+}
+.board-time-row .plat-box {
+  order: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 4px !important;
+  margin-top: 0 !important;
+}
+.board-time-row .plat-box .jr-capsule {
+  font-size: 10px !important;
+  line-height: 1.15 !important;
+  padding: 2px 6px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text2) !important;
+}
+</style>
 </head>
 <body>
 
