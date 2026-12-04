@@ -5351,6 +5351,40 @@ html[data-theme="washi"] .board-time-row .plat-box .jr-capsule {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ===== Polimento Roteiro Card, Checklist Compacto & Gastos Limpo ===== */
+.rt-day .rt-chips {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+}
+.rt-day .rt-chips > * {
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 6px 4px !important;
+  border-radius: 10px !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rt-day .rt-chips > :nth-child(n+4) { display: none !important; }
+#ck-crit .card, #ck-crit > div {
+  padding: 12px 14px !important;
+}
+#ck-crit .add-btn, #ck-crit button {
+  padding: 9px 14px !important;
+  font-size: 13px !important;
+}
+#ck-crit:not(:empty) + #ck-reservas-bridge {
+  display: none !important;
+}
+.gx-filters-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+}
 </style>
 </head>
 <body>
@@ -9310,6 +9344,7 @@ function renderGastos() {
  updateFXLabels();
  renderGruQuotaBox();
   const gxHost=$('gastos-hero')||$('s-gastos')?.querySelector('.card');if(gxHost){let sw=$('gx-seg-box');if(!sw){sw=document.createElement('div');sw.id='gx-seg-box';sw.className='gx-seg-wrap';gxHost.appendChild(sw);}const sc={alimentacao:'#D4A359',transporte:'#67D8FF',compras:'#A5B4FC',ingresso:'#C44941',hospedagem:'#34D399',outro:'#9AA5B1'};const byC={};let tot=0;for(const g of E.gastos){const v=Number(g.v||0);if(v>0){byC[g.c]=(byC[g.c]||0)+v;tot+=v;}}if(tot>0){const ents=Object.entries(byC).sort((a,b)=>b[1]-a[1]);sw.innerHTML='<div class="gx-seg-bar">'+ents.map(([k,v])=>'<i style="width:'+(v/tot*100).toFixed(1)+'%;background:'+(sc[k]||'#9AA5B1')+'"></i>').join('')+'</div><div class="gx-seg-leg">'+ents.map(([k,v])=>'<span><b style="background:'+(sc[k]||'#9AA5B1')+'"></b>'+esc(CAT_LABEL[k]||k)+' '+Math.round(v/tot*100)+'%</span>').join('')+'</div>';}else{sw.innerHTML='';}}
+ const gxFilt = $('s-gastos')?.querySelector('.g-filters, .gx-filters, #g-filters'); if (gxFilt) gxFilt.classList.toggle('is-hidden', E.gastos.length === 0);
 updateHeader('gastos');
 }
 
