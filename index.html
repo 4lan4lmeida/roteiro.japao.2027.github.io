@@ -9029,7 +9029,7 @@ function renderHoje() {
     <h3 class="board-act-title">${esc(nc.a)}</h3>
     ${nc.como ? `<div class="board-act-sub">${formatStepByStep(nc.como)}</div>` : ''}
    </div>
-   <div class="board-actions-triple">${doneCount > 0 ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">↺</button>` : ''}
+   <div class="board-actions-triple">${(d.cron || []).some((_, i) => E.cronCheck[d.dia + "-" + i]) ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">↺</button>` : ''}
     <button type="button" class="btn-board primary" id="btn-complete-next-now" data-nkey="${nKey}">
      <span class="btn-board-ico">${svgIcon('check', 'ui-ico-sm')}</span><span>CONCLUIR</span>
     </button>
