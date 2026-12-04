@@ -5446,6 +5446,43 @@ html[data-theme="washi"] .board-time-row .plat-box .jr-capsule {
 }
 #ck-crit .crit-badge, #ck-crit .hanko-stamp { display: none !important; }
 #ck-crit p { font-size: 12px !important; margin-top: 2px !important; }
+
+/* ===== Gastos: Visual Cartão Digital (Apple Wallet / Nubank) ===== */
+#s-gastos .gx-u-card, #s-gastos #gastos-hero {
+  background: linear-gradient(145deg, #192432 0%, #101721 58%, #16202C 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  padding: 16px !important;
+}
+html[data-theme="washi"] #s-gastos .gx-u-card,
+html[data-theme="washi"] #s-gastos #gastos-hero {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F5F0E6 100%) !important;
+  border-color: rgba(26, 25, 23, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(26, 25, 23, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+#s-gastos .gx-u-main {
+  font-size: 1.75rem !important;
+  letter-spacing: -0.02em;
+}
+#s-gastos .suica-strip, #s-gastos .gx-suica-row {
+  background: rgba(52, 211, 153, 0.08) !important;
+  border: 1px solid rgba(52, 211, 153, 0.24) !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  margin-top: 12px !important;
+}
+#s-gastos .add-btn, #btn-open-quick-gasto {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(196, 73, 65, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+#s-gastos #hist-card {
+  border-radius: 18px !important;
+  padding: 14px 16px !important;
+}
 </style>
 </head>
 <body>
