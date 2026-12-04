@@ -4576,6 +4576,582 @@ button.hi-edit, button.hi-del { min-width: 44px; }
   .card, .card-panel, .day-card, .acc-card { background: #FFFFFF; color: #111111; border: 1px solid #CCCCCC; box-shadow: none; break-inside: avoid; }
   .acc-panel { display: block !important; }
 }
+/* ===== Busca Global, Chips Rápidos & Respiro Visual (Ma) ===== */
+#global-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+#global-search-modal.open { display: flex; }
+#global-search-modal .modal-sheet {
+  width: 100%;
+  max-width: 600px;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px calc(18px + var(--safe-bot));
+}
+.gs-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 8px 12px;
+}
+.gs-input-row input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: 500 15px/1.3 var(--font-sans);
+  outline: none;
+}
+.gs-hints {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gs-hint-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+  font: 600 12px/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.gs-results {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+.gs-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+.gs-item:active { transform: scale(0.99); }
+.gs-item-title { font: 700 14px/1.3 var(--font-sans); color: var(--text); }
+.gs-item-sub { font: 400 12.5px/1.4 var(--font-sans); color: var(--text3); margin-top: 2px; }
+.gs-cat-tag {
+  flex-shrink: 0;
+  font: 700 10.5px/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 7px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text2);
+  border: 1px solid var(--line);
+}
+.quick-chips-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 14px 10px;
+  scrollbar-width: none;
+}
+.quick-chips-strip .chip { flex-shrink: 0; }
+
+/* Respiro visual (Ma): menos ruído de borda e hierarquia mais limpa */
+.day-card { border-color: rgba(255, 255, 255, 0.07); }
+.day-card .dc-tags .dc-tag:nth-child(n+4) { display: none; }
+
+/* ===== Header retrátil no scroll (estilo Instagram) ===== */
+#hdr {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform;
+}
+#hdr.hdr-hidden {
+  transform: translateY(calc(-100% - 4px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== Bottom Nav flutuante (estilo Instagram) ===== */
+body {
+  padding-bottom: calc(110px + var(--safe-bot));
+}
+#nav {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: calc(12px + var(--safe-bot));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 548px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 25, 34, 0.84);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 6px 8px;
+  gap: 2px;
+}
+#nav .nb {
+  border-radius: 20px;
+  padding: 6px 4px;
+}
+#nav .nb.active::before {
+  display: none;
+}
+html[data-theme="washi"] #nav {
+  background: rgba(246, 242, 234, 0.86);
+  border-color: rgba(26, 25, 23, 0.12);
+  box-shadow: 0 10px 28px rgba(26, 25, 23, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.st-weather, .st-effort {
+  justify-content: center;
+}
+.hj-bud-inline-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: auto;
+  min-width: fit-content;
+  padding: 10px 14px;
+}
+
+/* ===== Day Picker: Calendário Visual em Quadrados com Fotos ===== */
+#day-picker-body .dp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#day-picker-body .dp-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-2);
+  isolation: isolate;
+}
+#day-picker-body .dp-item.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(196, 73, 65, 0.45);
+}
+#day-picker-body .dp-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.3s ease;
+}
+#day-picker-body .dp-item:active .dp-bg {
+  transform: scale(1.06);
+}
+#day-picker-body .dp-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.62) 0%, rgba(10, 14, 20, 0.18) 42%, rgba(10, 14, 20, 0.90) 100%);
+}
+#day-picker-body .dp-item.active::after {
+  background: linear-gradient(180deg, rgba(196, 73, 65, 0.58) 0%, rgba(10, 14, 20, 0.20) 42%, rgba(10, 14, 20, 0.92) 100%);
+}
+#day-picker-body .dp-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font: 800 10.5px/1 var(--font-mono);
+  color: #F2EFE9;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+#day-picker-body .dp-cal-badge {
+  background: rgba(13, 19, 26, 0.72);
+  backdrop-filter: blur(6px);
+  padding: 3px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+#day-picker-body .dp-item.active .dp-cal-badge {
+  background: var(--accent);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+#day-picker-body .dp-item-sub {
+  font: 700 11.5px/1.22 var(--font-sans);
+  color: #F2EFE9;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+/* ===== Otimização de espaço & remoção de Perguntas/Notas do Hoje ===== */
+#hoje-tabi-ask, #hoje-notes-acc { display: none !important; }
+.board-header { padding: 8px 12px !important; }
+.st-meta-row { gap: 6px !important; }
+.st-hotel, .st-weather, .st-effort {
+  padding: 7px 10px !important;
+  min-height: 0 !important;
+}
+#ck-hdr {
+  padding: 12px 14px !important;
+  gap: 8px !important;
+}
+#ck-hdr .ckx-pbox { padding: 6px 10px !important; }
+#ck-hdr #ck-pct { font-size: 1.25rem !important; }
+#ck-hdr .ckx-foot { margin-top: 2px !important; }
+#hoje-cron-acc .hoje-acc-body { padding-top: 6px !important; }
+#hoje-cron-acc .day-prog-head { margin-bottom: 4px !important; padding: 0 !important; }
+
+/* ===== Roteiro: Hero Photo com Badges Flutuantes (Dia + Clima) ===== */
+.rt-strip-wrap, .route-view-controls, #srch-wrap, #ck-toolbar .ck-srch-box-wrap, #info-toolbar { display: none !important; }
+#ck-toolbar { grid-template-columns: 1fr !important; }
+.rt-hero-wrap {
+  position: relative;
+  margin: 0 14px 10px;
+}
+.rt-hero-wrap #rt-landmark-photo,
+.rt-hero-wrap .rt-photo-card {
+  margin: 0 !important;
+}
+.rt-hero-day-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: rgba(196, 73, 65, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #F2EFE9;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+}
+.rt-hero-day-badge small { font: 700 9.5px/1 var(--font-mono); opacity: 0.92; letter-spacing: 0.04em; }
+.rt-hero-day-badge b { font: 800 17px/1.15 var(--font-mono); }
+.rt-hero-wx-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+}
+.rt-hero-wx-overlay .rt-wxb {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 12px !important;
+  background: rgba(13, 19, 26, 0.78) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.rt-hero-wx-overlay .rt-wxb b { font-size: 14px !important; }
+.rt-hero-wx-overlay .rt-wxb small { font-size: 10px !important; }
+.rt-day-shell { grid-template-columns: 1fr !important; }
+
+/* Legibilidade do nome na foto do Roteiro */
+.rt-photo-cap, .rt-photo-meta {
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0) 0%, rgba(10, 14, 20, 0.88) 100%) !important;
+  padding-top: 28px !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+.rt-photo-cap b, .rt-photo-cap span {
+  background: rgba(13, 19, 26, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 3px 8px;
+  border-radius: 8px;
+  color: #F2EFE9 !important;
+}
+
+/* Fade suave por trás da navbar flutuante */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(96px + var(--safe-bot));
+  z-index: 890;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 19, 26, 0) 0%, rgba(13, 19, 26, 0.76) 58%, var(--bg) 100%);
+}
+html[data-theme="washi"] body::after {
+  background: linear-gradient(180deg, rgba(243, 237, 224, 0) 0%, rgba(243, 237, 224, 0.82) 58%, var(--bg) 100%);
+}
+
+/* ===== Úteis: Grade de Aplicativos (App Launcher 3 colunas) ===== */
+#info-quick-chips { display: none !important; }
+#info-guias .hoje-acc-stack {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 6px 14px 16px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc {
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+html[data-theme="washi"] #info-guias .hoje-acc-stack > details.hoje-extras-acc {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(26, 25, 23, 0.10) !important;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]):active {
+  transform: scale(0.95);
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 14px 8px 12px !important;
+  min-height: 112px;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100%;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg {
+  width: 46px !important;
+  height: 46px !important;
+  padding: 11px !important;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  flex-shrink: 0;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > span {
+  font: 600 11px/1.22 var(--font-sans) !important;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  width: 100%;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-right,
+#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .noren-jp {
+  display: none !important;
+}
+@keyframes appOpen {
+  from { opacity: 0; transform: scale(0.86) translateY(24px); border-radius: 28px; }
+  to { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
+}
+@keyframes appMinimize {
+  from { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
+  to { opacity: 0; transform: scale(0.84) translateY(24px); border-radius: 28px; }
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1040 !important;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--bg) !important;
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  animation: appOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc[open].app-closing {
+  animation: appMinimize 0.21s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: calc(14px + var(--safe-top)) 16px 14px !important;
+  background: var(--hdr-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc[open] > summary .hoje-acc-chev {
+  display: none !important;
+}
+#info-guias .hoje-acc-stack > details.hoje-extras-acc[open] > .hoje-acc-body {
+  padding: 14px 16px calc(104px + var(--safe-bot)) !important;
+}
+#btn-app-close-fab {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + var(--safe-bot));
+  transform: translateX(-50%);
+  z-index: 1060;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(22, 31, 41, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #F2EFE9;
+  font: 700 18px/1 var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+#btn-app-close-fab:active {
+  transform: translateX(-50%) scale(0.92);
+}
+
+/* ===== Hoje: Remover #future-banner e integrar tipo do dia em .st-effort ===== */
+#future-banner { display: none !important; }
+.st-effort {
+  justify-content: space-between !important;
+  gap: 6px !important;
+}
+.st-effort-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.st-daytype-pill {
+  font: 800 9.5px/1 var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: rgba(13, 19, 26, 0.35);
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+/* ===== Dados da Viagem: Grade de Apps + Botão A reservar ===== */
+.dados-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.dados-tab[data-dados-tab="sos"] { display: none !important; }
+.dados-tab {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 8px !important;
+  padding: 12px 8px !important;
+  min-height: 92px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.dados-tab[aria-selected="true"] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+}
+.dados-tab svg {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 8px !important;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.dados-tab span {
+  font: 600 11px/1.2 var(--font-sans) !important;
+}
+.res-status-btn {
+  white-space: nowrap !important;
+  width: auto !important;
+  min-width: fit-content !important;
+  flex-shrink: 0 !important;
+  padding: 6px 10px !important;
+}
+
+/* ===== Acabamento Premium: Transições, Superfícies Calmas & Física de Toque ===== */
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes imgShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.screen.active {
+  animation: screenFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rt-hero-wrap, .rt-day {
+  animation: screenFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card, .rt-day, .hoje-acc-stack, .day-card {
+  border-color: rgba(255, 255, 255, 0.065) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+html[data-theme="washi"] .card,
+html[data-theme="washi"] .rt-day,
+html[data-theme="washi"] .hoje-acc-stack,
+html[data-theme="washi"] .day-card {
+  border-color: rgba(26, 25, 23, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 10px rgba(26, 25, 23, 0.05);
+}
+.hdr-ico:active, .nb:active, .st-hotel:active, .gs-hint-chip:active, .dados-tab:active {
+  transform: scale(0.95);
+  transition: transform 0.12s ease;
+}
+#rt-landmark-photo .rt-photo-card, #day-picker-body .dp-item {
+  background: linear-gradient(110deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: imgShimmer 1.8s ease-in-out infinite;
+}
 </style>
 </head>
 <body>
@@ -4592,8 +5168,8 @@ button.hi-edit, button.hi-del { min-width: 44px; }
     </button>
     <button type="button" class="hdr-step" id="hdr-next" aria-label="Próximo dia" hidden>›</button>
   </div>
-  <button type="button" class="hdr-ico" id="btn-theme-toggle" aria-label="Alternar tema Sumi escuro e Washi claro" title="Alternar tema Sumi / Washi">
-    <span class="theme-kanji" id="theme-kanji-lbl" aria-hidden="true">和</span>
+  <button type="button" class="hdr-ico" id="btn-global-search" aria-label="Busca global no roteiro, frases, hotéis e guias" title="Busca global">
+    <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
   </button>
   <button type="button" class="hdr-ico" id="btn-notif" aria-label="Abrir central de avisos">
     <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -4883,6 +5459,7 @@ button.hi-edit, button.hi-del { min-width: 44px; }
         </div>
       </details>
     </div>
+    <div class="rt-consolidated-note" style="margin:12px 14px 4px"><strong>Referência vs. confirmado:</strong> horários JST, tempos de deslocamento e valores em ienes são estimativas de planejamento. Confirme operação, tarifas e regras de passes perto da viagem.</div>
   </div>
 
   <!-- CHECKLIST -->
@@ -4938,6 +5515,14 @@ button.hi-edit, button.hi-del { min-width: 44px; }
         <button type="button" class="srch-clear-btn is-hidden" id="btn-info-srch-clear" aria-label="Limpar busca">✕</button>
       </div>
     </div>
+    <div class="quick-chips-strip" id="info-quick-chips" role="tablist" aria-label="Filtros rápidos de Úteis e Dados">
+      <button type="button" class="chip active" data-info-chip="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="chip" data-info-chip="sos" aria-pressed="false">Emergência</button>
+      <button type="button" class="chip" data-info-chip="frases" aria-pressed="false">Frases JP</button>
+      <button type="button" class="chip" data-info-chip="reservas" aria-pressed="false">Reservas</button>
+      <button type="button" class="chip" data-info-chip="transporte" aria-pressed="false">Transporte</button>
+      <button type="button" class="chip" data-info-chip="guias" aria-pressed="false">Comida &amp; Guias</button>
+    </div>
     <div id="info-guias"></div>
   </div>
 </main>
@@ -4948,7 +5533,7 @@ button.hi-edit, button.hi-del { min-width: 44px; }
   <button type="button" role="tab" aria-selected="false" class="nb" id="tab-roteiro" data-screen="roteiro" aria-controls="s-roteiro" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span><span>Roteiro</span></button>
   <button type="button" role="tab" aria-selected="false" class="nb" id="tab-gastos" data-screen="gastos" aria-controls="s-gastos" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5"/><circle cx="16" cy="12" r="1"/></svg></span><span>Gastos</span></button>
   <button type="button" role="tab" aria-selected="false" class="nb" id="tab-checklist" data-screen="checklist" aria-controls="s-checklist" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><span>Checklist</span></button>
-  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-info" data-screen="info" aria-controls="s-info" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg></span><span>Úteis/Dados</span></button>
+  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-info" data-screen="info" aria-controls="s-info" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg></span><span>Úteis</span></button>
 </nav>
 
 <!-- DADOS MODAL -->
@@ -4958,6 +5543,12 @@ button.hi-edit, button.hi-del { min-width: 44px; }
       <button type="button" class="back" id="btn-close-dados" aria-label="Fechar dados da viagem">←</button>
       <img id="dm-crest-img" alt="Emblema Japão 2027" class="dm-crest">
       <div><h3 id="dm-title" tabindex="-1">Dados da Viagem</h3><p>Reservas, orçamento, hotéis e backup</p></div>
+      <button type="button" class="hdr-ico" id="btn-theme-toggle" style="margin-left:auto" aria-label="Alternar tema Sumi escuro e Washi claro" title="Alternar tema Sumi / Washi">
+        <span class="theme-kanji" id="theme-kanji-lbl" aria-hidden="true">和</span>
+      </button>
+    </div>
+    <div style="padding:10px 14px 0">
+      <button type="button" class="backup-btn" id="btn-open-full-route" style="width:100%;justify-content:center" onclick="routeViewMode='list';setModalOpen('dados-modal',false);goTo('roteiro');">Ver Roteiro Completo (21 dias)</button>
     </div>
     <div id="dm-body"></div>
   </div>
@@ -5185,6 +5776,35 @@ button.hi-edit, button.hi-del { min-width: 44px; }
   <div class="modal-bg" id="notif-modal-bg"></div>
   <div class="modal-sheet" id="notif-modal-body"></div>
 </div>
+
+<!-- GLOBAL SEARCH MODAL -->
+<div id="global-search-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-labelledby="gs-title">
+  <div class="modal-bg" id="global-search-bg"></div>
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="gs-title" tabindex="-1">Busca &amp; Perguntas</h3>
+      <button type="button" class="modal-close-ico" id="btn-close-gs" aria-label="Fechar busca global">✕</button>
+    </div>
+    <div class="gs-input-row">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="gs-input" type="search" placeholder="Pergunte ou busque (gasto, hotel, Shinkansen, ramen, 110...)" autocomplete="off">
+    </div>
+    <div class="gs-hints" id="gs-hints">
+      <button type="button" class="gs-hint-chip" data-gs-q="Quanto gastar hoje?">Quanto gastar hoje?</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="Saída do hotel">Saída do hotel</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="O que cortar / Plano B">Plano B</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="Saque ATM / Suica">Saque / Suica</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="Shinkansen &amp; Passes">Shinkansen</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="Pedir conta (JP)">Pedir conta (JP)</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="Tax-Free &amp; Alfândega">Tax-Free</button>
+      <button type="button" class="gs-hint-chip" data-gs-q="Emergência / Hospital">Emergência</button>
+    </div>
+    <div class="gs-results" id="gs-results"></div>
+  </div>
+</div>
+
+<!-- APP CLOSE FAB -->
+<button type="button" id="btn-app-close-fab" class="is-hidden" aria-label="Fechar aplicativo">✕</button>
 
 <!-- TOAST -->
 <div id="toast" role="status" aria-live="polite"></div>
@@ -6101,148 +6721,9 @@ const CHECKLIST = [
  {"item": "Colírio lubrificante", "cat": "Farmácia", "pri": "Recomendado", "qtd": "1 un", "ico": "health", "momento": "Dia do embarque (mão/corpo)", "desc": "Ar seco de outono e climatização constante no metrô de Tóquio."}
 ];
 
-const GUIAS = {
- "links": [
-  {"nome": "Tokyo Disney Resort (Ingressos e Premier Access)", "desc": "Abre 2 meses antes às 14:00 JST (02:00 BRT): 26/08/2027 (Disneyland) e 28/08/2027 (DisneySea).", "url": "https://www.tokyodisneyresort.jp/en/ticket/"},
-  {"nome": "Universal Studios Japan (Studio Pass + Express Pass)", "desc": "Janela e disponibilidade variam por ingresso e podem mudar até 2027. Confira o calendário oficial; preços são dinâmicos. Avalie Express Pass conforme orçamento e horário de entrada do parque.", "url": "https://www.usj.co.jp/web/en/us/tickets"},
-  {"nome": "JR West — Kansai-Hiroshima Area Pass", "desc": "Passe de 5 dias (¥ 17.000) ativado no D16 — cobre D16 (Quioto→Osaka), D17 (USJ), D18 (Himeji), D19 (Hiroshima/Miyajima) e D20.", "url": "https://www.westjr.co.jp/global/en/ticket/pass/kansai_hiroshima/"},
-  {"nome": "SmartEX — Shinkansen Tokaido/Sanyo", "desc": "EX Hayatoku 21 (~¥ 12.430, comprado 21+ dias antes) para Tóquio → Quioto no D10.", "url": "https://smart-ex.jp/en/index.php"},
-  {"nome": "Highway Bus / Keiō (Shinjuku ↔ Kawaguchiko)", "desc": "Reserva de ônibus ida e volta para o Dia 9 (seg 01/11) · janela 2–4 semanas antes.", "url": "https://www.highwaybus.com/gp/inbound/index"},
-  {"nome": "Odakyu — Hakone Freepass", "desc": "Passe circular (~¥ 7.100 / 2 dias) para o bate-volta de Hakone no Dia 7 (sáb 30/10) — ou avaliar Fuji Hakone Pass (3 dias).", "url": "https://www.odakyu.jp/english/passes/hakone/"},
-  {"nome": "Isenção de visto para brasileiros (estadia curta)", "desc": "Conforme orientação atual: até 90 dias para turismo com passaporte comum brasileiro válido, eletrônico e compatível com ICAO. Medida vigente de 30/09/2026 a 29/09/2029; reconfirme antes de viajar.", "url": "https://www.br.emb-japan.go.jp/itpr_pt/11_000001_00627.html"},
-  {"nome": "Visit Japan Web (Imigração e Alfândega)", "desc": "Serviço gratuito e recomendado para preparar os procedimentos online; não é obrigatório. Para a declaração aduaneira, há formulário em papel no aeroporto. Reconfirme o procedimento vigente antes da viagem.", "url": "https://vjw-lp.digital.go.jp/en/"},
-  {"nome": "7-Bank ATM (Saques em espécie)", "desc": "Localizador de caixas eletrônicos internacionais em lojas 7-Eleven.", "url": "https://www.sevenbank.co.jp/intlcard/index2.html"},
-  {"nome": "Sakazen (Roupas Big & Tall 3L–5L)", "desc": "Catálogo e lojas em Shinjuku para compras do Dia 8.", "url": "https://www.sakazen.co.jp/"},
-  {"nome": "ABC-MART Grand Stage (Tênis 29–30 cm)", "desc": "Referência de modelos e numeração em centímetros para Shibuya (Dia 2).", "url": "https://www.abc-mart.net/"},
-  {"nome": "Tábua de Marés de Miyajima (Itsukushima)", "desc": "Conferir horário da maré alta/baixa do Otorii antes do bate-volta do Dia 19.", "url": "https://www.miyajima.or.jp/english/timetable/tide.html"},
-  {"nome": "Ghibli Museum (Opcional — Mitaka, Tóquio)", "desc": "Opcional com reserva disputada (venda abre dia 10 do mês anterior às 10:00 JST). Encaixa no D8 ou D9.", "url": "https://www.ghibli-museum.jp/en/tickets/"},
-  {"nome": "Pokémon Café (Opcional — Nihonbashi / Shinsaibashi)", "desc": "Opcional com reserva antecipada (31 dias antes às 18:00 JST). Encaixa no D8 (Tóquio) ou D18 (Osaka).", "url": "https://www.pokemon-cafe.jp/en/cafe/reservation.html"}
- ],
- "compras": [
-  {"cidade": "Tóquio (Verba sugerida: ~¥92.000)", "itens": [
-   {"l": "Sakazen Shinjuku — roupas grandes (3L–5L)", "d": "Dia 8 pela manhã. Seção Big & Tall (Shinjuku 2-19-13). Devolução tax-free após confirmação alfandegária na saída (processo conforme a loja)."},
-   {"l": "ABC-MART Grand Stage Shibuya — tênis 29–30 cm", "d": "Dia 2. Pedir sempre em centímetros (29 cm / 29,5 cm / 30 cm). Não estrear em dia de parque ou caminhada longa."},
-   {"l": "Shibuya PARCO 6F", "d": "Dia 2. Pokémon Center Shibuya e Nintendo Tokyo no mesmo andar."},
-   {"l": "Akihabara (Mandarake / AmiAmi)", "d": "Dia 4. Mangá, figures, games e colecionáveis."}
-  ]},
-  {"cidade": "Osaka / KIX (Verba sugerida: ~¥28.000)", "itens": [
-   {"l": "Namba / Shinsaibashi / Pokémon Center Osaka", "d": "Dias 18 e 20. Compras finais e cosméticos com possível devolução de imposto após confirmação alfandegária na saída."},
-   {"l": "KIX Duty-Free", "d": "Dia 21. Whisky japonês e snacks, respeitando a cota aérea da Receita Federal de US$ 1.000 (além da cota extra de US$ 1.000 em lojas francas de chegada no Brasil) e limite de até 12L de bebidas."}
-  ]}
- ],
- "taxfree": [
-  {"t": "Regra para a viagem (revalidar antes de comprar)", "d": "Pelas regras publicadas para compras a partir de 01/11/2026, lojas participantes cobram o preço com imposto. Para compras elegíveis, a loja ou seu operador faz o reembolso após a confirmação da alfândega, pelo método informado na compra. As regras podem mudar até nov/2027."},
-  {"t": "Elegibilidade e itens comprados", "d": "Referência atual: ¥ 5.000 ou mais (sem imposto), por loja e por dia. Os itens devem sair do Japão; a alfândega pode pedir que sejam apresentados. Se faltar algum item vinculado ao mesmo registro de compra quando solicitado, a confirmação daquele registro pode ser negada. Não consuma no Japão itens elegíveis ao reembolso."},
-  {"t": "Procedimento de saída em KIX (Dia 21)", "d": "Conclua a confirmação alfandegária antes de despachar a bagagem. Apresente o passaporte no quiosque de reembolso ou use Visit Japan Web, disponível atualmente em KIX. Resultado verde: procedimento concluído; vermelho: leve os itens indicados à inspeção. A loja/operador processa o reembolso depois da confirmação; não conte com pagamento no aeroporto."},
-  {"t": "Prazo e preparação", "d": "A confirmação deve ocorrer na saída em até 90 dias da compra. Mantenha os itens acessíveis e o passaporte com você até concluir a conferência. Consulte o mapa dos quiosques e confirme o procedimento da loja antes de comprar."}
- ],
- "sazonalidade": [
-  {"t": "Feriado Bunka no Hi (03/11/2027 — Dia 11)", "d": "Feriado nacional no Japão. Compre o Shinkansen (EX Hayatoku 21) com 21+ dias de antecedência e chegue ao Fushimi Inari antes das 07:00."},
-  {"t": "Pôr do sol cedo (~16:30–17:00) & fins de semana", "d": "Escurece cedo no outono e templos fecham ~17:00 — deixe o principal para a manhã. Kawaguchiko foi movido para segunda (D9) para fugir do pico de sábado; em Nara (sáb D14), chegue às 08:30."},
-  {"t": "Jantares econômicos (Depachika)", "d": "Praças de alimentação no subsolo de lojas de departamento (depachika) após 19:30 e bentôs de supermercado reduzem bem o gasto noturno sem mudar o roteiro."}
- ],
- "etiqueta": [
-  {"t": "Pagamentos e dinheiro em espécie", "d": "Use cartão internacional em lojas e hotéis, cartão IC (Suica/PASMO) no transporte/konbini e saque ienes em caixas 7-Bank (7-Eleven) para templos, mercados e taxas locais (como ¥ 100 em Miyajima)."},
-  {"t": "Transporte e filas", "d": "Mantenha silêncio no metrô e Shinkansen, não coma caminhando na rua e respeite as marcações de embarque nas plataformas."},
-  {"t": "Tamanhos e calçados (3L–5L e 29–30 cm)", "d": "Peça calçados sempre em centímetros (29,0 / 29,5 / 30,0 cm). Use curativos hidrocoloides (Compeed) preventivos nos dias de parque e templos."}
- ],
- "emergencias": [
-  {"s": "Emergência Japão", "c": "110 (Polícia) · 119 (Bombeiros/Ambulância)"},
-  {"s": "Consulado BR — Tóquio", "c": "+81-3-3404-5211"},
-  {"s": "Consulado BR — Osaka", "c": "+81-6-4704-2550"}
- ],
- "gastronomia": [
-  {"nome": "Sukiya (Gyudon rápido — Tóquio/geral)", "desc": "Tigelas de arroz com carne bovina fatiada; econômico e rápido.", "url": "https://www.google.com/maps/search/?api=1&query=Sukiya+Shinjuku+Tokyo"},
-  {"nome": "Sushiro (Kaiten-zushi — Tóquio/Osaka)", "desc": "Sushi na esteira com ótimo custo-benefício (Dia 2).", "url": "https://www.google.com/maps/search/?api=1&query=Sushiro+Shibuya+Tokyo"},
-  {"nome": "Ichiran Ramen (Tóquio/Quioto/Osaka)", "desc": "Ramen tonkotsu em cabines individuais com pedido na máquina (Dia 4).", "url": "https://www.google.com/maps/search/?api=1&query=Ichiran+Ramen+Tokyo"},
-  {"nome": "Nishiki Market (Quioto)", "desc": "Mercado gastronômico coberto para petiscos, frutos do mar e doces (Dia 11).", "url": "https://www.google.com/maps/search/?api=1&query=Nishiki+Market+Kyoto"},
-  {"nome": "Kushikatsu Daruma (Namba / Dotonbori — Osaka)", "desc": "Espetinhos empanados típicos de Osaka (Dia 20).", "url": "https://www.google.com/maps/search/?api=1&query=Kushikatsu+Daruma+Namba+Osaka"},
-  {"nome": "Okonomimura (Hiroshima)", "desc": "Prédio de balcões especializados em okonomiyaki estilo Hiroshima (Dia 19).", "url": "https://www.google.com/maps/search/?api=1&query=Okonomimura+Hiroshima"},
-  {"nome": "Tobiushi Iidabashi (Tóquio — Iidabashi)", "desc": "Corte wagyu chuck flap tail de destaque em Tóquio. Chegar cedo ou reservar antes.", "url": "https://www.google.com/maps/search/?api=1&query=Tobiushi+Iidabashi+Tokyo"},
-  {"nome": "Mirai Suisan みらい水産 (Tóquio)", "desc": "Rice bowl coberto com atum maturado (dry-aged tuna).", "url": "https://www.google.com/maps/search/?api=1&query=Mirai+Suisan+Tokyo"},
-  {"nome": "Age.3 Harajuku (Tóquio — Dia 2)", "desc": "Sanduíche frito estilo cream brûlée; ideal no meio da manhã (10:30–11:30) para evitar fila.", "url": "https://www.google.com/maps/search/?api=1&query=Age.3+Harajuku+Tokyo"},
-  {"nome": "American Diner Andra (Tóquio)", "desc": "Cheeseburger grelhado na chapa teppan.", "url": "https://www.google.com/maps/search/?api=1&query=American+Diner+Andra+Tokyo"},
-  {"nome": "Ramen Sakurai 麺屋 さくら井 (Tóquio)", "desc": "Um dos melhores shoyu ramen de Tóquio (pedir o Special Shoyu Ramen). Pegar senha 20–30 min antes de abrir.", "url": "https://www.google.com/maps/search/?api=1&query=Menya+Sakurai+Mitaka+Tokyo"},
-  {"nome": "Midori Sushi Nihonbashi 寿司の美登利 (Tóquio — Nihonbashi)", "desc": "Sushi de alta qualidade e ótimo custo-benefício; retirar senha na máquina da porta antes da abertura.", "url": "https://www.google.com/maps/search/?api=1&query=Midori+Sushi+Nihonbashi+Tokyo"},
-  {"nome": "Saint Sawai Orions オリオンズ (Tóquio)", "desc": "Famoso pelo parfait de manga e matcha.", "url": "https://www.google.com/maps/search/?api=1&query=Saint+Sawai+Orions+Tokyo"},
-  {"nome": "Tsukiji Sushi Yamaharu (Tóquio — Tsukiji)", "desc": "Sushi fresco no eixo de Tsukiji; melhor pela manhã ou almoço cedo.", "url": "https://www.google.com/maps/search/?api=1&query=Tsukiji+Sushi+Yamaharu+Tokyo"},
-  {"nome": "Wagyu Idaten 和牛 韋駄天 (Link salvo)", "desc": "Especialidade em wagyu; conferir unidade/horário exato no link antes de ir.", "url": "https://www.google.com/search?kgmid=/g/11v3vb98kl&hl=ja-JP&q=%E5%92%8C%E7%89%9B+%E9%9F%84%E9%A7%84%E5%A4%A9"},
-  {"nome": "Men-ya Inoichi 麺屋 猪一 (Quioto — Shijo/Kawaramachi)", "desc": "Dashi ramen claro refinado perto do hotel em Quioto; pegar senha cedo antes de abrir.", "url": "https://www.google.com/maps/search/?api=1&query=Men-ya+Inoichi+Kyoto"},
-  {"nome": "Katsukura Tonkatsu (Quioto — Kyoto Station / Sanjo)", "desc": "Tonkatsu clássico com repolho e arroz à vontade.", "url": "https://www.google.com/maps/search/?api=1&query=Katsukura+Tonkatsu+Kyoto"},
-  {"nome": "Tsujiri / Nakamura Tokichi (Quioto — Gion / Station)", "desc": "Parfaits e doces tradicionais de matcha em Quioto.", "url": "https://www.google.com/maps/search/?api=1&query=Tsujiri+Gion+Kyoto"},
-  {"nome": "Cremia Soft Serve (Osaka — Dotonbori / Dias 18 e 20)", "desc": "Sorvete soft-serve cremoso com casquinha langue de chat; melhor no meio da tarde (15:00–16:00).", "url": "https://www.google.com/maps/search/?api=1&query=Cremia+Dotonbori+Osaka"},
-  {"nome": "Mizuno Okonomiyaki 美津の (Osaka — Dotonbori)", "desc": "Okonomiyaki estilo Osaka tradicional em Dotonbori.", "url": "https://www.google.com/maps/search/?api=1&query=Mizuno+Okonomiyaki+Dotonbori+Osaka"},
-  {"nome": "Rikuro Ojisan no Mise (Osaka — Namba)", "desc": "Cheesecake japonês fofo recém-saído do forno perto do hotel.", "url": "https://www.google.com/maps/search/?api=1&query=Rikuro+Ojisan+Namba+Osaka"},
-  {"nome": "Takoyaki Wanaka (Osaka — Namba)", "desc": "Bolinhos de polvo tradicionais a poucos minutos do Holiday Inn Namba.", "url": "https://www.google.com/maps/search/?api=1&query=Takoyaki+Wanaka+Namba+Osaka"}
- ],
- "lembrancinhas_eletronicos": [
-  {"nome": "Don Quijote Shinjuku (Lembrancinhas / Omiyage)", "desc": "Snacks, KitKats regionais, cosméticos e presentes variados até tarde.", "url": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku+Tokyo"},
-  {"nome": "Don Quijote Dotonbori (Osaka)", "desc": "Compras finais de omiyage e variedades antes de despachar a mala para KIX.", "url": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Dotonbori+Osaka"},
-  {"nome": "BicCamera AKIBA (Eletrônicos — Akihabara)", "desc": "Eletrônicos, câmeras, fones, carregadores e acessórios (Dia 4).", "url": "https://www.google.com/maps/search/?api=1&query=BicCamera+AKIBA+4-1-1+Sotokanda+Chiyoda+Tokyo"},
-  {"nome": "Yodobashi Camera Shinjuku (Eletrônicos)", "desc": "Grande variedade de eletrônicos e acessórios perto da base de Tóquio.", "url": "https://www.google.com/maps/search/?api=1&query=Yodobashi+Camera+Shinjuku+1-16-2+Nishishinjuku+Tokyo"},
-  {"nome": "BicCamera Namba (Eletrônicos — Osaka)", "desc": "Eletrônicos e acessórios em Namba (Dias 18 e 20). Conferir voltagem 100 V / bivolt.", "url": "https://www.google.com/maps/search/?api=1&query=BicCamera+Namba+2-10-1+Sennichimae+Osaka"},
-  {"nome": "Sakazen Shinjuku (Roupas 3L–5L)", "desc": "Seção Big & Tall para compras do Dia 8 antes do Takkyubin.", "url": "https://www.google.com/maps/search/?api=1&query=Sakazen+Shinjuku+2-19-13+Tokyo"},
-  {"nome": "ABC-MART Grand Stage Shibuya (Tênis 29–30 cm)", "desc": "Pedir sempre em centímetros (29–30 cm) no Dia 2.", "url": "https://www.google.com/maps/search/?api=1&query=ABC-MART+Grand+Stage+Shibuya+Tokyo"},
-  {"nome": "Malas Baratas — Don Quijote / BicCamera / Yodobashi", "desc": "Don Quijote (Shinjuku e Dotonbori) tem malas rígidas e sacolas dobráveis econômicas com possível devolução de imposto após confirmação alfandegária (elegibilidade geral: ¥5.000 sem imposto por loja/dia).", "url": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Dotonbori+Osaka"}
- ],
- "contingencia": [
-  {"t": "Bateria e energia em campo", "d": "Ative o Modo de Baixo Consumo ao sair para parques (D3, D5, D17) ou bate-voltas (D7, D9, D19). Leve o power bank (10k–20k mAh) carregado na mochila de mão (proibido na mala despachada)."},
-  {"t": "Falha de eSIM ou perda de sinal", "d": "Mantenha os mapas de Tóquio, Quioto, Osaka e Hiroshima baixados offline no Google Maps, o pacote japonês offline no Google Tradutor e prints dos QR codes (Visit Japan Web, hotéis e trens) salvos na galeria."},
-  {"t": "Bloqueio ou perda de cartão", "d": "Guarde o cartão internacional reserva separado da carteira principal (na doleira ou bolso interno da mochila) e mantenha ¥ 10.000–¥ 15.000 em espécie como backup."}
- ],
- "alfandega_brasil": [
-  {"t": "Cota de isenção aérea (US$ 1.000)", "d": "Na chegada ao Brasil via GRU (14/11/2027), a cota aérea da Receita Federal é de US$ 1.000 por viajante (além da cota adicional de US$ 1.000 no duty-free de chegada no Brasil), respeitando limites quantitativos."},
-  {"t": "Bebidas e itens de uso pessoal", "d": "Limite quantitativo de até 12 litros de bebidas alcoólicas no total. Roupas 3L–5L e 1 par de tênis usados durante a viagem entram como bagagem pessoal; guarde notas fiscais de eletrônicos e compras maiores."},
-  {"t": "Sistema eletrônico da Receita Federal", "d": "A Receita Federal lançou em julho/2026 um sistema eletrônico para declaração de bens — confira antes do embarque de volta se há preenchimento antecipado no app/portal."}
- ],
- "frases_jp": [
-  {"pt": "Quanto custa isso? (Perguntar preço)", "jp": "これはいくらですか？", "romaji": "Kore wa ikura desu ka?"},
-  {"pt": "A conta, por favor", "jp": "お会計をお願いします。", "romaji": "O-kaikei o onegaishimasu."},
-  {"pt": "Você tem cardápio em inglês?", "jp": "英語のメニューはありますか？", "romaji": "Eigo no menyū wa arimasu ka?"},
-  {"pt": "Com licença / Por favor (chamar atenção)", "jp": "すみません。", "romaji": "Sumimasen."},
-  {"pt": "Pode escrever o valor ou mostrar na calculadora?", "jp": "金額を書いてもらえますか？", "romaji": "Kingaku o kaite moraemasu ka?"},
-  {"pt": "Esse preço já inclui imposto?", "jp": "これは税込（ぜいこみ）ですか？", "romaji": "Kore wa zeikomi desu ka?"},
-  {"pt": "Quero reembolso Tax-Free na saída", "jp": "免税（タックスフリー）の手続きをお願いします。", "romaji": "Menzē (Takkusu furī) no tetsuzuki o onegaishimasu."},
-  {"pt": "Mala grande já enviada via Takkyubin", "jp": "大きな荷物は宅急便でホテルに送りました。", "romaji": "Ōkina nimotsu wa takkyūbin de hoteru ni okurimashita."},
-  {"pt": "Tem tamanho 29,5 cm ou 30 cm?", "jp": "29.5cm または 30cm のサイズはありますか？", "romaji": "Nijūkyū-ten-go senchi matawa sanjū senchi no saizu wa arimasu ka?"},
-  {"pt": "Tenho alergia / restrição alimentar", "jp": "食物アレルギーがあります。", "romaji": "Shokumotsu arerugī ga arimasu."},
-  {"pt": "Onde fica a estação / plataforma?", "jp": "駅・ホームはどこですか？", "romaji": "Eki / hōmu wa doko desu ka?"},
-  {"pt": "Aceita cartão ou Suica?", "jp": "クレジットカードかSuicaは使えますか？", "romaji": "Kurejitto kādo ka Suica wa tsukaemasu ka?"}
- ],
- "regras_bagagem": [
-  {"t": "Power Bank e Baterias de Lítio (Regra ANAC / IATA 2026 — SÓ NA CABINE)", "d": "PROIBIDO despachar na mala do porão. Máximo de 2 unidades por passageiro na bagagem de mão (ao alcance, nunca no bagageiro superior se a cia restringir). Até 100 Wh (ex.: 10.000 ou 20.000 mAh a 3,7V = 37–74 Wh): liberado. Entre 100 Wh e 160 Wh: exige autorização prévia da cia aérea. Acima de 160 Wh: proibido. Novo em 2026: proibido recarregar o power bank nas tomadas/USB do avião durante o voo; isole os terminais."},
-  {"t": "Líquidos, Aerossóis e Géis na Bagagem de Mão (Voos Internacionais)", "d": "Frascos individuais de até 100 ml cada, todos acomodados dentro de 1 único saco plástico transparente com fecho zip de até 1 litro (20 × 20 cm). Acima de 100 ml (perfumes, shampoo, protetor solar grande, bebidas): vão obrigatoriamente na mala despachada."},
-  {"t": "Remédios, Receitas e Substâncias Proibidas no Japão (MHLW / NCD)", "d": "Leve remédios de uso contínuo na bagagem de mão (porão pode congelar/extraviar) na caixa original com receita em inglês (nome igual ao passaporte). Limite sem certificado prévio: até 1 mês de uso para tarjados/prescritos e até 2 meses para venda livre. PROIBIDOS no Japão mesmo com receita: anfetaminas (Adderall), cannabis/CBD/THC e descongestionantes com >10% pseudoefedrina/efedrina. Venvanse (lisdexanfetamina) e entorpecentes (codeína >1%, oxicodona, morfina) exigem autorização prévia (Yunyu Kakunin-sho) solicitada ≥14 dias antes."},
-  {"t": "Cortantes, Eletrônicos e Isqueiros", "d": "Tesouras, canivetes, lâminas soltas e ferramentas: SÓ na mala despachada (barbeador descartável comum pode ir na mão). Notebooks, tablets, câmeras, consoles portáteis e cigarros eletrônicos/vapes (limite Japão: 120 ml líquido / 60 cartuchos): SEMPRE na bagagem de mão. Isqueiro: máx. 1 comum no bolso/corpo (proibido na mala despachada)."},
-  {"t": "Alimentos, Carnes e Produtos Frescos na Entrada do Japão", "d": "PROIBIDO entrar no Japão com carnes, embutidos, presunto, salame, jerky, frutas frescas, sementes e vegetais sem certificado sanitário (multas pesadas e apreensão no aeroporto). Snacks industrializados lacrados (biscoitos, chocolates, café) são permitidos."},
-  {"t": "Pesos, Medidas e Bagagem no Shinkansen", "d": "Voos internacionais padrão: 1 mala de mão até 10 kg (55 × 35 × 25 cm) + 1 item pessoal + malas despachadas de até 23 kg cada (158 cm lineares). No Shinkansen (D10 e D19), malas grandes com soma A+L+C acima de 160 cm exigem reserva de assento com espaço para bagagem."}
- ],
- "valores_moeda_jp": [
-  {"jp": "ひゃくえん", "kanji": "100円 · 百円", "romaji": "Hyaku-en", "valor": "¥ 100 (~R$ 3,70)", "uso": "Moeda prateada sem furo! Máquina de bebida, gachapon, coin locker pequeno, taxa de Miyajima."},
-  {"jp": "ごひゃくえん", "kanji": "500円 · 五百円", "romaji": "Go-hyaku-en", "valor": "¥ 500 (~R$ 18,50)", "uso": "Moeda maior bicolor. Coin locker médio, entrada de templos (Kinkaku-ji, Hase-dera), tigela rápida."},
-  {"jp": "せんえん", "kanji": "1,000円 · 千円", "romaji": "Sen-en", "valor": "¥ 1.000 (~R$ 37,00)", "uso": "Nota azul. Máquinas de ramen (Ichiran), recarga de Suica, almoço econômico e táxi curto."},
-  {"jp": "にせんえん / さんぜんえん", "kanji": "2,000円 / 3,000円", "romaji": "Ni-sen-en / San-zen-en", "valor": "¥ 2.000 / ¥ 3.000 (~R$ 74 / R$ 111)", "uso": "Disney Premier Access (DPA ~¥ 2.000–2.500), envio de mala Takkyubin (~¥ 2.500), jantar completo."},
-  {"jp": "ごせんえん", "kanji": "5,000円 · 五千円", "romaji": "Go-sen-en", "valor": "¥ 5.000 (~R$ 185,00)", "uso": "Nota roxa. Mínimo de compra por loja no mesmo dia para liberar reembolso Tax-Free!"},
-  {"jp": "いちまんえん", "kanji": "10,000円 · 一万円", "romaji": "Ichi-man-en", "valor": "¥ 10.000 (~R$ 370,00)", "uso": "Nota maior (1 'man' = 10 mil). Ingresso Disney/USJ (~¥ 9.500), saque ATM 7-Bank."},
-  {"jp": "にまんえん / ごまんえん", "kanji": "20,000円 / 50,000円", "romaji": "Ni-man-en / Go-man-en", "valor": "¥ 20.000 / ¥ 50.000 (~R$ 740 / R$ 1.850)", "uso": "Atenção: 'Man' (万) multiplica por 10.000! Ex.: 'Ni-man' = 2 × 10.000 = ¥ 20.000."},
-  {"jp": "ぜいこみ / ぜいべつ", "kanji": "税込 / 税別", "romaji": "Zeikomi / Zeibetsu", "valor": "Com imposto / Sem imposto (+10%)", "uso": "Etiquetas mostram dois preços: 'Zeikomi' é o valor final no caixa; 'Zeibetsu' soma +10%."}
- ],
- "transporte_estacoes": [
-  {"t": "Como fazer cartão físico Suica na máquina (JR East)", "d": "1) Toque em 'English' no canto superior da máquina de bilhetes JR East → 2) Selecione 'Purchase new Suica' (ou cartão IC físico disponível) → 3) Escolha a carga inicial (ex.: ¥ 1.000 a ¥ 5.000 + depósito reembolsável de ¥ 500 (referência)) → 4) Insira ienes em espécie e retire cartão + recibo. Lembrete: 1 cartão por pessoa (não passa 2 pessoas na mesma catraca)."},
-  {"t": "Guia de saídas das estações-base", "d": "Shinjuku: East Exit (Hotel Gracery / Kabukicho) e South/New South Exit (Busta Shinjuku p/ Kawaguchiko). Shibuya: Hachiko Exit. Quioto: metrô Shijo / Hankyu Karasuma Saídas 24 ou 26 (com elevador). Osaka Namba: Saídas 14 ou 15-B (Dotonbori / Holiday Inn)."},
-  {"t": "Coin Lockers e último trem (Shuden)", "d": "Use armários digitais nas estações (pagos com Suica/ICOCA ou moedas de ¥ 100) antes do check-in. Trens e metrôs param entre 23:30 e 00:30 — depois disso, apenas táxi."},
-  {"t": "Assentos no Shinkansen (viagem em 2 pessoas)", "d": "No SmartEX (D10 Tóquio → Quioto), reserve os assentos E e D (fileira de 2 lugares no lado direito, com vista do Monte Fuji se o céu estiver limpo)."}
- ],
- "parques_vjw": [
-  {"t": "Regra de Ouro Disney (2 Adultos — Single Rider + DPA + Priority Pass)", "d": "Chegue 1h a 1h15 antes da abertura oficial com os dois ingressos escaneados na mesma conta do app. Desde jan/2026, há fila Single Rider em Beauty and the Beast (Disneyland) e em Frozen Journey, Peter Pan's Never Land, Indiana Jones e Raging Spirits (DisneySea) — pergunte ao funcionário na entrada e aceite ir separado. Não precisa passe para entrar na área de Fantasy Springs. DPA (~¥ 2.000–¥ 2.500/pessoa): Soaring, Tower of Terror, Toy Story Mania! e Rapunzel no DisneySea; Baymax na Disneyland (se fila >70 min). Priority Pass (grátis): novo passe a cada 2h ou ao usar o atual (ative alarme no celular)."},
-  {"t": "Dia 3 · Roteiro Completo Tokyo Disneyland (Single Rider + Priority Pass)", "d": "07:45–08:30: Chegada na fila da catraca (portões abrem 15–30 min antes das 9h). 08:45 (Entrada): Priority Pass para Monsters, Inc. ou Haunted Mansion + corrida direta para Pooh's Hunny Hunt (sem Single Rider). 09:30–11:30: Enchanted Tale of Beauty and the Beast via Single Rider + Splash Mountain ou Big Thunder Mountain (próximo Priority Pass ~10:45). 11:30–13:30: Almoço antes das 12h via Mobile Order + Pirates of the Caribbean ou Star Tours. 14:00–17:30: Parada da tarde (filas caem) + The Happy Ride with Baymax (ou DPA se >70 min) + Priority Passes restantes. 18:00–21:00: Electrical Parade e repetições em Fantasyland/Tomorrowland."},
-  {"t": "Dia 5 · Roteiro Completo Tokyo DisneySea (Fantasy Springs + Single Rider)", "d": "07:30–08:30: Chegada antecipada (fila de entrada mais lenta que Disneyland). 08:45 (Entrada): DPA para Rapunzel's Lantern Festival (única grande de Fantasy Springs sem Single Rider) ou Soaring, Priority Pass para 20,000 Leagues Under the Sea + caminhada direta para Journey to the Center of the Earth (sem Single Rider). 09:45–12:00: Fantasy Springs com Anna and Elsa's Frozen Journey e Peter Pan's Never Land Adventure via Single Rider + janela DPA de Rapunzel. 12:00–14:00: Mobile Order em Fantasy Springs (Snuggly Duckling ou Royal Banquet) + Lost River Delta com Indiana Jones Adventure e Raging Spirits via Single Rider. 14:30–18:00: American Waterfront — 2º DPA para Tower of Terror ou Toy Story Mania! (filas >90 min à tarde) e fazer a outra no fim do dia. 18:30–21:00: Show Believe! Sea of Dreams ou queda brusca das filas nas últimas 1h30."},
-  {"t": "Dia 17 · Roteiro Completo USJ (1 Dia para 2 Adultos Sem Express Pass)", "d": "06:45–07:45: Chegada na fila da catraca (1h–1h30 antes; USJ abre portões 30–60 min antes do horário oficial) com ingressos no app USJ. 08:00 (Entrada): Corrida rápida ao Super Nintendo World (inclui Mario e Donkey Kong Country) antes do controle ativar — ou retirar Area Timed Entry Ticket gratuito no app na hora. 08:15–10:15: Mine Cart Madness (Donkey Kong) + Mario Kart: Koopa's Challenge via Single Rider. 10:30–12:00: Harry Potter — Forbidden Journey (Single Rider) + Flight of the Hippogriff (sem Single Rider, anda rápido). 12:00–13:30: Almoço cedo + Jurassic Park com The Flying Dinosaur (mais radical do parque) via Single Rider. 14:00–17:00: Despicable Me: Minion Mayhem + Hollywood Dream – The Ride via Single Rider. 17:30–Fechamento: JAWS + Space Fantasy – The Ride (ambas Single Rider, filas despencam na última hora)."},
-  {"t": "USJ: Lista dos 8 Single Riders & Quando Vale Express Pass", "d": "8 atrações com Single Rider na USJ: 1) Mine Cart Madness (Donkey Kong Country), 2) Mario Kart: Koopa's Challenge (Super Nintendo World), 3) Harry Potter and the Forbidden Journey (Harry Potter), 4) The Flying Dinosaur (Jurassic Park), 5) Hollywood Dream – The Ride (apenas versão para frente; Backdrop de costas não tem), 6) Space Fantasy – The Ride (Hollywood), 7) Despicable Me: Minion Mayhem (Minion Park) e 8) JAWS (Amity Village). Nota: em lotação máxima ou perto de fechar, a fila Single Rider pode fechar temporariamente. Express Pass só compensa em fim de semana, feriado ou alta temporada (compre apenas pacotes com Nintendo World ou Donkey Kong no nome)."},
-  {"t": "Protocolo físico para dias de parque (D3, D5, D17)", "d": "Use tênis já amaciado + Compeed preventivo pela manhã. Leve snacks e água do konbini para pular filas de lanche, hidrate com Pocari Sweat/Aquarius e leve power bank 10k–20k mAh na mochila de mão (o app oficial drena bateria)."},
-  {"t": "Visit Japan Web: quando e como preencher", "d": "O Visit Japan Web é gratuito e recomendado para adiantar a declaração eletrônica, mas é opcional. A declaração aduaneira também pode ser preenchida em papel no aeroporto. Se usar VJW, prepare o cadastro com antecedência e mantenha o QR acessível offline. Para compras tax-free, a regra vigente desde nov/2026 prevê compra com imposto incluído e possível devolução após confirmação alfandegária na saída. Consulte Visit Japan Web, a elegibilidade e o fluxo indicado pela loja antes de viajar."}
- ]
-};
+const GUIAS = {"links":[{"nome":"Tokyo Disney Resort (Ingressos e Premier Access)","desc":"Abre 2 meses antes às 14:00 JST (02:00 BRT): 26/08/2027 (Disneyland) e 28/08/2027 (DisneySea).","url":"https://www.tokyodisneyresort.jp/en/ticket/"},{"nome":"Universal Studios Japan (Studio Pass + Express Pass)","desc":"Janela e disponibilidade variam por ingresso e podem mudar até 2027. Confira o calendário oficial; preços são dinâmicos. Avalie Express Pass conforme orçamento e horário de entrada do parque.","url":"https://www.usj.co.jp/web/en/us/tickets"},{"nome":"JR West — Kansai-Hiroshima Area Pass","desc":"Passe de 5 dias (¥ 17.000) ativado no D16 — cobre D16 (Quioto→Osaka), D17 (USJ), D18 (Himeji), D19 (Hiroshima/Miyajima) e D20.","url":"https://www.westjr.co.jp/global/en/ticket/pass/kansai_hiroshima/"},{"nome":"SmartEX — Shinkansen Tokaido/Sanyo","desc":"EX Hayatoku 21 (~¥ 12.430, comprado 21+ dias antes) para Tóquio → Quioto no D10.","url":"https://smart-ex.jp/en/index.php"},{"nome":"Highway Bus / Keiō (Shinjuku ↔ Kawaguchiko)","desc":"Reserva de ônibus ida e volta para o Dia 9 (seg 01/11) · janela 2–4 semanas antes.","url":"https://www.highwaybus.com/gp/inbound/index"},{"nome":"Odakyu — Hakone Freepass","desc":"Passe circular (~¥ 7.100 / 2 dias) para o bate-volta de Hakone no Dia 7 (sáb 30/10) — ou avaliar Fuji Hakone Pass (3 dias).","url":"https://www.odakyu.jp/english/passes/hakone/"},{"nome":"Isenção de visto para brasileiros (estadia curta)","desc":"Conforme orientação atual: até 90 dias para turismo com passaporte comum brasileiro válido, eletrônico e compatível com ICAO. Medida vigente de 30/09/2026 a 29/09/2029; reconfirme antes de viajar.","url":"https://www.br.emb-japan.go.jp/itpr_pt/11_000001_00627.html"},{"nome":"Visit Japan Web (Imigração e Alfândega)","desc":"Serviço gratuito e recomendado para preparar os procedimentos online; não é obrigatório. Para a declaração aduaneira, há formulário em papel no aeroporto. Reconfirme o procedimento vigente antes da viagem.","url":"https://vjw-lp.digital.go.jp/en/"},{"nome":"7-Bank ATM (Saques em espécie)","desc":"Localizador de caixas eletrônicos internacionais em lojas 7-Eleven.","url":"https://www.sevenbank.co.jp/intlcard/index2.html"},{"nome":"Sakazen (Roupas Big & Tall 3L–5L)","desc":"Catálogo e lojas em Shinjuku para compras do Dia 8.","url":"https://www.sakazen.co.jp/"},{"nome":"ABC-MART Grand Stage (Tênis 29–30 cm)","desc":"Referência de modelos e numeração em centímetros para Shibuya (Dia 2).","url":"https://www.abc-mart.net/"},{"nome":"Tábua de Marés de Miyajima (Itsukushima)","desc":"Conferir horário da maré alta/baixa do Otorii antes do bate-volta do Dia 19.","url":"https://www.miyajima.or.jp/english/timetable/tide.html"},{"nome":"Ghibli Museum (Opcional — Mitaka, Tóquio)","desc":"Opcional com reserva disputada (venda abre dia 10 do mês anterior às 10:00 JST). Encaixa no D8 ou D9.","url":"https://www.ghibli-museum.jp/en/tickets/"},{"nome":"Pokémon Café (Opcional — Nihonbashi / Shinsaibashi)","desc":"Opcional com reserva antecipada (31 dias antes às 18:00 JST). Encaixa no D8 (Tóquio) ou D18 (Osaka).","url":"https://www.pokemon-cafe.jp/en/cafe/reservation.html"}],"compras":[{"cidade":"Tóquio (Verba sugerida: ~¥92.000)","itens":[{"l":"Sakazen Shinjuku — roupas grandes (3L–5L)","d":"Dia 8 pela manhã. Seção Big & Tall (Shinjuku 2-19-13). Devolução tax-free após confirmação alfandegária na saída (processo conforme a loja)."},{"l":"ABC-MART Grand Stage Shibuya — tênis 29–30 cm","d":"Dia 2. Pedir sempre em centímetros (29 cm / 29,5 cm / 30 cm). Não estrear em dia de parque ou caminhada longa."},{"l":"Shibuya PARCO 6F","d":"Dia 2. Pokémon Center Shibuya e Nintendo Tokyo no mesmo andar."},{"l":"Akihabara (Mandarake / AmiAmi)","d":"Dia 4. Mangá, figures, games e colecionáveis."}]},{"cidade":"Osaka / KIX (Verba sugerida: ~¥28.000)","itens":[{"l":"Namba / Shinsaibashi / Pokémon Center Osaka","d":"Dias 18 e 20. Compras finais e cosméticos com possível devolução de imposto após confirmação alfandegária na saída."},{"l":"KIX Duty-Free","d":"Dia 21. Whisky japonês e snacks, respeitando a cota aérea da Receita Federal de US$ 1.000 (além da cota extra de US$ 1.000 em lojas francas de chegada no Brasil) e limite de até 12L de bebidas."}]}],"taxfree":[{"t":"Regra para a viagem (revalidar antes de comprar)","d":"Pelas regras publicadas para compras a partir de 01/11/2026, lojas participantes cobram o preço com imposto. Para compras elegíveis, a loja ou seu operador faz o reembolso após a confirmação da alfândega, pelo método informado na compra. As regras podem mudar até nov/2027."},{"t":"Elegibilidade e itens comprados","d":"Referência atual: ¥ 5.000 ou mais (sem imposto), por loja e por dia. Os itens devem sair do Japão; a alfândega pode pedir que sejam apresentados. Se faltar algum item vinculado ao mesmo registro de compra quando solicitado, a confirmação daquele registro pode ser negada. Não consuma no Japão itens elegíveis ao reembolso."},{"t":"Procedimento de saída em KIX (Dia 21)","d":"Conclua a confirmação alfandegária antes de despachar a bagagem. Apresente o passaporte no quiosque de reembolso ou use Visit Japan Web, disponível atualmente em KIX. Resultado verde: procedimento concluído; vermelho: leve os itens indicados à inspeção. A loja/operador processa o reembolso depois da confirmação; não conte com pagamento no aeroporto."},{"t":"Prazo e preparação","d":"A confirmação deve ocorrer na saída em até 90 dias da compra. Mantenha os itens acessíveis e o passaporte com você até concluir a conferência. Consulte o mapa dos quiosques e confirme o procedimento da loja antes de comprar."}],"sazonalidade":[{"t":"Feriado Bunka no Hi (03/11/2027 — Dia 11)","d":"Feriado nacional no Japão. Compre o Shinkansen (EX Hayatoku 21) com 21+ dias de antecedência e chegue ao Fushimi Inari antes das 07:00."},{"t":"Pôr do sol cedo (~16:30–17:00) & fins de semana","d":"Escurece cedo no outono e templos fecham ~17:00 — deixe o principal para a manhã. Kawaguchiko foi movido para segunda (D9) para fugir do pico de sábado; em Nara (sáb D14), chegue às 08:30."},{"t":"Jantares econômicos (Depachika)","d":"Praças de alimentação no subsolo de lojas de departamento (depachika) após 19:30 e bentôs de supermercado reduzem bem o gasto noturno sem mudar o roteiro."}],"etiqueta":[{"t":"Pagamentos e dinheiro em espécie","d":"Use cartão internacional em lojas e hotéis, cartão IC (Suica/PASMO) no transporte/konbini e saque ienes em caixas 7-Bank (7-Eleven) para templos, mercados e taxas locais (como ¥ 100 em Miyajima)."},{"t":"Transporte e filas","d":"Mantenha silêncio no metrô e Shinkansen, não coma caminhando na rua e respeite as marcações de embarque nas plataformas."},{"t":"Tamanhos e calçados (3L–5L e 29–30 cm)","d":"Peça calçados sempre em centímetros (29,0 / 29,5 / 30,0 cm). Use curativos hidrocoloides (Compeed) preventivos nos dias de parque e templos."}],"emergencias":[{"s":"Emergência Japão","c":"110 (Polícia) · 119 (Bombeiros/Ambulância)"},{"s":"Consulado BR — Tóquio","c":"+81-3-3404-5211"},{"s":"Consulado BR — Osaka","c":"+81-6-4704-2550"}],"gastronomia":[{"nome":"Sukiya (Gyudon rápido — Tóquio/geral)","desc":"Tigelas de arroz com carne bovina fatiada; econômico e rápido.","url":"https://www.google.com/maps/search/?api=1&query=Sukiya+Shinjuku+Tokyo"},{"nome":"Sushiro (Kaiten-zushi — Tóquio/Osaka)","desc":"Sushi na esteira com ótimo custo-benefício (Dia 2).","url":"https://www.google.com/maps/search/?api=1&query=Sushiro+Shibuya+Tokyo"},{"nome":"Ichiran Ramen (Tóquio/Quioto/Osaka)","desc":"Ramen tonkotsu em cabines individuais com pedido na máquina (Dia 4).","url":"https://www.google.com/maps/search/?api=1&query=Ichiran+Ramen+Tokyo"},{"nome":"Nishiki Market (Quioto)","desc":"Mercado gastronômico coberto para petiscos, frutos do mar e doces (Dia 11).","url":"https://www.google.com/maps/search/?api=1&query=Nishiki+Market+Kyoto"},{"nome":"Kushikatsu Daruma (Namba / Dotonbori — Osaka)","desc":"Espetinhos empanados típicos de Osaka (Dia 20).","url":"https://www.google.com/maps/search/?api=1&query=Kushikatsu+Daruma+Namba+Osaka"},{"nome":"Okonomimura (Hiroshima)","desc":"Prédio de balcões especializados em okonomiyaki estilo Hiroshima (Dia 19).","url":"https://www.google.com/maps/search/?api=1&query=Okonomimura+Hiroshima"},{"nome":"Tobiushi Iidabashi (Tóquio — Iidabashi)","desc":"Corte wagyu chuck flap tail de destaque em Tóquio. Chegar cedo ou reservar antes.","url":"https://www.google.com/maps/search/?api=1&query=Tobiushi+Iidabashi+Tokyo"},{"nome":"Mirai Suisan みらい水産 (Tóquio)","desc":"Rice bowl coberto com atum maturado (dry-aged tuna).","url":"https://www.google.com/maps/search/?api=1&query=Mirai+Suisan+Tokyo"},{"nome":"Age.3 Harajuku (Tóquio — Dia 2)","desc":"Sanduíche frito estilo cream brûlée; ideal no meio da manhã (10:30–11:30) para evitar fila.","url":"https://www.google.com/maps/search/?api=1&query=Age.3+Harajuku+Tokyo"},{"nome":"American Diner Andra (Tóquio)","desc":"Cheeseburger grelhado na chapa teppan.","url":"https://www.google.com/maps/search/?api=1&query=American+Diner+Andra+Tokyo"},{"nome":"Ramen Sakurai 麺屋 さくら井 (Tóquio)","desc":"Um dos melhores shoyu ramen de Tóquio (pedir o Special Shoyu Ramen). Pegar senha 20–30 min antes de abrir.","url":"https://www.google.com/maps/search/?api=1&query=Menya+Sakurai+Mitaka+Tokyo"},{"nome":"Midori Sushi Nihonbashi 寿司の美登利 (Tóquio — Nihonbashi)","desc":"Sushi de alta qualidade e ótimo custo-benefício; retirar senha na máquina da porta antes da abertura.","url":"https://www.google.com/maps/search/?api=1&query=Midori+Sushi+Nihonbashi+Tokyo"},{"nome":"Saint Sawai Orions オリオンズ (Tóquio)","desc":"Famoso pelo parfait de manga e matcha.","url":"https://www.google.com/maps/search/?api=1&query=Saint+Sawai+Orions+Tokyo"},{"nome":"Tsukiji Sushi Yamaharu (Tóquio — Tsukiji)","desc":"Sushi fresco no eixo de Tsukiji; melhor pela manhã ou almoço cedo.","url":"https://www.google.com/maps/search/?api=1&query=Tsukiji+Sushi+Yamaharu+Tokyo"},{"nome":"Wagyu Idaten 和牛 韋駄天 (Link salvo)","desc":"Especialidade em wagyu; conferir unidade/horário exato no link antes de ir.","url":"https://www.google.com/search?kgmid=/g/11v3vb98kl&hl=ja-JP&q=%E5%92%8C%E7%89%9B+%E9%9F%84%E9%A7%84%E5%A4%A9"},{"nome":"Men-ya Inoichi 麺屋 猪一 (Quioto — Shijo/Kawaramachi)","desc":"Dashi ramen claro refinado perto do hotel em Quioto; pegar senha cedo antes de abrir.","url":"https://www.google.com/maps/search/?api=1&query=Men-ya+Inoichi+Kyoto"},{"nome":"Katsukura Tonkatsu (Quioto — Kyoto Station / Sanjo)","desc":"Tonkatsu clássico com repolho e arroz à vontade.","url":"https://www.google.com/maps/search/?api=1&query=Katsukura+Tonkatsu+Kyoto"},{"nome":"Tsujiri / Nakamura Tokichi (Quioto — Gion / Station)","desc":"Parfaits e doces tradicionais de matcha em Quioto.","url":"https://www.google.com/maps/search/?api=1&query=Tsujiri+Gion+Kyoto"},{"nome":"Cremia Soft Serve (Osaka — Dotonbori / Dias 18 e 20)","desc":"Sorvete soft-serve cremoso com casquinha langue de chat; melhor no meio da tarde (15:00–16:00).","url":"https://www.google.com/maps/search/?api=1&query=Cremia+Dotonbori+Osaka"},{"nome":"Mizuno Okonomiyaki 美津の (Osaka — Dotonbori)","desc":"Okonomiyaki estilo Osaka tradicional em Dotonbori.","url":"https://www.google.com/maps/search/?api=1&query=Mizuno+Okonomiyaki+Dotonbori+Osaka"},{"nome":"Rikuro Ojisan no Mise (Osaka — Namba)","desc":"Cheesecake japonês fofo recém-saído do forno perto do hotel.","url":"https://www.google.com/maps/search/?api=1&query=Rikuro+Ojisan+Namba+Osaka"},{"nome":"Takoyaki Wanaka (Osaka — Namba)","desc":"Bolinhos de polvo tradicionais a poucos minutos do Holiday Inn Namba.","url":"https://www.google.com/maps/search/?api=1&query=Takoyaki+Wanaka+Namba+Osaka"}],"lembrancinhas_eletronicos":[{"nome":"Don Quijote Shinjuku (Lembrancinhas / Omiyage)","desc":"Snacks, KitKats regionais, cosméticos e presentes variados até tarde.","url":"https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku+Tokyo"},{"nome":"Don Quijote Dotonbori (Osaka)","desc":"Compras finais de omiyage e variedades antes de despachar a mala para KIX.","url":"https://www.google.com/maps/search/?api=1&query=Don+Quijote+Dotonbori+Osaka"},{"nome":"BicCamera AKIBA (Eletrônicos — Akihabara)","desc":"Eletrônicos, câmeras, fones, carregadores e acessórios (Dia 4).","url":"https://www.google.com/maps/search/?api=1&query=BicCamera+AKIBA+4-1-1+Sotokanda+Chiyoda+Tokyo"},{"nome":"Yodobashi Camera Shinjuku (Eletrônicos)","desc":"Grande variedade de eletrônicos e acessórios perto da base de Tóquio.","url":"https://www.google.com/maps/search/?api=1&query=Yodobashi+Camera+Shinjuku+1-16-2+Nishishinjuku+Tokyo"},{"nome":"BicCamera Namba (Eletrônicos — Osaka)","desc":"Eletrônicos e acessórios em Namba (Dias 18 e 20). Conferir voltagem 100 V / bivolt.","url":"https://www.google.com/maps/search/?api=1&query=BicCamera+Namba+2-10-1+Sennichimae+Osaka"},{"nome":"Sakazen Shinjuku (Roupas 3L–5L)","desc":"Seção Big & Tall para compras do Dia 8 antes do Takkyubin.","url":"https://www.google.com/maps/search/?api=1&query=Sakazen+Shinjuku+2-19-13+Tokyo"},{"nome":"ABC-MART Grand Stage Shibuya (Tênis 29–30 cm)","desc":"Pedir sempre em centímetros (29–30 cm) no Dia 2.","url":"https://www.google.com/maps/search/?api=1&query=ABC-MART+Grand+Stage+Shibuya+Tokyo"},{"nome":"Malas Baratas — Don Quijote / BicCamera / Yodobashi","desc":"Don Quijote (Shinjuku e Dotonbori) tem malas rígidas e sacolas dobráveis econômicas com possível devolução de imposto após confirmação alfandegária (elegibilidade geral: ¥5.000 sem imposto por loja/dia).","url":"https://www.google.com/maps/search/?api=1&query=Don+Quijote+Dotonbori+Osaka"}],"contingencia":[{"t":"Bateria e energia em campo","d":"Ative o Modo de Baixo Consumo ao sair para parques (D3, D5, D17) ou bate-voltas (D7, D9, D19). Leve o power bank (10k–20k mAh) carregado na mochila de mão (proibido na mala despachada)."},{"t":"Falha de eSIM ou perda de sinal","d":"Mantenha os mapas de Tóquio, Quioto, Osaka e Hiroshima baixados offline no Google Maps, o pacote japonês offline no Google Tradutor e prints dos QR codes (Visit Japan Web, hotéis e trens) salvos na galeria."},{"t":"Bloqueio ou perda de cartão","d":"Guarde o cartão internacional reserva separado da carteira principal (na doleira ou bolso interno da mochila) e mantenha ¥ 10.000–¥ 15.000 em espécie como backup."}],"alfandega_brasil":[{"t":"Cota de isenção aérea (US$ 1.000)","d":"Na chegada ao Brasil via GRU (14/11/2027), a cota aérea da Receita Federal é de US$ 1.000 por viajante (além da cota adicional de US$ 1.000 no duty-free de chegada no Brasil), respeitando limites quantitativos."},{"t":"Bebidas e itens de uso pessoal","d":"Limite quantitativo de até 12 litros de bebidas alcoólicas no total. Roupas 3L–5L e 1 par de tênis usados durante a viagem entram como bagagem pessoal; guarde notas fiscais de eletrônicos e compras maiores."},{"t":"Sistema eletrônico da Receita Federal","d":"A Receita Federal lançou em julho/2026 um sistema eletrônico para declaração de bens — confira antes do embarque de volta se há preenchimento antecipado no app/portal."}],"frases_jp":[{"pt":"Quanto custa isso? (Perguntar preço)","jp":"これはいくらですか？","romaji":"Kore wa ikura desu ka?"},{"pt":"A conta, por favor","jp":"お会計をお願いします。","romaji":"O-kaikei o onegaishimasu."},{"pt":"Você tem cardápio em inglês?","jp":"英語のメニューはありますか？","romaji":"Eigo no menyū wa arimasu ka?"},{"pt":"Com licença / Por favor (chamar atenção)","jp":"すみません。","romaji":"Sumimasen."},{"pt":"Pode escrever o valor ou mostrar na calculadora?","jp":"金額を書いてもらえますか？","romaji":"Kingaku o kaite moraemasu ka?"},{"pt":"Esse preço já inclui imposto?","jp":"これは税込（ぜいこみ）ですか？","romaji":"Kore wa zeikomi desu ka?"},{"pt":"Quero reembolso Tax-Free na saída","jp":"免税（タックスフリー）の手続きをお願いします。","romaji":"Menzē (Takkusu furī) no tetsuzuki o onegaishimasu."},{"pt":"Mala grande já enviada via Takkyubin","jp":"大きな荷物は宅急便でホテルに送りました。","romaji":"Ōkina nimotsu wa takkyūbin de hoteru ni okurimashita."},{"pt":"Tem tamanho 29,5 cm ou 30 cm?","jp":"29.5cm または 30cm のサイズはありますか？","romaji":"Nijūkyū-ten-go senchi matawa sanjū senchi no saizu wa arimasu ka?"},{"pt":"Tenho alergia / restrição alimentar","jp":"食物アレルギーがあります。","romaji":"Shokumotsu arerugī ga arimasu."},{"pt":"Onde fica a estação / plataforma?","jp":"駅・ホームはどこですか？","romaji":"Eki / hōmu wa doko desu ka?"},{"pt":"Aceita cartão ou Suica?","jp":"クレジットカードかSuicaは使えますか？","romaji":"Kurejitto kādo ka Suica wa tsukaemasu ka?"}],"regras_bagagem":[{"t":"Power Bank e Baterias de Lítio (Regra ANAC / IATA 2026 — SÓ NA CABINE)","d":"PROIBIDO despachar na mala do porão. Máximo de 2 unidades por passageiro na bagagem de mão (ao alcance, nunca no bagageiro superior se a cia restringir). Até 100 Wh (ex.: 10.000 ou 20.000 mAh a 3,7V = 37–74 Wh): liberado. Entre 100 Wh e 160 Wh: exige autorização prévia da cia aérea. Acima de 160 Wh: proibido. Novo em 2026: proibido recarregar o power bank nas tomadas/USB do avião durante o voo; isole os terminais."},{"t":"Líquidos, Aerossóis e Géis na Bagagem de Mão (Voos Internacionais)","d":"Frascos individuais de até 100 ml cada, todos acomodados dentro de 1 único saco plástico transparente com fecho zip de até 1 litro (20 × 20 cm). Acima de 100 ml (perfumes, shampoo, protetor solar grande, bebidas): vão obrigatoriamente na mala despachada."},{"t":"Remédios, Receitas e Substâncias Proibidas no Japão (MHLW / NCD)","d":"Leve remédios de uso contínuo na bagagem de mão (porão pode congelar/extraviar) na caixa original com receita em inglês (nome igual ao passaporte). Limite sem certificado prévio: até 1 mês de uso para tarjados/prescritos e até 2 meses para venda livre. PROIBIDOS no Japão mesmo com receita: anfetaminas (Adderall), cannabis/CBD/THC e descongestionantes com >10% pseudoefedrina/efedrina. Venvanse (lisdexanfetamina) e entorpecentes (codeína >1%, oxicodona, morfina) exigem autorização prévia (Yunyu Kakunin-sho) solicitada ≥14 dias antes."},{"t":"Cortantes, Eletrônicos e Isqueiros","d":"Tesouras, canivetes, lâminas soltas e ferramentas: SÓ na mala despachada (barbeador descartável comum pode ir na mão). Notebooks, tablets, câmeras, consoles portáteis e cigarros eletrônicos/vapes (limite Japão: 120 ml líquido / 60 cartuchos): SEMPRE na bagagem de mão. Isqueiro: máx. 1 comum no bolso/corpo (proibido na mala despachada)."},{"t":"Alimentos, Carnes e Produtos Frescos na Entrada do Japão","d":"PROIBIDO entrar no Japão com carnes, embutidos, presunto, salame, jerky, frutas frescas, sementes e vegetais sem certificado sanitário (multas pesadas e apreensão no aeroporto). Snacks industrializados lacrados (biscoitos, chocolates, café) são permitidos."},{"t":"Pesos, Medidas e Bagagem no Shinkansen","d":"Voos internacionais padrão: 1 mala de mão até 10 kg (55 × 35 × 25 cm) + 1 item pessoal + malas despachadas de até 23 kg cada (158 cm lineares). No Shinkansen (D10 e D19), malas grandes com soma A+L+C acima de 160 cm exigem reserva de assento com espaço para bagagem."}],"valores_moeda_jp":[{"jp":"ひゃくえん","kanji":"100円 · 百円","romaji":"Hyaku-en","valor":"¥ 100 (~R$ 3,70)","uso":"Moeda prateada sem furo! Máquina de bebida, gachapon, coin locker pequeno, taxa de Miyajima."},{"jp":"ごひゃくえん","kanji":"500円 · 五百円","romaji":"Go-hyaku-en","valor":"¥ 500 (~R$ 18,50)","uso":"Moeda maior bicolor. Coin locker médio, entrada de templos (Kinkaku-ji, Hase-dera), tigela rápida."},{"jp":"せんえん","kanji":"1,000円 · 千円","romaji":"Sen-en","valor":"¥ 1.000 (~R$ 37,00)","uso":"Nota azul. Máquinas de ramen (Ichiran), recarga de Suica, almoço econômico e táxi curto."},{"jp":"にせんえん / さんぜんえん","kanji":"2,000円 / 3,000円","romaji":"Ni-sen-en / San-zen-en","valor":"¥ 2.000 / ¥ 3.000 (~R$ 74 / R$ 111)","uso":"Disney Premier Access (DPA ~¥ 2.000–2.500), envio de mala Takkyubin (~¥ 2.500), jantar completo."},{"jp":"ごせんえん","kanji":"5,000円 · 五千円","romaji":"Go-sen-en","valor":"¥ 5.000 (~R$ 185,00)","uso":"Nota roxa. Mínimo de compra por loja no mesmo dia para liberar reembolso Tax-Free!"},{"jp":"いちまんえん","kanji":"10,000円 · 一万円","romaji":"Ichi-man-en","valor":"¥ 10.000 (~R$ 370,00)","uso":"Nota maior (1 'man' = 10 mil). Ingresso Disney/USJ (~¥ 9.500), saque ATM 7-Bank."},{"jp":"にまんえん / ごまんえん","kanji":"20,000円 / 50,000円","romaji":"Ni-man-en / Go-man-en","valor":"¥ 20.000 / ¥ 50.000 (~R$ 740 / R$ 1.850)","uso":"Atenção: 'Man' (万) multiplica por 10.000! Ex.: 'Ni-man' = 2 × 10.000 = ¥ 20.000."},{"jp":"ぜいこみ / ぜいべつ","kanji":"税込 / 税別","romaji":"Zeikomi / Zeibetsu","valor":"Com imposto / Sem imposto (+10%)","uso":"Etiquetas mostram dois preços: 'Zeikomi' é o valor final no caixa; 'Zeibetsu' soma +10%."}],"transporte_estacoes":[{"t":"Como fazer cartão físico Suica na máquina (JR East)","d":"1) Toque em 'English' no canto superior da máquina de bilhetes JR East → 2) Selecione 'Purchase new Suica' (ou cartão IC físico disponível) → 3) Escolha a carga inicial (ex.: ¥ 1.000 a ¥ 5.000 + depósito reembolsável de ¥ 500 (referência)) → 4) Insira ienes em espécie e retire cartão + recibo. Lembrete: 1 cartão por pessoa (não passa 2 pessoas na mesma catraca)."},{"t":"Guia de saídas das estações-base","d":"Shinjuku: East Exit (Hotel Gracery / Kabukicho) e South/New South Exit (Busta Shinjuku p/ Kawaguchiko). Shibuya: Hachiko Exit. Quioto: metrô Shijo / Hankyu Karasuma Saídas 24 ou 26 (com elevador). Osaka Namba: Saídas 14 ou 15-B (Dotonbori / Holiday Inn)."},{"t":"Coin Lockers e último trem (Shuden)","d":"Use armários digitais nas estações (pagos com Suica/ICOCA ou moedas de ¥ 100) antes do check-in. Trens e metrôs param entre 23:30 e 00:30 — depois disso, apenas táxi."},{"t":"Assentos no Shinkansen (viagem em 2 pessoas)","d":"No SmartEX (D10 Tóquio → Quioto), reserve os assentos E e D (fileira de 2 lugares no lado direito, com vista do Monte Fuji se o céu estiver limpo)."}],"parques_vjw":[{"t":"Regra de Ouro Disney (2 Adultos — Single Rider + DPA + Priority Pass)","d":"Chegue 1h a 1h15 antes da abertura oficial com os dois ingressos escaneados na mesma conta do app. Desde jan/2026, há fila Single Rider em Beauty and the Beast (Disneyland) e em Frozen Journey, Peter Pan's Never Land, Indiana Jones e Raging Spirits (DisneySea) — pergunte ao funcionário na entrada e aceite ir separado. Não precisa passe para entrar na área de Fantasy Springs. DPA (~¥ 2.000–¥ 2.500/pessoa): Soaring, Tower of Terror, Toy Story Mania! e Rapunzel no DisneySea; Baymax na Disneyland (se fila >70 min). Priority Pass (grátis): novo passe a cada 2h ou ao usar o atual (ative alarme no celular)."},{"t":"Dia 3 · Roteiro Completo Tokyo Disneyland (Single Rider + Priority Pass)","d":"07:45–08:30: Chegada na fila da catraca (portões abrem 15–30 min antes das 9h). 08:45 (Entrada): Priority Pass para Monsters, Inc. ou Haunted Mansion + corrida direta para Pooh's Hunny Hunt (sem Single Rider). 09:30–11:30: Enchanted Tale of Beauty and the Beast via Single Rider + Splash Mountain ou Big Thunder Mountain (próximo Priority Pass ~10:45). 11:30–13:30: Almoço antes das 12h via Mobile Order + Pirates of the Caribbean ou Star Tours. 14:00–17:30: Parada da tarde (filas caem) + The Happy Ride with Baymax (ou DPA se >70 min) + Priority Passes restantes. 18:00–21:00: Electrical Parade e repetições em Fantasyland/Tomorrowland."},{"t":"Dia 5 · Roteiro Completo Tokyo DisneySea (Fantasy Springs + Single Rider)","d":"07:30–08:30: Chegada antecipada (fila de entrada mais lenta que Disneyland). 08:45 (Entrada): DPA para Rapunzel's Lantern Festival (única grande de Fantasy Springs sem Single Rider) ou Soaring, Priority Pass para 20,000 Leagues Under the Sea + caminhada direta para Journey to the Center of the Earth (sem Single Rider). 09:45–12:00: Fantasy Springs com Anna and Elsa's Frozen Journey e Peter Pan's Never Land Adventure via Single Rider + janela DPA de Rapunzel. 12:00–14:00: Mobile Order em Fantasy Springs (Snuggly Duckling ou Royal Banquet) + Lost River Delta com Indiana Jones Adventure e Raging Spirits via Single Rider. 14:30–18:00: American Waterfront — 2º DPA para Tower of Terror ou Toy Story Mania! (filas >90 min à tarde) e fazer a outra no fim do dia. 18:30–21:00: Show Believe! Sea of Dreams ou queda brusca das filas nas últimas 1h30."},{"t":"Dia 17 · Roteiro Completo USJ (1 Dia para 2 Adultos Sem Express Pass)","d":"06:45–07:45: Chegada na fila da catraca (1h–1h30 antes; USJ abre portões 30–60 min antes do horário oficial) com ingressos no app USJ. 08:00 (Entrada): Corrida rápida ao Super Nintendo World (inclui Mario e Donkey Kong Country) antes do controle ativar — ou retirar Area Timed Entry Ticket gratuito no app na hora. 08:15–10:15: Mine Cart Madness (Donkey Kong) + Mario Kart: Koopa's Challenge via Single Rider. 10:30–12:00: Harry Potter — Forbidden Journey (Single Rider) + Flight of the Hippogriff (sem Single Rider, anda rápido). 12:00–13:30: Almoço cedo + Jurassic Park com The Flying Dinosaur (mais radical do parque) via Single Rider. 14:00–17:00: Despicable Me: Minion Mayhem + Hollywood Dream – The Ride via Single Rider. 17:30–Fechamento: JAWS + Space Fantasy – The Ride (ambas Single Rider, filas despencam na última hora)."},{"t":"USJ: Lista dos 8 Single Riders & Quando Vale Express Pass","d":"8 atrações com Single Rider na USJ: 1) Mine Cart Madness (Donkey Kong Country), 2) Mario Kart: Koopa's Challenge (Super Nintendo World), 3) Harry Potter and the Forbidden Journey (Harry Potter), 4) The Flying Dinosaur (Jurassic Park), 5) Hollywood Dream – The Ride (apenas versão para frente; Backdrop de costas não tem), 6) Space Fantasy – The Ride (Hollywood), 7) Despicable Me: Minion Mayhem (Minion Park) e 8) JAWS (Amity Village). Nota: em lotação máxima ou perto de fechar, a fila Single Rider pode fechar temporariamente. Express Pass só compensa em fim de semana, feriado ou alta temporada (compre apenas pacotes com Nintendo World ou Donkey Kong no nome)."},{"t":"Protocolo físico para dias de parque (D3, D5, D17)","d":"Use tênis já amaciado + Compeed preventivo pela manhã. Leve snacks e água do konbini para pular filas de lanche, hidrate com Pocari Sweat/Aquarius e leve power bank 10k–20k mAh na mochila de mão (o app oficial drena bateria)."},{"t":"Visit Japan Web: quando e como preencher","d":"O Visit Japan Web é gratuito e recomendado para adiantar a declaração eletrônica, mas é opcional. A declaração aduaneira também pode ser preenchida em papel no aeroporto. Se usar VJW, prepare o cadastro com antecedência e mantenha o QR acessível offline. Para compras tax-free, a regra vigente desde nov/2026 prevê compra com imposto incluído e possível devolução após confirmação alfandegária na saída. Consulte Visit Japan Web, a elegibilidade e o fluxo indicado pela loja antes de viajar."}]};
+const guiasLoaded = true;
+function ensureGuiasLoaded() { return Promise.resolve(GUIAS); }
 
 const PRE_RESERVAS = [
  {"key": "pre-voos", "dia": 0, "base": "Voos", "item": "Voos multi-city (GRU → NRT 24/10 · KIX → GRU 13/11)", "canal": "Google Flights / Cias Aéreas", "url": "https://www.google.com/travel/flights", "prazo": "330–360 dias antes (janela JÁ ABERTA — nov/dez 2026)", "urgencia": "critica"},
@@ -6691,7 +7172,7 @@ function riskBadgeHTML(risco) {
 
 // Modal accessibility & focus trap
 const modalReturnFocus = new WeakMap();
-const MODAL_IDS = ['photo-viewer-modal', 'phrase-modal', 'notif-modal', 'suica-modal', 'day-picker-modal', 'dados-modal', 'day-modal', 'gasto-modal', 'edit-gasto-modal', 'add-ck-modal'];
+const MODAL_IDS = ['global-search-modal', 'photo-viewer-modal', 'phrase-modal', 'notif-modal', 'suica-modal', 'day-picker-modal', 'dados-modal', 'day-modal', 'gasto-modal', 'edit-gasto-modal', 'add-ck-modal'];
 function getOpenModal() {
  for (const id of MODAL_IDS) {
   const el = $(id);
@@ -6911,7 +7392,12 @@ function openNotifications() {
  setModalOpen('notif-modal', true);
 }
 
-// Day Picker Modal
+// Day Picker Modal (Calendário Visual em Quadrados com Fotos)
+function getCityFallbackBg(base) {
+ if (base === 'Quioto') return B64_IMAGES.kyoto;
+ if (base === 'Osaka' || base === 'Voo') return B64_IMAGES.osaka;
+ return B64_IMAGES.tokyo;
+}
 function openDayPicker() {
  const phases = [
   {title: 'Fase 1 · Tóquio & Bate-voltas (24/10 – 01/11)', dias: DIAS.filter(d => d.dia <= 9)},
@@ -6919,17 +7405,64 @@ function openDayPicker() {
   {title: 'Fase 3 · Osaka, USJ & Hiroshima (08/11 – 12/11)', dias: DIAS.filter(d => d.dia >= 16 && d.dia <= 20)},
   {title: 'Fase 4 · Retorno KIX → Brasil (13/11)', dias: DIAS.filter(d => d.dia === 21)}
  ];
- $('day-picker-body').innerHTML = phases.map(p => `
+ const body = $('day-picker-body');
+ body.innerHTML = phases.map(p => `
   <div class="dp-phase-title">${esc(p.title)}</div>
   <div class="dp-grid">${p.dias.map(d => {
    const doneCount = d.cron.filter((_, i) => E.cronCheck[`${d.dia}-${i}`]).length;
    const allDone = doneCount === d.cron.length && d.cron.length > 0;
+   const cached = wikiPhotoCache[d.dia]?.[0]?.src || wikiPhotoCache[d.dia]?.[0]?.url;
+   const initSrc = cached || getCityFallbackBg(d.base);
    return `<button type="button" class="dp-item ${d.dia === E.diaV ? 'active' : ''}" data-pick-dia="${d.dia}">
-    <div class="dp-item-top"><span>D${String(d.dia).padStart(2, '0')} · ${formatDiaDate(d.dia).slice(5)}</span><span>${allDone ? '✓' : (CITY_CODE[d.base] || '')}</span></div>
+    <img class="dp-bg" data-dp-photo="${d.dia}" src="${initSrc}" alt="" decoding="async">
+    <div class="dp-item-top"><span class="dp-cal-badge" style="white-space:nowrap">D${String(d.dia).padStart(2, '0')} · ${formatDiaDate(d.dia).slice(5)}</span>${allDone ? '<span>✓</span>' : ''}</div>
     <div class="dp-item-sub">${esc(d.foco)}</div>
    </button>`;
   }).join('')}</div>`).join('');
  setModalOpen('day-picker-modal', true);
+
+ // Carrega fotos reais dos pontos turísticos sob demanda com pré-carregamento seguro
+ const applyPhoto = (img, url) => {
+  if (!url) return;
+  const pre = new Image();
+  pre.referrerPolicy = 'no-referrer';
+  pre.onload = () => { img.src = url; };
+  pre.src = url;
+ };
+ const loadTilePhoto = async img => {
+  const diaNum = Number(img.dataset.dpPhoto);
+  const existing = wikiPhotoCache[diaNum]?.[0]?.src || wikiPhotoCache[diaNum]?.[0]?.url;
+  if (existing) { applyPhoto(img, existing); return; }
+  const lm = WIKI_DAY_LANDMARK[diaNum];
+  if (!lm?.slugs?.length) return;
+  for (const slug of lm.slugs) {
+   try {
+    const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
+    if (!r.ok) continue;
+    const j = await r.json();
+    const rawUrl = j.thumbnail?.source || j.originalimage?.source;
+    if (rawUrl) {
+     if (!wikiPhotoCache[diaNum]) wikiPhotoCache[diaNum] = [{src: rawUrl, url: rawUrl, caption: lm.label || ''}];
+     applyPhoto(img, rawUrl);
+     return;
+    }
+   } catch (_) {}
+  }
+ };
+ const imgs = [...body.querySelectorAll('img[data-dp-photo]')];
+ if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+   entries.forEach(en => {
+    if (en.isIntersecting) {
+     obs.unobserve(en.target);
+     loadTilePhoto(en.target);
+    }
+   });
+  }, {root: body.closest('.modal-sheet') || null, rootMargin: '160px'});
+  imgs.forEach(im => obs.observe(im));
+ } else {
+  imgs.slice(0, 12).forEach(loadTilePhoto);
+ }
 }
 
 function updateHeader(screenId = activeScreen) {
@@ -6988,6 +7521,14 @@ function goTo(id, pushHash = true) {
   s.classList.toggle('active', active);
   s.setAttribute('aria-hidden', String(!active));
  });
+ // Mantém o DOM leve desmontando listas pesadas de abas inativas
+ if (target !== 'roteiro') {
+  if (activeMiniMap) { try { activeMiniMap.remove(); } catch (_) {} activeMiniMap = null; }
+  if ($('roteiro-body')) $('roteiro-body').innerHTML = '';
+ }
+ if (target !== 'checklist' && $('ck-list')) $('ck-list').innerHTML = '';
+ if (target !== 'info' && $('info-guias')) $('info-guias').innerHTML = '';
+
  document.querySelectorAll('#nav .nb').forEach(btn => {
   const isAct = btn.dataset.screen === target;
   btn.classList.toggle('active', isAct);
@@ -7000,7 +7541,10 @@ function goTo(id, pushHash = true) {
  if (target === 'roteiro') renderRoteiro();
  if (target === 'gastos') { if ($('gdia')) $('gdia').value = String(E.diaV); renderGastos(); }
  if (target === 'checklist') renderCK();
- if (target === 'info') renderGuias();
+ if (target === 'info') {
+  if (!guiasLoaded && $('info-guias')) $('info-guias').innerHTML = '<div class="card" style="margin:12px 14px;text-align:center;color:var(--text3)">Carregando guias offline…</div>';
+  ensureGuiasLoaded().then(() => { if (activeScreen === 'info') renderGuias(); });
+ }
  updateHeader(target);
  if (pushHash) syncHash(target);
 }
@@ -7801,8 +8345,11 @@ function renderHoje() {
      <span class="st-txt"><small>Hotel</small><b>${esc(d.hotel)}</b></span>
     </div>`}
     <div class="st-effort eff-${esc(d.risco || 'baixo')}">
-     <svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg>
-     <span class="st-txt"><small>${esc(RISK_LBL[d.risco] || 'Leve')}</small><b>${stepsLbl}</b></span>
+     <span class="st-effort-left">
+      <svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg>
+      <span class="st-txt"><small>${esc(RISK_LBL[d.risco] || 'Leve')}</small><b>${stepsLbl}</b></span>
+     </span>
+     <span class="st-daytype-pill">${esc(getDayType(d).label)}</span>
     </div>
    </div>
   </div>`;
@@ -8133,10 +8680,18 @@ function rtDayPanel(d) {
  const hasMiniPts = Boolean(DAY_MAP_POINTS[d.dia] && DAY_MAP_POINTS[d.dia].length);
  const mapsBody = `${hasMiniPts ? `<div id="rt-minimap" class="rt-minimap-box is-hidden" data-map-dia="${d.dia}" aria-label="Mapa interativo dos pontos do dia"></div>` : ''}${(d.mapLinks && d.mapLinks.length) ? `<div style="display:flex;flex-direction:column;gap:8px">${d.mapLinks.map(m => `<a class="ext-link-btn maps-action" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><span class="maps-action-mark">${PIN_SVG}</span><span>${esc(m.nome)}</span><span class="maps-action-tail">Abrir</span></a>`).join('')}</div>` : ''}${ru ? `<a class="route-chain-btn" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota encadeada do Dia ${d.dia}</span></a>` : ''}`;
 
- return `<div id="rt-landmark-photo"></div>${fujiHtml}<div class="rt-day-shell">
-  <div class="rt-day-side">
-   <button type="button" class="rt-wxb" id="rt-wx" data-rt-wx="1" aria-label="Atualizar clima"><small>Clima…</small></button>
-  </div>
+ const dObj = rtDate(d.dia);
+ return `<div class="rt-hero-wrap">
+   <button type="button" class="rt-hero-day-badge" onclick="openDayPicker()" aria-label="Trocar dia">
+    <small>D${String(d.dia).padStart(2, '0')}</small>
+    <b>${dObj.getDate()}</b>
+    <small>${RT_WD[dObj.getDay()]}</small>
+   </button>
+   <div class="rt-hero-wx-overlay">
+    <button type="button" class="rt-wxb" id="rt-wx" data-rt-wx="1" aria-label="Atualizar clima"><small>Clima…</small></button>
+   </div>
+   <div id="rt-landmark-photo"></div>
+  </div>${fujiHtml}<div class="rt-day-shell">
   <div class="rt-day" data-city-strip="${esc(d.base)}">
    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -8156,7 +8711,6 @@ function rtDayPanel(d) {
    ${dayRes ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${dayRes}</div>` : ''}
   </div>
  </div>
- <div class="rt-consolidated-note"><strong>Referência vs. confirmado:</strong> horários JST, tempos de deslocamento e valores em ienes são estimativas de planejamento. Confirme operação, tarifas e regras de passes perto da viagem.</div>
  <div class="hoje-acc-stack" style="margin:0 14px 12px">
   ${maAcc('ticket', 'var(--accent)', 'Cronograma<span class="noren-jp" aria-hidden="true">予定</span>', `${d.cron.length} etapas`, `<div class="rt-tl">${rtTimeline(d)}</div>`, false)}
   ${maAcc('train', '#67D8FF', 'Transporte, Saída &amp; Lockers', esc(lm ? lm.name : (CITY_CODE[d.base] || 'JR')), transpBody, false)}
@@ -8206,7 +8760,9 @@ function renderRoteiro() {
  const connBadge = d => ({1: "Chegada N'EX / Skyliner → Shinjuku", 7: "Odakyu / Romancecar → Hakone", 9: "Highway Bus → Kawaguchiko + Fujikyu", 10: "Tokaido Shinkansen → Quioto", 16: "JR Special Rapid → Osaka (Pass D16–D20)", 19: "Sanyo Shinkansen + Balsa JR → Hiroshima/Miyajima", 21: "Nankai Express / Rapi:t → KIX"}[d.dia] || '');
 
  if (routeViewMode === 'list') {
-  const cards = list.map((d, i) => {
+  const BATCH = 7;
+  let rendered = 0;
+  const renderCard = (d, i) => {
    const isToday = d.dia === (E.diaV || 1);
    const conn = connBadge(d);
    const pills = (d.cron || []).slice(0, 4).map(c => `<span class="rt-atr-pill">${esc(c.mapNome || c.a.split('(')[0].trim())}</span>`).join('');
@@ -8226,8 +8782,31 @@ function renderRoteiro() {
     </div>
     <div class="day-card-cta"><span>${esc(d.horarios || 'Roteiro completo')}</span><span>Ver Dia ›</span></div>
    </button>`;
-  }).join('');
-  $('roteiro-body').innerHTML = `<div class="route-list-intro"><b>Roteiro completo</b><span>${list.length} dia(s) encontrados</span></div>${cards}`;
+  };
+  $('roteiro-body').innerHTML = `<div class="route-list-intro"><b>Roteiro completo (${list.length} dias)</b><button type="button" class="mini-btn" onclick="routeViewMode='day';renderRoteiro();">← Modo Dia</button></div><div id="rt-list-chunk"></div><div id="rt-list-more"></div>`;
+  const chunkEl = $('rt-list-chunk'), moreEl = $('rt-list-more');
+  let listObs = null;
+  const appendNextBatch = () => {
+   const slice = list.slice(rendered, rendered + BATCH);
+   if (!slice.length) { if (listObs) listObs.disconnect(); moreEl.innerHTML = ''; return; }
+   chunkEl.insertAdjacentHTML('beforeend', slice.map((d, idx) => renderCard(d, rendered + idx)).join(''));
+   rendered += slice.length;
+   if (rendered < list.length) {
+    moreEl.innerHTML = `<div style="padding:12px 14px;text-align:center"><button type="button" class="mini-btn" id="btn-rt-more">Mostrar mais dias (${list.length - rendered} restantes)</button></div>`;
+    const btn = $('btn-rt-more');
+    if (btn) btn.onclick = appendNextBatch;
+   } else {
+    if (listObs) listObs.disconnect();
+    moreEl.innerHTML = '';
+   }
+  };
+  appendNextBatch();
+  if (rendered < list.length && 'IntersectionObserver' in window) {
+   listObs = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) appendNextBatch();
+   }, {rootMargin: '220px'});
+   listObs.observe(moreEl);
+  }
   updateHeader('roteiro');
   return;
  }
@@ -8792,13 +9371,12 @@ function renderGuias() {
 
  if (show('sos')) {
   const consJpAddr = '〒107-8633 東京都港区北青山2-11-12';
-  // SOS 110 / 119 sempre acessível no topo em 1 toque
-  h += `<div class="inf-sos-btns" style="margin-bottom:12px">
+  const sosBtnsHtml = `<div class="inf-sos-btns" style="margin-bottom:12px">
    <a href="tel:110" class="pol"><span>Polícia</span><b class="mono">110</b><small>Grátis · Acidentes</small></a>
    <a href="tel:119" class="amb"><span>Ambulância / Fogo</span><b class="mono">119</b><small>Grátis · Resgate</small></a>
   </div>`;
 
-  const consBody = `<div class="ut-consulado-card" style="margin:0">
+  const consBody = `${sosBtnsHtml}<div class="ut-consulado-card" style="margin:0">
    <div class="ut-cons-head"><b>Consulado do Brasil (Tóquio)</b><span class="hanko-stamp muted">24H</span></div>
    <p style="margin-top:4px;font-size:0.82rem">2-11-12 Kita-Aoyama, Minato-ku, Tokyo 107-8633</p>
    <div class="jp-card-box"><div class="jp-card-txt"><strong>Táxi:</strong> ${esc(consJpAddr)}</div><button type="button" class="copy-mini-btn" data-copy-phrase="${esc(consJpAddr)}">Copiar JP</button></div>
@@ -8810,7 +9388,7 @@ function renderGuias() {
    <div class="inf-seg-box"><b>Seguro viagem</b><p style="margin-top:4px">Salve apólice e telefone de emergência offline no Cofre de Vouchers.</p></div>
    <div class="inf-hosp"><b>St. Luke's International Hospital</b><p style="margin-top:4px">聖路加国際病院 (Tsukiji, Chuo-ku) — Pronto-socorro internacional.</p><div class="inf-hb"><a href="tel:+81335415151">${ic('phone')}+81 3-3541-5151</a><a href="https://hospital.luke.ac.jp/eng/" target="_blank" rel="noopener noreferrer">Site oficial</a><a href="https://www.google.com/maps/search/?api=1&query=St.+Luke%27s+International+Hospital+Tokyo" target="_blank" rel="noopener noreferrer">${PIN_SVG}Mapa</a></div></div>
   </div>`;
-  blocks.push(maAcc('alert', '#F87171', 'Consulado, Hospital 24h &amp; Seguro', 'Emergência', consBody, autoOpen));
+  blocks.push(maAcc('alert', '#F87171', 'Emergência', 'Emergência', consBody, autoOpen));
 
   const taxiBody = HOTEIS.map((ht, idx) => {
    const fullJp = `${ht.jpName}\n${ht.jpAddr}`;
@@ -8826,9 +9404,9 @@ function renderGuias() {
     </div>
    </div>`;
   }).join('');
-  blocks.push(maAcc('hotel', 'var(--warn)', 'Cartões de Táxi JP · Hotéis<span class="noren-jp" aria-hidden="true">運転手</span>', `${HOTEIS.length} hotéis`, taxiBody, autoOpen));
-  blocks.push(maAcc('bag', 'var(--ok)', 'Cartões Takkyubin (Balcão Hotel · D8/D15/D20)<span class="noren-jp" aria-hidden="true">宅急便</span>', `${TAKKYUBIN_CARDS.length} envios`, renderTakkyubinCardsHtml(), false));
-  blocks.push(maAcc('shield', 'var(--text2)', 'Contingência em Campo', `${cont.length} dicas`, `<div class="inf-list">${cont.join('')}</div>`, false));
+  blocks.push(maAcc('hotel', 'var(--warn)', 'Táxi JP<span class="noren-jp" aria-hidden="true">運転手</span>', `${HOTEIS.length} hotéis`, taxiBody, autoOpen));
+  blocks.push(maAcc('bag', 'var(--ok)', 'Takkyubin<span class="noren-jp" aria-hidden="true">宅急便</span>', `${TAKKYUBIN_CARDS.length} envios`, renderTakkyubinCardsHtml(), false));
+  blocks.push(maAcc('shield', 'var(--text2)', 'Contingência', `${cont.length} dicas`, `<div class="inf-list">${cont.join('')}</div>`, false));
  }
 
  if (show('frases')) {
@@ -8841,7 +9419,7 @@ function renderGuias() {
    </div>
    <p style="font-size:0.74rem;color:var(--text3);margin:0">Abre o Google Tradutor com o texto preenchido (online) ou pronuncia em voz alta em japonês.</p>
   </div>`;
-  blocks.push(maAcc('phone', '#67D8FF', 'Tradutor Rápido (PT ⇄ JP) &amp; Pronúncia', 'Google / Voz', trQuickBox, false));
+  blocks.push(maAcc('phone', '#67D8FF', 'Tradutor', 'Google / Voz', trQuickBox, false));
   const frasesBody = frases.map((fr, i) => {
    const urg = /m[eé]dic|socorro|ajuda|alergia/i.test(fr.pt);
    return `<div class="washi-meishi">
@@ -8855,9 +9433,9 @@ function renderGuias() {
     </div>
    </div>`;
   }).join('');
-  blocks.push(maAcc('phone', 'var(--info-ink)', 'Cartões de Balcão · Frases JP<span class="noren-jp" aria-hidden="true">日本語</span>', `${frases.length} offline`, frasesBody, autoOpen));
+  blocks.push(maAcc('phone', 'var(--info-ink)', 'Frases JP<span class="noren-jp" aria-hidden="true">日本語</span>', `${frases.length} offline`, frasesBody, autoOpen));
   const valsBody = `<div class="inf-list">${vals.map(v => `<div class="inf-card"><div class="inf-ic">${ic('cash')}</div><div class="inf-tx"><h5>${esc(v.kanji)} — <span style="color:var(--warn)">${esc(v.romaji)}</span> (${esc(v.jp)})</h5><p><b>${esc(v.valor)}</b> · ${esc(v.uso)}</p></div></div>`).join('')}</div>`;
-  blocks.push(maAcc('cash', 'var(--warn)', 'Valores em Ienes (1万 = 10.000)', `${vals.length} refs`, valsBody, false));
+  blocks.push(maAcc('cash', 'var(--warn)', 'Ienes', `${vals.length} refs`, valsBody, false));
  }
 
  if (show('reservas')) {
@@ -8871,7 +9449,7 @@ function renderGuias() {
    <p>${esc(r.canal)} · Prazo: ${esc(r.prazo)}</p>
    ${r.url ? `<div style="margin-top:8px"><a class="ext-link-btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Acessar ${esc(r.canal)}</a></div>` : ''}
   </div>`).join('');
-  blocks.push(maAcc('ticket', 'var(--accent)', 'Reservas &amp; Prazos<span class="noren-jp" aria-hidden="true">予約</span>', `${pend.length} em aberto`, resBody, autoOpen));
+  blocks.push(maAcc('ticket', 'var(--accent)', 'Reservas<span class="noren-jp" aria-hidden="true">予約</span>', `${pend.length} em aberto`, resBody, autoOpen));
  }
 
  if (show('transporte')) {
@@ -8881,7 +9459,7 @@ function renderGuias() {
    ['alert', 'Último Trem (Shuden · 00:30–00:50)', 'Trens param entre 23:30 e 00:50. Perdeu? Use o cartão Washi do hotel para táxi.'],
    ['train', 'Shinkansen & Passes (D10, D16–D20)', 'D10: SmartEX EX Hayatoku 21 (assentos E/D p/ Fuji). D16–D20: Kansai-Hiroshima Area Pass. Malas >160 cm exigem reserva de bagageiro.']
   ].map(x => card(...x));
-  blocks.push(maAcc('train', '#67D8FF', 'Transporte, Suica &amp; Conectividade', 'JR / IC', `<div class="inf-list">${[...transpCards, ...td('train', GUIAS.transporte_estacoes)].join('')}</div>`, autoOpen));
+  blocks.push(maAcc('train', '#67D8FF', 'Transporte', 'JR / IC', `<div class="inf-list">${[...transpCards, ...td('train', GUIAS.transporte_estacoes)].join('')}</div>`, autoOpen));
   const backupBody = `<div class="ut-storage-card" style="margin:0;border:none;padding:0;background:transparent">
    <h4 style="margin:0 0 4px" class="mono">${totalSaved} itens salvos offline</h4>
    <p>Gastos, checklist, status de reservas e notas ficam gravados no dispositivo.</p>
@@ -8893,17 +9471,17 @@ function renderGuias() {
    </div>
    <button type="button" class="backup-btn" data-ut-action="factory-reset" style="margin-top:10px;width:100%;border-color:var(--bad-border);background:var(--bad-bg);color:#FF948D">↻ Zerar tudo (primeiro acesso)</button>
   </div>`;
-  blocks.push(maAcc('box', 'var(--text2)', 'Armazenamento Local, Backup &amp; Reset', `${totalSaved} itens`, backupBody, false));
+  blocks.push(maAcc('box', 'var(--text2)', 'Backup', `${totalSaved} itens`, backupBody, false));
  }
 
  if (show('guias')) {
-  blocks.push(maAcc('bag', 'var(--ok)', 'Bagagem Internacional: ANAC/IATA &amp; Japão', `${bagIntl.length} regras`, `<div class="inf-list">${bagIntl.join('')}</div>`, autoOpen));
-  blocks.push(maAcc('info', 'var(--info-ink)', 'Cultura, Tax-Free 2026+ &amp; Logística', `${restNormas.length} itens`, `<div class="inf-list">${restNormas.join('')}<div class="reference-note"><b>Fonte oficial · Japan Customs</b><p>Reconfirme regras e pontos de atendimento antes de viajar.</p><a class="ext-link-btn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">Regras tax-free</a></div></div>`, false));
-  blocks.push(maAcc('bag', 'var(--warn)', 'Compras (Verba ¥120.000 · 3L–5L &amp; 29–30 cm)', 'Tóquio / Osaka', GUIAS.compras.map(c => `<div class="acc-row"><b>${esc(c.cidade)}</b>${c.itens.map(i => `<p class="acc-item-p"><b>${esc(i.l)}:</b> ${esc(i.d)}</p>`).join('')}</div>`).join(''), false));
-  blocks.push(maAcc('ticket', 'var(--accent)', 'Guia de Parques (Disney &amp; USJ) + VJW', 'D3 / D5 / D17', row(GUIAS.parques_vjw || []), false));
-  blocks.push(maAcc('meal', 'var(--ok)', 'Gastronomia &amp; Google Maps', `${GUIAS.gastronomia.length} locais`, GUIAS.gastronomia.map(g => `<div class="acc-row"><b>${esc(g.nome)}</b><p class="acc-item-p">${esc(g.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
-  blocks.push(maAcc('phone', '#67D8FF', 'Lembrancinhas, Eletrônicos &amp; Lojas', `${GUIAS.lembrancinhas_eletronicos.length} lojas`, GUIAS.lembrancinhas_eletronicos.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
-  blocks.push(maAcc('bag', 'var(--text2)', 'Alfândega Brasil (GRU) &amp; Cotas', 'US$ 1.000', row(GUIAS.alfandega_brasil || []), false));
+  blocks.push(maAcc('bag', 'var(--ok)', 'Bagagem', `${bagIntl.length} regras`, `<div class="inf-list">${bagIntl.join('')}</div>`, autoOpen));
+  blocks.push(maAcc('info', 'var(--info-ink)', 'Etiqueta', `${restNormas.length} itens`, `<div class="inf-list">${restNormas.join('')}<div class="reference-note"><b>Fonte oficial · Japan Customs</b><p>Reconfirme regras e pontos de atendimento antes de viajar.</p><a class="ext-link-btn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">Regras tax-free</a></div></div>`, false));
+  blocks.push(maAcc('bag', 'var(--warn)', 'Compras', 'Tóquio / Osaka', GUIAS.compras.map(c => `<div class="acc-row"><b>${esc(c.cidade)}</b>${c.itens.map(i => `<p class="acc-item-p"><b>${esc(i.l)}:</b> ${esc(i.d)}</p>`).join('')}</div>`).join(''), false));
+  blocks.push(maAcc('ticket', 'var(--accent)', 'Parques', 'D3 / D5 / D17', row(GUIAS.parques_vjw || []), false));
+  blocks.push(maAcc('meal', 'var(--ok)', 'Gastronomia', `${GUIAS.gastronomia.length} locais`, GUIAS.gastronomia.map(g => `<div class="acc-row"><b>${esc(g.nome)}</b><p class="acc-item-p">${esc(g.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
+  blocks.push(maAcc('phone', '#67D8FF', 'Lojas', `${GUIAS.lembrancinhas_eletronicos.length} lojas`, GUIAS.lembrancinhas_eletronicos.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
+  blocks.push(maAcc('bag', 'var(--text2)', 'Alfândega', 'US$ 1.000', row(GUIAS.alfandega_brasil || []), false));
  }
 
  h += `<div class="hoje-acc-stack">${blocks.join('')}</div>`;
@@ -9239,7 +9817,9 @@ function renderDados() {
  $('dm-body').innerHTML = nav + body;
  if ($('btn-export-json')) $('btn-export-json').onclick = exportBackupJSON;
  if ($('btn-export-csv')) $('btn-export-csv').onclick = exportGastosCSV;
- if ($('btn-export-ics-top')) $('btn-export-ics-top').onclick = exportCalendarICS;
+ if ($('btn-export-ics-top')) $('btn-export-ics-top').onclick = () => {
+  if (confirm('Deseja baixar a agenda completa da viagem (.ics) para o seu calendário?')) exportCalendarICS();
+ };
  if ($('vault-photo-grid')) {
   renderPhotoGridInto('vault-photo-grid', 'vouchers');
   $('btn-add-vault-photo').onclick = () => $('inp-vault-photo').click();
@@ -9274,8 +9854,13 @@ function openDados(tab) {
  if ($('dm-hdr')) $('dm-hdr').setAttribute('data-city-strip', curD.base);
  if ($('dm-crest-img') && !$('dm-crest-img').getAttribute('src')) $('dm-crest-img').src = B64_IMAGES.crest;
  setModalOpen('dados-modal', true);
- renderDados();
- $('dados-modal').scrollTop = 0;
+ if (!guiasLoaded) {
+  if ($('dm-body')) $('dm-body').innerHTML = '<div class="card" style="text-align:center;color:var(--text3)">Carregando dados offline…</div>';
+  ensureGuiasLoaded().then(() => { renderDados(); $('dados-modal').scrollTop = 0; });
+ } else {
+  renderDados();
+  $('dados-modal').scrollTop = 0;
+ }
 }
 
 // ===== BOOTSTRAP & EVENTS =====
@@ -9294,6 +9879,9 @@ document.addEventListener('DOMContentLoaded', () => {
  updateNotifBadge();
  if (!applyHashRoute()) goTo('hoje', false);
  fetchAutoFX(false);
+ const prefetchIdle = () => ensureGuiasLoaded();
+ if ('requestIdleCallback' in window) requestIdleCallback(prefetchIdle, {timeout: 3000});
+ else setTimeout(prefetchIdle, 1500);
 
  // Method buttons sync
  document.querySelectorAll('.method-wrap[data-target]').forEach(wrap => {
@@ -9316,6 +9904,131 @@ document.addEventListener('DOMContentLoaded', () => {
 
  // Header controls
  $('btn-dados').onclick = () => openDados();
+ const runGlobalSearch = raw => {
+  const resEl = $('gs-results');
+  if (!resEl) return;
+  const q = norm(raw || '').trim();
+  if (!q) {
+   resEl.innerHTML = '<div class="gs-item-sub" style="padding:8px 2px">Digite para buscar nos 21 dias, frases em japonês, restaurantes, hotéis e emergências.</div>';
+   return;
+  }
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const match = txt => { const n = norm(txt || ''); return tokens.every(t => n.includes(t)); };
+  const hits = [];
+
+  // 0. Resposta inteligente offline (ex-Perguntas integrado à Busca)
+  try {
+   if (typeof answerTabiQuestion === 'function') {
+    answerTabiQuestion(raw);
+    const ansEl = $('tabi-ask-ans');
+    if (ansEl && !ansEl.classList.contains('is-hidden') && ansEl.innerHTML.trim()) {
+     hits.push(`<div class="gs-item" style="border-color:var(--accent-border);background:var(--accent-soft);flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;width:100%;align-items:center"><span class="gs-item-title">Resposta rápida</span><span class="gs-cat-tag" style="color:var(--accent-ink);border-color:var(--accent-border)">Offline</span></div><div class="gs-item-sub" style="color:var(--text);font-size:13px">${ansEl.innerHTML}</div></div>`);
+    }
+   }
+  } catch (_) {}
+
+  // 1. Dias do roteiro
+  for (const d of DIAS) {
+   const blob = `${d.foco} ${d.base} ${d.transporte} ${d.dica || ''} ${(d.cron || []).map(c => c.a).join(' ')}`;
+   if (match(blob)) {
+    hits.push(`<button type="button" class="gs-item" data-gs-dia="${d.dia}"><div><div class="gs-item-title">D${d.dia} · ${esc(d.foco)}</div><div class="gs-item-sub">${esc(d.base)} · ${formatDiaDate(d.dia)}</div></div><span class="gs-cat-tag">Roteiro</span></button>`);
+   }
+  }
+  // 2. Hotéis
+  for (const h of HOTEIS) {
+   if (match(`${h.nome} ${h.cidade} ${h.bairro || ''} ${h.endereco || ''} ${h.jp || ''}`)) {
+    hits.push(`<button type="button" class="gs-item" data-gs-hotel-jp="${esc(h.jp || h.endereco || h.nome)}" data-gs-hotel-name="${esc(h.nome)}"><div><div class="gs-item-title">${esc(h.nome)}</div><div class="gs-item-sub">${esc(h.cidade)} · Toque para copiar endereço JP</div></div><span class="gs-cat-tag">Hotel</span></button>`);
+   }
+  }
+  // 3. Frases em japonês
+  for (const fr of (GUIAS.frases_jp || [])) {
+   if (match(`${fr.pt} ${fr.jp} ${fr.romaji}`)) {
+    hits.push(`<button type="button" class="gs-item" data-gs-phrase-pt="${esc(fr.pt)}" data-gs-phrase-jp="${esc(fr.jp)}" data-gs-phrase-rm="${esc(fr.romaji)}"><div><div class="gs-item-title">${esc(fr.pt)}</div><div class="gs-item-sub">${esc(fr.jp)} · ${esc(fr.romaji)}</div></div><span class="gs-cat-tag">Frase JP</span></button>`);
+   }
+  }
+  // 4. Gastronomia e Compras
+  for (const g of [...(GUIAS.gastronomia || []), ...(GUIAS.lembrancinhas_eletronicos || [])]) {
+   if (match(`${g.nome} ${g.desc}`)) {
+    hits.push(`<a class="gs-item" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer"><div><div class="gs-item-title">${esc(g.nome)}</div><div class="gs-item-sub">${esc(g.desc)}</div></div><span class="gs-cat-tag">Maps</span></a>`);
+   }
+  }
+  // 5. Checklist
+  for (const ck of getAllCK()) {
+   if (match(`${ck.t} ${ck.d || ''} ${ck.c || ''}`)) {
+    const done = Boolean(E.ck[ck.id]);
+    hits.push(`<button type="button" class="gs-item" data-gs-ck="1"><div><div class="gs-item-title">${done ? '✓ ' : ''}${esc(ck.t)}</div><div class="gs-item-sub">${esc(ck.d || ck.c || 'Checklist')}</div></div><span class="gs-cat-tag">Checklist</span></button>`);
+   }
+  }
+  // 6. Emergências e Guias
+  for (const em of (GUIAS.emergencias || [])) {
+   if (match(`${em.t} ${em.c} ${em.d}`)) {
+    hits.push(`<div class="gs-item"><div><div class="gs-item-title">${esc(em.t)} · ${esc(em.c)}</div><div class="gs-item-sub">${esc(em.d)}</div></div><span class="gs-cat-tag">SOS</span></div>`);
+   }
+  }
+  for (const g of [...(GUIAS.transporte_estacoes || []), ...(GUIAS.etiqueta || []), ...(GUIAS.contingencia || [])]) {
+   if (match(`${g.t} ${g.d}`)) {
+    hits.push(`<div class="gs-item"><div><div class="gs-item-title">${esc(g.t)}</div><div class="gs-item-sub">${esc(g.d)}</div></div><span class="gs-cat-tag">Guia</span></div>`);
+   }
+  }
+  resEl.innerHTML = hits.length
+   ? hits.slice(0, 24).join('')
+   : '<div class="gs-item-sub" style="padding:8px 2px">Nenhum resultado encontrado para esta busca.</div>';
+ };
+ const openGlobalSearch = () => {
+  setModalOpen('global-search-modal', true);
+  ensureGuiasLoaded().then(() => runGlobalSearch($('gs-input')?.value || ''));
+  setTimeout(() => $('gs-input')?.focus(), 60);
+ };
+ $('btn-global-search').onclick = openGlobalSearch;
+ $('btn-close-gs').onclick = () => setModalOpen('global-search-modal', false);
+ $('global-search-bg').onclick = () => setModalOpen('global-search-modal', false);
+ $('gs-input').addEventListener('input', e => runGlobalSearch(e.target.value));
+ $('gs-hints').addEventListener('click', e => {
+  const b = e.target.closest('[data-gs-q]');
+  if (!b) return;
+  $('gs-input').value = b.dataset.gsQ;
+  runGlobalSearch(b.dataset.gsQ);
+ });
+ $('gs-results').addEventListener('click', e => {
+  const dBtn = e.target.closest('[data-gs-dia]');
+  if (dBtn) {
+   const dn = Number(dBtn.dataset.gsDia);
+   setModalOpen('global-search-modal', false);
+   E.rotDia = dn;
+   setSelectedDia(dn);
+   goTo('roteiro');
+   return;
+  }
+  const hBtn = e.target.closest('[data-gs-hotel-jp]');
+  if (hBtn) {
+   copyTextOffline(hBtn.dataset.gsHotelJp, `Endereço de ${hBtn.dataset.gsHotelName} copiado`);
+   return;
+  }
+  const pBtn = e.target.closest('[data-gs-phrase-jp]');
+  if (pBtn) {
+   setModalOpen('global-search-modal', false);
+   openPhraseModal(pBtn.dataset.gsPhrasePt, pBtn.dataset.gsPhraseJp, pBtn.dataset.gsPhraseRm);
+   return;
+  }
+  const cBtn = e.target.closest('[data-gs-ck]');
+  if (cBtn) {
+   setModalOpen('global-search-modal', false);
+   goTo('checklist');
+  }
+ });
+ $('info-quick-chips')?.addEventListener('click', e => {
+  const chip = e.target.closest('[data-info-chip]');
+  if (!chip) return;
+  const tab = chip.dataset.infoChip;
+  E.infoTab = tab;
+  if ($('info-filter-select')) $('info-filter-select').value = tab;
+  $('info-quick-chips').querySelectorAll('[data-info-chip]').forEach(c => {
+   const act = c.dataset.infoChip === tab;
+   c.classList.toggle('active', act);
+   c.setAttribute('aria-pressed', String(act));
+  });
+  ensureGuiasLoaded().then(() => renderGuias());
+ });
  $('btn-theme-toggle').onclick = () => {
   const next = E.theme === 'washi' ? 'sumi' : 'washi';
   applyTheme(next); save();
@@ -9819,6 +10532,75 @@ document.addEventListener('DOMContentLoaded', () => {
    else if (e.key === 'ArrowRight' && E.diaV < 21) setSelectedDia(E.diaV + 1);
   }
  });
+
+ // Header retrátil no scroll (estilo Instagram)
+ let lastScrollY = window.scrollY || 0;
+ let scrollTicking = false;
+ window.addEventListener('scroll', () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+   const y = Math.max(0, window.scrollY || 0);
+   const hdr = $('hdr');
+   if (hdr) {
+    if (y < 48 || y < lastScrollY - 6) hdr.classList.remove('hdr-hidden');
+    else if (y > lastScrollY + 10 && y > 64) hdr.classList.add('hdr-hidden');
+   }
+   lastScrollY = y;
+   scrollTicking = false;
+  });
+ }, {passive: true});
+
+ // Deslizar horizontal na aba Roteiro para trocar de dia
+ const rtScreen = $('s-roteiro');
+ if (rtScreen) {
+  let sx = 0, sy = 0, swiping = false;
+  rtScreen.addEventListener('touchstart', e => {
+   if (e.touches.length !== 1 || routeViewMode !== 'day') { swiping = false; return; }
+   if (e.target.closest('#rt-minimap, .leaflet-container, input, textarea, select')) { swiping = false; return; }
+   sx = e.touches[0].clientX;
+   sy = e.touches[0].clientY;
+   swiping = true;
+  }, {passive: true});
+  rtScreen.addEventListener('touchend', e => {
+   if (!swiping || !e.changedTouches.length) return;
+   swiping = false;
+   const dx = e.changedTouches[0].clientX - sx;
+   const dy = e.changedTouches[0].clientY - sy;
+   if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+   if (dx < 0 && E.diaV < 21) setSelectedDia(E.diaV + 1);
+   else if (dx > 0 && E.diaV > 1) setSelectedDia(E.diaV - 1);
+  }, {passive: true});
+ }
+
+ // Animação suave de minimizar ao fechar "apps" na aba Úteis + botão X flutuante embaixo
+ const closeOpenInfoApp = det => {
+  if (!det || !det.open || det.classList.contains('app-closing')) return;
+  det.classList.add('app-closing');
+  $('btn-app-close-fab')?.classList.add('is-hidden');
+  setTimeout(() => {
+   det.classList.remove('app-closing');
+   det.open = false;
+  }, 210);
+ };
+ $('info-guias')?.addEventListener('click', e => {
+  const sum = e.target.closest('details.hoje-extras-acc[open] > summary');
+  if (sum) {
+   e.preventDefault();
+   closeOpenInfoApp(sum.parentElement);
+  }
+ });
+ $('info-guias')?.addEventListener('toggle', e => {
+  const det = e.target;
+  if (!det || !det.matches('details.hoje-extras-acc')) return;
+  const anyOpen = Boolean($('info-guias')?.querySelector('details.hoje-extras-acc[open]'));
+  $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
+ }, true);
+ $('btn-app-close-fab').onclick = () => {
+  const openDet = $('info-guias')?.querySelector('details.hoje-extras-acc[open]');
+  if (openDet) closeOpenInfoApp(openDet);
+  else $('btn-app-close-fab').classList.add('is-hidden');
+ };
 
  window.addEventListener('offline', () => showToast('Modo offline ativo (dados locais preservados)'));
 
