@@ -5971,6 +5971,60 @@ html[data-theme="washi"] .step-by-step li::before {
   background: rgba(196, 73, 65, 0.14) !important;
   border-color: rgba(196, 73, 65, 0.42) !important;
 }
+
+/* ===== Capa do Hoje: Range Total do Título, Tóquio Alinhado & Contraste Forte ===== */
+#s-hoje .board-focus {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 12px 14px !important;
+}
+#s-hoje .board-focus::before {
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.78) 0%, rgba(10, 14, 20, 0.62) 55%, rgba(10, 14, 20, 0.88) 100%) !important;
+}
+.hj-hero-row1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.hj-hero-row2 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+#s-hoje .board-focus .board-focus-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92);
+}
+#s-hoje .board-focus .board-focus-title span {
+  color: #E2E8F0 !important;
+  font-weight: 600 !important;
+}
+#s-hoje .board-focus .board-focus-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 2px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#s-hoje .board-focus .board-focus-meta b,
+#s-hoje .board-focus .board-focus-meta span,
+#s-hoje .board-focus .board-focus-meta small {
+  color: #F2EFE9 !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+}
 </style>
 </head>
 <body>
@@ -9096,6 +9150,26 @@ function answerTabiQuestion(rawQ) {
  $('btn-ask-open-sos')?.addEventListener('click', () => { E.infoTab = 'sos'; goTo('info'); });
 }
 
+function cleanDayTitle(foco) {
+ return String(foco || '')
+  .replace(/\s*\(\d{1,2}\/\d{1,2}[^)]*\)/g, '')
+  .replace(/\s*\((?:sáb|dom|seg|ter|qua|qui|sex)[^)]*\)/gi, '')
+  .replace(/\s*\(fora do pico\)/gi, '')
+  .replace(/\s+leve\b/gi, '')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
+}
+function splitStepTitleAndDetails(title, como) {
+ const raw = String(title || '').trim();
+ const m = raw.match(/^([^(]+?)\s*\(([^)]+)\)(.*)$/);
+ if (m && m[2].length > 18) {
+  const shortTitle = (m[1] + (m[3] || '')).trim();
+  const extra = m[2].trim();
+  const combined = extra + (como ? '. ' + como : '');
+  return {title: shortTitle, como: combined};
+ }
+ return {title: raw, como: como || ''};
+}
 function renderHoje() {
  const dCurCity = (DIAS[E.diaV - 1] || DIAS[0]).base;
  document.documentElement.dataset.city = dCurCity;
@@ -9137,17 +9211,19 @@ function renderHoje() {
  const code = CITY_CODE[d.base] || 'JPN';
  const jpCity = CITY_JP[d.base] || '日本';
  const platLabel = (d.plataforma || d.base || 'JR').trim();
- const mFoco = String(d.foco).match(/^(.+?)(?:\s+—\s+|\s+\+\s+)(.+)$/);
+ const cleanFoco = cleanDayTitle(d.foco);
+ const mFoco = cleanFoco.match(/^(.+?)(?:\s+—\s+|\s+\+\s+)(.+)$/);
  const dayDateShort = formatDiaDate(d.dia).replace(',', '').toUpperCase();
  const focoHTML = `<div class="board-focus"><img class="hj-hero-bg" id="hj-hero-bg" src="${wikiPhotoCache[d.dia]?.[0]?.src||wikiPhotoCache[d.dia]?.[0]?.url||getCityFallbackBg(d.base)}" alt="" decoding="async">
-  <span class="st-code-box">${esc(code)}</span>
-  <div class="board-focus-title">${mFoco ? `${esc(mFoco[1])} · <span>${esc(mFoco[2])}</span>` : esc(d.foco)}</div>
-  <div class="board-focus-right">
-   <span class="board-focus-day">D${String(d.dia).padStart(2, '0')} · ${esc(dayDateShort)}</span>
-   <span class="jp-anchor" aria-hidden="true">${esc(jpCity)} · ${esc(d.base)}</span>
+  <div class="hj-hero-row1">
+   <span class="st-code-box">${esc(code)}</span>
+   <div class="board-focus-title">${mFoco ? `${esc(mFoco[1])} · <span>${esc(mFoco[2])}</span>` : esc(cleanFoco)}</div>
   </div>
- <div class="hj-hero-meta-pills"><span class="hj-hero-pill" id="hj-wx-pill">☀ <b id="hj-wx-t">—</b></span><span class="hj-hero-pill ok">👣 ${Math.round(((RT_PASSOS[d.dia] || [12000])[0]) / 1000)}K</span></div></div>`;
- const hObj = HOTEIS.find(h => h.cidade === d.base);
+  <div class="hj-hero-row2">
+   <div class="board-focus-meta"><b>D${String(d.dia).padStart(2, '0')} · ${esc(dayDateShort)}</b><span>${esc(CITY_JP[d.base] || '日本')} · ${esc(d.base)}</span></div>
+   <div class="hj-hero-meta-pills"><span class="hj-hero-pill" id="hj-wx-pill">☀ <b id="hj-wx-t">—</b></span><span class="hj-hero-pill ok">👣 ${Math.round(((RT_PASSOS[d.dia] || [12000])[0]) / 1000)}K</span></div>
+  </div>
+ </div>`;
  const stepsNum = (RT_PASSOS[d.dia] || [0])[0];
  const stepsLbl = (k => (Number.isInteger(k) ? k : k.toFixed(1).replace('.', ',')) + 'K')(stepsNum / 1000);
  const lmPlat = getTransitLineMeta(platLabel + ' ' + d.transporte + ' ' + (d.stationBanner?.trem || ''));
@@ -9195,8 +9271,8 @@ function renderHoje() {
     <div class="plat-box" style="gap:6px">${getMetroRingHTML(lmPlat, platLabel)}<span class="jr-capsule" style="background:${platBg};color:${platFg};border-color:${platBg}">${esc(platLabel)}</span></div>
    </div>
    <div class="board-dest-block">
-    <h3 class="board-act-title">${esc(nc.a)}</h3>
-    ${nc.como ? `<div class="board-act-sub">${formatStepByStep(nc.como)}</div>` : ''}
+    <h3 class="board-act-title">${esc(splitStepTitleAndDetails(nc.a, nc.como).title)}</h3>
+    ${splitStepTitleAndDetails(nc.a, nc.como).como ? `<div class="board-act-sub">${formatStepByStep(splitStepTitleAndDetails(nc.a, nc.como).como)}</div>` : ''}
    </div>
    <div class="board-actions-triple">${(d.cron || []).some((_, i) => E.cronCheck[d.dia + "-" + i]) ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">↺</button>` : ''}
     <button type="button" class="btn-board primary" id="btn-complete-next-now" data-nkey="${nKey}" aria-label="Concluir etapa" title="Concluir etapa">
