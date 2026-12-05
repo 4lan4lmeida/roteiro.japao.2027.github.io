@@ -6025,6 +6025,23 @@ html[data-theme="washi"] .step-by-step li::before {
   padding-left: 0 !important;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
 }
+
+#s-hoje .board-focus .board-focus-title {
+  font-size: 15px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#s-hoje .board-focus .board-focus-meta b {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.04em !important;
+}
+#s-hoje .board-focus .board-focus-meta span {
+  font-size: 10.5px !important;
+  line-height: 1.15 !important;
+  opacity: 0.82 !important;
+}
 </style>
 </head>
 <body>
@@ -9151,13 +9168,13 @@ function answerTabiQuestion(rawQ) {
 }
 
 function cleanDayTitle(foco) {
- return String(foco || '')
-  .replace(/\s*\(\d{1,2}\/\d{1,2}[^)]*\)/g, '')
-  .replace(/\s*\((?:sáb|dom|seg|ter|qua|qui|sex)[^)]*\)/gi, '')
-  .replace(/\s*\(fora do pico\)/gi, '')
+ const s = String(foco || '')
+  .replace(/\s*\([^)]*\)/g, '')
   .replace(/\s+leve\b/gi, '')
   .replace(/\s{2,}/g, ' ')
   .trim();
+ const parts = s.split(/\s*(?:\+|—|·)\s*/).filter(Boolean);
+ return parts.length > 2 ? parts.slice(0, 2).join(' + ') : s;
 }
 function splitStepTitleAndDetails(title, como) {
  const raw = String(title || '').trim();
