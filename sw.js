@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v38';
+const CACHE_VERSION = 'japao2027-v39';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -19,7 +19,8 @@ const CACHEABLE_EXTERNAL_HOSTS = [
   'upload.wikimedia.org',
   'en.wikipedia.org',
   'basemaps.cartocdn.com',
-  'tile.openstreetmap.org'
+  'tile.openstreetmap.org',
+  'cdn.jsdelivr.net'
 ];
 
 self.addEventListener('install', event => {
