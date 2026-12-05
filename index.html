@@ -6079,6 +6079,59 @@ html[data-theme="washi"] #hdr-day {
   line-height: 1.35 !important;
   letter-spacing: 0.02em;
 }
+
+/* ===== Painel Refeições Unificado com Fotos de Comida ===== */
+#meal-list > .meal-card, #meal-list > .inf-card { display: none !important; }
+.sm-plan-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  margin-bottom: 10px;
+}
+.sm-plan-txt small {
+  display: block;
+  font: 700 10px/1.1 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--info-ink);
+  letter-spacing: 0.04em;
+}
+.sm-plan-txt b {
+  display: block;
+  font: 700 13.5px/1.25 var(--font-sans);
+  color: var(--text);
+  margin-top: 2px;
+}
+.sm-plan-txt p {
+  font: 400 11.5px/1.3 var(--font-sans);
+  color: var(--text2);
+  margin-top: 2px;
+}
+.sm-card-vis {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sm-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sm-card-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 </style>
 </head>
 <body>
@@ -9570,19 +9623,59 @@ function renderHoje() {
     .slice(0, 6);
    const pLbl = p => p === 1 ? '¥ Barato' : p === 2 ? '¥¥ Médio' : '¥¥¥ Especial';
    const dLbl = km => km < 1 ? ('Perto · ' + Math.round(km * 1000) + 'm') : km < 3 ? ('Perto · ' + km.toFixed(1) + ' km') : (km < 25 ? (km.toFixed(1) + ' km') : 'Outra área');
+   const FOOD_WIKI = {
+    ramen: 'Ramen', tsukemen: 'Tsukemen', sushi: 'Sushi', uobei: 'Conveyor_belt_sushi', sushiro: 'Conveyor_belt_sushi',
+    yakiniku: 'Yakiniku', wagyu: 'Wagyu', tonkatsu: 'Tonkatsu', maisen: 'Tonkatsu', katsukura: 'Tonkatsu',
+    gyukatsu: 'Beef_katsu', takoyaki: 'Takoyaki', okonomiyaki: 'Okonomiyaki', okonomimura: 'Okonomiyaki',
+    kushikatsu: 'Kushikatsu', tempura: 'Tempura', tendon: 'Tempura', udon: 'Udon', curry: 'Japanese_curry',
+    yakitori: 'Yakitori', omoide: 'Yakitori', gyudon: 'Gy%C5%ABdon', sukiya: 'Gy%C5%ABdon',
+    tsukiji: 'Sushi', nishiki: 'Japanese_cuisine', kuromon: 'Japanese_cuisine', dotonbori: 'Takoyaki', pontocho: 'Kaiseki'
+   };
+   const getFoodSlug = txt => {
+    const n = norm(txt || '');
+    for (const [k, slug] of Object.entries(FOOD_WIKI)) { if (n.includes(k)) return slug; }
+    return 'Japanese_cuisine';
+   };
+   window.__foodPhotoCache = window.__foodPhotoCache || {};
+   const turnPlan = (d.mealsRich || []).find(m => {
+    const tn = norm(m.turno || '');
+    if (curTurn === 'manha') return tn.includes('cafe') || tn.includes('manha');
+    if (curTurn === 'almoco') return tn.includes('almoco') || tn.includes('lanche');
+    return tn.includes('jantar');
+   });
+   const planHtml = turnPlan
+    ? '<div class="sm-plan-card"><div class="sm-plan-txt"><small>Sugestão do roteiro · ' + esc(turnPlan.horario || turnLbl) + '</small><b>' + esc(turnPlan.local) + '</b><p>' + esc(turnPlan.detalhe) + '</p></div>' + (turnPlan.url ? '<a class="ext-link-btn" style="flex-shrink:0;margin:0" href="' + esc(turnPlan.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a>' : '') + '</div>'
+    : (nearStep ? '<div class="sm-ctx-strip">Perto da etapa (' + esc(nearStep.h) + '): ' + esc(nearStep.mapNome || nearStep.a.split('(')[0].trim()) + ' · ' + esc(d.base) + '</div>' : '');
+
    box.innerHTML = '<div class="sm-turn-bar">'
     + [['manha','Manhã'],['almoco','Almoço'],['jantar','Jantar']].map(([k,l]) => '<button type="button" class="sm-turn-btn ' + (curTurn === k ? 'active' : '') + '" data-sm-turn="' + k + '">' + l + (E.mealPick[d.dia + '-' + k] ? ' ✓' : '') + '</button>').join('')
     + '</div>'
-    + (nearStep ? '<div class="sm-ctx-strip">Alinhado ao cronograma (' + esc(nearStep.h) + '): ' + esc(nearStep.mapNome || nearStep.a.split('(')[0].trim()) + ' · ' + esc(d.base) + '</div>' : '')
-    + '<div class="sm-head"><span class="sm-head-lbl">Opções p/ ' + turnLbl + (refGeo.isGps ? ' (GPS)' : '') + '</span><button type="button" class="sm-gps-btn" id="btn-sm-gps">' + (refGeo.isGps ? '📍 GPS ativo' : '📍 Perto de mim') + '</button></div>'
+    + planHtml
+    + '<div class="sm-head"><span class="sm-head-lbl">Outras opções · ' + esc(d.base) + (refGeo.isGps ? ' (GPS)' : '') + '</span><button type="button" class="sm-gps-btn" id="btn-sm-gps">' + (refGeo.isGps ? '📍 GPS ativo' : '📍 Perto de mim') + '</button></div>'
     + '<div class="sm-chips">'
     + [0, 1, 2, 3].map(v => '<button type="button" class="sm-chip ' + (pf === v ? 'active' : '') + '" data-sm-p="' + v + '">' + (v === 0 ? 'Todos' : pLbl(v)) + '</button>').join('')
     + '</div><div class="sm-list">'
-    + (items.length ? items.map(x => {
+    + (items.length ? items.map((x, idx) => {
      const isPicked = pickedName === x.g.nome;
-     return '<div class="sm-card ' + (isPicked ? 'picked' : '') + '"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist) + '</span></div></div><div class="sm-desc">' + esc(x.g.desc) + '</div><div class="sm-actions"><button type="button" class="sm-pick-btn ' + (isPicked ? 'picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? '✓ Escolhido' : 'Escolher') + '</button><a class="ext-link-btn" style="margin:0" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a></div></div>';
+     const slug = getFoodSlug(x.g.nome + ' ' + x.g.desc);
+     const initThumb = window.__foodPhotoCache[slug] || getCityFallbackBg(d.base);
+     return '<div class="sm-card ' + (isPicked ? 'picked' : '') + '"><div class="sm-card-vis"><img class="sm-thumb" data-food-slug="' + slug + '" src="' + initThumb + '" alt="" loading="lazy" decoding="async"><div class="sm-card-main"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span></div><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist) + '</span></div><div class="sm-desc">' + esc(x.g.desc) + '</div><div class="sm-actions"><button type="button" class="sm-pick-btn ' + (isPicked ? 'picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? '✓ Escolhido' : 'Escolher') + '</button><a class="ext-link-btn" style="margin:0" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a></div></div></div></div>';
     }).join('') : '<div class="sm-desc">Nenhuma opção nessa faixa de preço nesta cidade.</div>')
     + '</div>';
+   box.querySelectorAll('img[data-food-slug]').forEach(im => {
+    const sl = im.dataset.foodSlug;
+    if (window.__foodPhotoCache[sl]) { im.src = window.__foodPhotoCache[sl]; return; }
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + sl)
+     .then(r => r.ok ? r.json() : null)
+     .then(j => {
+      const u = j?.thumbnail?.source || j?.originalimage?.source;
+      if (u) {
+       window.__foodPhotoCache[sl] = u;
+       const p = new Image(); p.referrerPolicy = 'no-referrer';
+       p.onload = () => { im.src = u; }; p.src = u;
+      }
+     }).catch(() => {});
+   });
    box.querySelectorAll('[data-sm-turn]').forEach(b => { b.onclick = () => { window.__mealTurn = b.dataset.smTurn; paintSmartMeals(); }; });
    box.querySelectorAll('[data-sm-pick]').forEach(b => { b.onclick = () => { const nm = b.dataset.smPick; E.mealPick[pickKey] = (E.mealPick[pickKey] === nm ? '' : nm); save(); paintSmartMeals(); showToast(E.mealPick[pickKey] ? ('Escolhido: ' + nm) : 'Escolha removida'); }; });
    box.querySelectorAll('[data-sm-p]').forEach(b => { b.onclick = () => { window.__mealPriceF = Number(b.dataset.smP); paintSmartMeals(); }; });
