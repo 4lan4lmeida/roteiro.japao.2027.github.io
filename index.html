@@ -1694,6 +1694,108 @@ body {
 }
 /* === END ROTEIRO FLIGHTY EDITORIAL REDESIGN === */
 
+
+/* === SUB-TABS & GASTO RAPIDO REDESIGN === */
+/* 1. iOS Segmented Controls for Sub-tabs (Hoje Meals, Roteiro modes, etc.) */
+.meal-tabs,
+.rt-subtabs,
+.seg-tabs,
+.hoje-subtabs {
+  display: flex !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--surface-2) 82%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent) !important;
+}
+.meal-tab,
+.rt-subtab,
+.seg-btn,
+.hoje-subtab {
+  flex: 1;
+  border-radius: 10px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text2) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  min-height: 36px !important;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+}
+.meal-tab.active,
+.meal-tab.on,
+.rt-subtab.active,
+.seg-btn.active,
+.hoje-subtab.active {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 2. Open Full-Screen Panels in Hoje & Roteiro */
+details.hoje-extras-acc[open] > summary {
+  font-family: var(--font-display) !important;
+  font-size: 19px !important;
+  letter-spacing: -0.02em !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 45%, transparent) !important;
+}
+details.hoje-extras-acc[open] .hoje-acc-body {
+  padding-top: 12px !important;
+}
+
+/* 3. Novo Gasto Rápido (#gasto-modal) — Native iOS / Fintech Bottom Sheet */
+#gasto-modal .modal-box,
+#gasto-modal .modal-content {
+  border-radius: 24px !important;
+  padding: 20px 18px 22px !important;
+  background: var(--surface) !important;
+  border: 1px solid color-mix(in srgb, var(--line-strong, var(--line)) 65%, transparent) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+#gasto-modal h2,
+#gasto-modal h3,
+#gasto-modal .modal-title {
+  font-family: var(--font-display) !important;
+  font-size: 20px !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 14px !important;
+}
+#gasto-modal #g-valor,
+#gasto-modal input[type="number"] {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  text-align: center !important;
+  min-height: 58px !important;
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent) !important;
+  letter-spacing: -0.02em !important;
+}
+#gasto-modal #btn-gasto-recibo {
+  border-radius: 14px !important;
+  min-height: 44px !important;
+  font-weight: 600 !important;
+  background: color-mix(in srgb, var(--surface-2) 90%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--line-strong, var(--line)) 60%, transparent) !important;
+}
+#gasto-modal #g-taxfree-wrap,
+#gasto-modal .taxfree-row {
+  border-radius: 14px !important;
+  padding: 11px 14px !important;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent) !important;
+}
+#gasto-modal button[type="submit"],
+#gasto-modal #btn-salvar-gasto {
+  width: 100% !important;
+  min-height: 48px !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin-top: 8px !important;
+}
+/* === END SUB-TABS & GASTO RAPIDO REDESIGN === */
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 </head>
