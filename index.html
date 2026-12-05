@@ -9922,7 +9922,7 @@ function renderHoje() {
     .sort((a, b) => (b.turnMatch - a.turnMatch) || (a.dist - b.dist))
     .slice(0, 6);
    const pLbl = p => p === 1 ? '¥ Barato' : p === 2 ? '¥¥ Médio' : '¥¥¥ Especial';
-   const dLbl = km => km < 1 ? ('Perto · ' + Math.round(km * 1000) + 'm') : km < 3 ? ('Perto · ' + km.toFixed(1) + ' km') : (km < 25 ? (km.toFixed(1) + ' km') : 'Outra área');
+   const calcBearing = (a1,o1,a2,o2) => { const r=Math.PI/180, y=Math.sin((o2-o1)*r)*Math.cos(a2*r), x=Math.cos(a1*r)*Math.sin(a2*r)-Math.sin(a1*r)*Math.cos(a2*r)*Math.cos((o2-o1)*r); return (Math.atan2(y,x)*180/Math.PI+360)%360; }; const dLbl = (km, mt) => { const walk = Math.max(1, Math.round(km * 12)); const brg = refGeo.isGps && mt ? Math.round(calcBearing(refGeo.lat, refGeo.lng, mt.lat, mt.lng)) : null; const arr = brg !== null ? '<span data-bearing="'+brg+'" style="display:inline-block;margin-right:3px">➤</span>' : ''; return km < 1 ? (arr + Math.round(km * 1000) + 'm · ' + walk + 'min') : km < 3 ? (arr + km.toFixed(1) + ' km · ' + walk + 'min') : (km < 25 ? (arr + km.toFixed(1) + ' km') : 'Outra área'); };
    const FOOD_WIKI = {
     ramen: 'Ramen', tsukemen: 'Tsukemen', sushi: 'Sushi', uobei: 'Conveyor_belt_sushi', sushiro: 'Conveyor_belt_sushi',
     yakiniku: 'Yakiniku', wagyu: 'Wagyu', tonkatsu: 'Tonkatsu', maisen: 'Tonkatsu', katsukura: 'Tonkatsu',
@@ -9959,7 +9959,7 @@ function renderHoje() {
      const isPicked = pickedName === x.g.nome;
      const slug = getFoodSlug(x.g.nome + ' ' + x.g.desc);
      const initThumb = window.__foodPhotoCache[slug] || getCityFallbackBg(d.base);
-     return '<div class="sm-card ' + (isPicked ? 'picked' : '') + '"><div class="sm-card-vis"><img class="sm-thumb" data-food-slug="' + slug + '" src="' + initThumb + '" alt="" loading="lazy" decoding="async"><div class="sm-card-main"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span></div><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist) + '</span></div><div class="sm-desc">' + esc(x.g.desc) + '</div><div class="sm-actions"><button type="button" class="sm-pick-btn ' + (isPicked ? 'picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? '✓ Escolhido' : 'Escolher') + '</button><a class="ext-link-btn" style="margin:0" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a></div></div></div></div>';
+     return '<div class="sm-card ' + (isPicked ? 'picked' : '') + '"><div class="sm-card-vis"><img class="sm-thumb" data-food-slug="' + slug + '" src="' + initThumb + '" alt="" loading="lazy" decoding="async"><div class="sm-card-main"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span></div><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist, x.mt) + '</span></div><div class="sm-desc">' + esc(x.g.desc) + '</div><div class="sm-actions"><button type="button" class="sm-pick-btn ' + (isPicked ? 'picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? '✓ Escolhido' : 'Escolher') + '</button><a class="ext-link-btn" style="margin:0" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a></div></div></div></div>';
     }).join('') : '<div class="sm-desc">Nenhuma opção nessa faixa de preço nesta cidade.</div>')
     + '</div>';
    box.querySelectorAll('img[data-food-slug]').forEach(im => {
@@ -12440,6 +12440,52 @@ document.addEventListener('DOMContentLoaded', () => {
    });
   }).catch(() => {});
  }
+
+ // 8. Camera Receipt Capture (saves compressed photo to IndexedDB 'vouchers' offline)
+ const recBtn = document.getElementById('btn-gasto-recibo');
+ const recInp = document.getElementById('inp-gasto-recibo');
+ if (recBtn && recInp) {
+  recBtn.onclick = () => recInp.click();
+  recInp.onchange = async () => {
+   const f = recInp.files?.[0];
+   if (!f) return;
+   try {
+    const dataUrl = await compressImageFile(f, 1200, 0.78);
+    await idbPutPhoto({id: 'rec-' + Date.now(), scope: 'vouchers', name: 'Recibo D' + (E.diaV || 1), dataUrl, ts: Date.now()});
+    showToast('Recibo salvo offline no Cofre!');
+   } catch (_) { showToast('Não foi possível salvar a foto'); }
+   recInp.value = '';
+  };
+ }
+
+ // 9. Live Compass (DeviceOrientation) + Bearing helper for GPS mode
+ window.__compassHeading = null;
+ if ('DeviceOrientationEvent' in window) {
+  window.addEventListener('deviceorientation', ev => {
+   const h = typeof ev.webkitCompassHeading === 'number' ? ev.webkitCompassHeading : (typeof ev.alpha === 'number' ? (360 - ev.alpha) : null);
+   if (h !== null && !Number.isNaN(h)) {
+    window.__compassHeading = h;
+    document.querySelectorAll('[data-bearing]').forEach(el => {
+     const b = Number(el.dataset.bearing || 0);
+     el.style.transform = 'rotate(' + Math.round(b - h) + 'deg)';
+    });
+   }
+  }, {passive: true});
+ }
+
+ // 10. Live Shuden (Last Train ~00:15 JST) Alert
+ const updateShudenAndCountdown = () => {
+  const tk = getTokyoNow();
+  const minNow = tk.hour * 60 + tk.minute;
+  if (minNow >= 23 * 60 + 15 || minNow <= 15) {
+   const rem = minNow <= 15 ? (15 - minNow) : (24 * 60 + 15 - minNow);
+   const pbSpan = document.querySelector('#hoje-planb-acc > summary .hoje-sum-ico > span');
+   if (pbSpan) pbSpan.textContent = 'Último trem (Shuden) em ~' + rem + ' min!';
+  }
+ };
+ updateShudenAndCountdown();
+ setInterval(updateShudenAndCountdown, 30000);
+
 })();
 
 </script>
