@@ -6659,6 +6659,81 @@ textarea:focus {
 }
 /* === END UNIFIED DESIGN SYSTEM === */
 
+
+/* === EDITORIAL POLISH PASS (ITEMS 1-4) === */
+/* 1. Tabular numerals everywhere (clocks, yen, BRL, step numbers, percentages) */
+body,
+.num,
+.time,
+.hora,
+.price,
+.valor,
+#ck-pct,
+#hoje-jst-clock,
+.gx-u-val,
+.gx-item-val,
+.hoje-step-time,
+.rt-step-time,
+.step-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Less box-inside-box: softer hairline surfaces for nested list rows */
+#s-hoje .hoje-step-card,
+#s-roteiro .rt-step-item,
+#s-gastos .gx-item,
+#s-checklist .ck-row {
+  border-color: color-mix(in srgb, var(--line) 42%, transparent) !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--surface) 78%, transparent) !important;
+}
+
+/* 3. Tighter editorial typography hierarchy */
+h1, h2, h3,
+.day-title,
+.rt-day-title,
+.hoje-hero-title {
+  letter-spacing: -0.025em !important;
+}
+
+/* 4. Progressive disclosure for long step descriptions (tap to expand/collapse) */
+.step-como-collapsible {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+.step-como-collapsible.expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.step-como-collapsible::after {
+  content: ' · Ver mais';
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 11px;
+}
+.step-como-collapsible.expanded::after {
+  content: ' · Recolher';
+  color: var(--text3);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* 5. Crisp 1.5px stroke standard for all inline UI SVGs */
+svg.ui-ico,
+#nav svg,
+#hdr svg {
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* === END EDITORIAL POLISH PASS === */
+
 </style>
 </head>
 <body>
@@ -14867,6 +14942,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
  }, {passive: true});
 
+})();
+
+
+
+/* === EDITORIAL PROGRESSIVE DISCLOSURE === */
+(function initEditorialDisclosure() {
+  function tagLongSteps() {
+    const els = document.querySelectorAll('#s-hoje .hoje-step-desc, #s-hoje .step-como, #s-roteiro .rt-step-desc, #s-roteiro .cron-como');
+    els.forEach(el => {
+      if (el.dataset.pdInit) return;
+      if ((el.textContent || '').trim().length > 110) {
+        el.dataset.pdInit = '1';
+        el.classList.add('step-como-collapsible');
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          el.classList.toggle('expanded');
+        });
+      }
+    });
+  }
+  const mo = new MutationObserver(() => tagLongSteps());
+  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', tagLongSteps);
+  setTimeout(tagLongSteps, 400);
 })();
 
 </script>
