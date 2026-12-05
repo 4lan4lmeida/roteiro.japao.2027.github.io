@@ -5913,7 +5913,43 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
   padding: 14px 16px !important;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
 }
-#hoje-meals-acc:not([open]){display:none!important}</style>
+#hoje-meals-acc:not([open]){display:none!important}
+/* ===== Capa do Hoje: Layout Limpo em 2 Linhas (Sem Cortar Título) ===== */
+#s-hoje .board-focus {
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  gap: 8px 10px !important;
+  padding: 12px 14px !important;
+}
+#s-hoje .board-focus .st-code-box {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto !important;
+  padding: 4px 8px !important;
+}
+#s-hoje .board-focus .board-focus-title {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 15px !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+#s-hoje .board-focus .board-focus-meta {
+  grid-column: 1;
+  grid-row: 2;
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+#s-hoje .board-focus .hj-hero-meta-pills {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0 !important;
+  justify-content: flex-end !important;
+}
+</style>
 </head>
 <body>
 
