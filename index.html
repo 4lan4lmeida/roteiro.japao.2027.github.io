@@ -9423,9 +9423,7 @@ function answerTabiQuestion(rawQ) {
  }
 
  const q = norm(rawStr);
- const prevOpenDet = $('ck-list')?.querySelector('details.ck-bag-group[open]');
- const prevGi = prevOpenDet ? Number(prevOpenDet.dataset.ckGi) : -1;
- const prevScroll = prevOpenDet ? prevOpenDet.scrollTop : 0;
+ 
  let html = '';
  if (/gastar|orcamento|saldo|dinheiro|quanto|verba|ritmo/.test(q) && !/saque|atm|sobrar/.test(q)) {
   html = `<b>Orçamento D${d.dia}:</b> livre <span class="mono">${yenOnly(Math.max(0, dayRem))}</span> (${brl(Math.max(0, dayRem))}) do teto variável de ${yenOnly(sumDiaVar(d))}.<br><b>Ritmo ajustado (${remDays}d):</b> <span class="mono">${yenOnly(pace)}/dia</span> · Saldo compras: <span class="mono">${yenOnly(Math.max(0, m.comprasSaldo))}</span> · Espécie guia hoje: <span class="mono">${yenOnly(d.dinheiro)}</span>.`;
@@ -10680,6 +10678,9 @@ function getFilteredCK() {
 }
 
 function renderCK() {
+ const prevOpenDet = $('ck-list')?.querySelector('details.ck-bag-group[open]');
+ const prevGi = prevOpenDet ? Number(prevOpenDet.dataset.ckGi) : -1;
+ const prevScroll = prevOpenDet ? prevOpenDet.scrollTop : 0;
  const curDayObj = DIAS[E.diaV - 1] || DIAS[0];
  if ($('ck-hdr')) $('ck-hdr').setAttribute('data-city-strip', curDayObj.base);
  const validCats = ['Pendentes', 'Pré-viagem', 'Reservas', 'Concluídos', 'Todos', ...CK_ORD.filter(k => k !== 'Reservas')];
