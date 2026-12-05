@@ -9230,6 +9230,7 @@ function renderHoje() {
  const platBg = lmPlat ? lmPlat.color : '#242C34';
  const platFg = (lmPlat && lmPlat.color === '#FFD400') ? '#111315' : '#FFFFFF';
 
+ const hObj = HOTEIS.find(h => h.cidade === d.base) || null;
  const boardHeaderHTML = `
   ${focoHTML}
   <div class="board-header">
