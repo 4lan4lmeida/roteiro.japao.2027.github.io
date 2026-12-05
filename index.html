@@ -6384,6 +6384,34 @@ details.hoje-extras-acc[open] .rt-step-place {
 }
 .board-time-row::before { left: -10px; clip-path: inset(0 0 0 50%); }
 .board-time-row::after { right: -10px; clip-path: inset(0 50% 0 0); }
+
+/* ===== Roteiro: Foto + Card unidos como Bilhete Kippu JR ===== */
+.rt-hero-wrap { margin-bottom: 0 !important; }
+.rt-hero-wrap .rt-photo-card {
+  border-radius: 16px 16px 0 0 !important;
+  border-bottom: 0 !important;
+}
+.rt-day-shell { margin-top: 0 !important; }
+.rt-day {
+  position: relative !important;
+  border-radius: 0 0 16px 16px !important;
+  border-top: 1px dashed var(--line-strong) !important;
+  overflow: visible !important;
+}
+.rt-day::before,
+.rt-day::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  z-index: 5;
+}
+.rt-day::before { left: -10px; clip-path: inset(0 0 0 50%); }
+.rt-day::after { right: -10px; clip-path: inset(0 50% 0 0); }
 </style>
 </head>
 <body>
