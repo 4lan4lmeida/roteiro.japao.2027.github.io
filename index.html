@@ -6360,7 +6360,31 @@ details.hoje-extras-acc[open] .rt-step-place {
   padding-top: 8px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
-#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child{display:none!important}details.ck-bag-group[open].no-anim{animation:none!important}details.hoje-extras-acc[open],details.ck-bag-group[open]{transition:none!important}</style>
+#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child{display:none!important}details.ck-bag-group[open].no-anim{animation:none!important}details.hoje-extras-acc[open],details.ck-bag-group[open]{transition:none!important}
+/* ===== Detalhe Kippu JR (Recortes de Bilhete + Linha Picotada) ===== */
+.departure-board { overflow: visible !important; }
+.departure-board .board-focus { border-radius: 16px 16px 0 0 !important; }
+.board-time-row {
+  position: relative !important;
+  border-bottom: 1px dashed var(--line-strong) !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 12px !important;
+}
+.board-time-row::before,
+.board-time-row::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  z-index: 4;
+}
+.board-time-row::before { left: -10px; clip-path: inset(0 0 0 50%); }
+.board-time-row::after { right: -10px; clip-path: inset(0 50% 0 0); }
+</style>
 </head>
 <body>
 
