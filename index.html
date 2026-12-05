@@ -6246,6 +6246,42 @@ html[data-theme="washi"] #hdr-day {
 #s-roteiro details.hoje-extras-acc[open] > .hoje-acc-body {
   padding: 14px 16px calc(104px + var(--safe-bot)) !important;
 }
+
+/* ===== Checklist: Etapas abrem em Tela Cheia + Botão X Flutuante ===== */
+details.ck-bag-group[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1040 !important;
+  max-width: 600px;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--bg) !important;
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(104px + var(--safe-bot)) !important;
+  animation: appOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+details.ck-bag-group[open].app-closing {
+  animation: appMinimize 0.21s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+details.ck-bag-group[open] > summary.ckx-gt {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: calc(14px + var(--safe-top)) 16px 14px !important;
+  background: var(--hdr-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+details.ck-bag-group[open] > summary.ckx-gt::after { display: none !important; }
+details.ck-bag-group[open] > .ck-item-shell {
+  margin: 0 14px 8px !important;
+}
 </style>
 </head>
 <body>
@@ -10592,7 +10628,7 @@ function renderCK() {
   const ix = fil.map((c, idx) => ({c, idx})).sort((a, b) => CK_ORD.indexOf(a.c.cat) - CK_ORD.indexOf(b.c.cat));
   const isRes = x => x.c.cat === 'Reservas';
   const isMao = x => !isRes(x) && String(x.c.momento || '').includes('embarque');
-  window.__ckOpenGrp = window.__ckOpenGrp || {0: true};
+  window.__ckOpenGrp = window.__ckOpenGrp || {};
    const grp = (t, arr, gi) => arr.length ? `<details class="ck-bag-group" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span>${t}</span><span class="mono" style="margin-left:auto">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
   const icoMao = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--info-bg);color:var(--info-ink);margin-right:8px;flex-shrink:0">' + svgIcon('bag', 'ui-ico-sm') + '</span>';
    const icoDesp = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--ok-bg);color:var(--ok);margin-right:8px;flex-shrink:0">' + svgIcon('box', 'ui-ico-sm') + '</span>';
@@ -11991,7 +12027,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
  }, true);
  $('btn-app-close-fab').onclick = () => {
-  const openDet = document.querySelector('.screen.active details.hoje-extras-acc[open]');
+  const openDet = document.querySelector('.screen.active details.hoje-extras-acc[open], .screen.active details.ck-bag-group[open]');
   if (openDet) closeOpenInfoApp(openDet);
   else $('btn-app-close-fab').classList.add('is-hidden');
  };
@@ -12070,12 +12106,12 @@ document.addEventListener('DOMContentLoaded', () => {
  
  document.addEventListener('toggle', e => {
   const det = e.target;
-  if (!det || !det.matches('#s-gastos details.hoje-extras-acc, #s-roteiro details.hoje-extras-acc')) return;
-  const anyOpen = Boolean(document.querySelector('.screen.active details.hoje-extras-acc[open]'));
+  if (!det || !det.matches('#s-gastos details.hoje-extras-acc, #s-roteiro details.hoje-extras-acc, #s-checklist details.ck-bag-group')) return;
+  const anyOpen = Boolean(document.querySelector('.screen.active details.hoje-extras-acc[open], .screen.active details.ck-bag-group[open]'));
   $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
  }, true);
  document.addEventListener('click', e => {
-  const sum = e.target.closest('#s-gastos details.hoje-extras-acc[open] > summary, #s-roteiro details.hoje-extras-acc[open] > summary');
+  const sum = e.target.closest('#s-gastos details.hoje-extras-acc[open] > summary, #s-roteiro details.hoje-extras-acc[open] > summary, #s-checklist details.ck-bag-group[open] > summary');
   if (sum) {
    e.preventDefault();
    closeOpenInfoApp(sum.parentElement);
