@@ -1491,7 +1491,72 @@ h1,h2,h3,.day-title,.rt-day-title,.hoje-hero-title{letter-spacing:-0.025em !impo
 .step-como-collapsible::after{content:' · Ver mais';color:var(--accent);font-weight:600;font-size:11px}
 .step-como-collapsible.expanded::after{content:' · Recolher';color:var(--text3);font-weight:600;font-size:11px}
 svg.ui-ico,#nav svg,#hdr svg{stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* === EDITORIAL LUXURY DIRECTION === */
+:root {
+  --font-display: 'Shippori Mincho', Georgia, 'Hiragino Mincho ProN', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial Serif for Hero Day/City Titles & Main Headers */
+.hoje-hero-title,
+.rt-day-title,
+#s-hoje h1,
+#s-roteiro h2.rt-title,
+.modal-title,
+#hdr-title {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 90% Monochrome + 1 Accent: Calm down loud multi-colored tags/badges */
+.tag,
+.badge,
+.pill:not(.active):not(.on),
+.chip:not(.active):not(.on) {
+  background: color-mix(in srgb, var(--surface-2) 82%, transparent) !important;
+  color: var(--text2) !important;
+  border: 1px solid color-mix(in srgb, var(--line-strong, var(--line)) 55%, transparent) !important;
+}
+
+/* Active state uses the single refined Akane accent */
+.pill.active,
+.pill.on,
+.chip.active,
+.chip.on,
+.filter-btn.active,
+.gx-filter-btn.active {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+}
+
+/* Breathing, Cinematic Hero Photography */
+#s-hoje .hoje-hero-photo,
+#s-roteiro .rt-photo-card {
+  border-radius: 22px !important;
+  overflow: hidden !important;
+}
+#s-hoje .hoje-hero-photo::after,
+#s-roteiro .rt-photo-card::after {
+  background: linear-gradient(to top, rgba(10, 14, 20, 0.88) 0%, rgba(10, 14, 20, 0.25) 48%, rgba(10, 14, 20, 0.04) 100%) !important;
+}
+
+/* Airy Magazine Rhythm */
+.screen > * + * {
+  margin-top: 14px !important;
+}
+/* === END EDITORIAL LUXURY DIRECTION === */
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
