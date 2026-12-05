@@ -9423,6 +9423,9 @@ function answerTabiQuestion(rawQ) {
  }
 
  const q = norm(rawStr);
+ const prevOpenDet = $('ck-list')?.querySelector('details.ck-bag-group[open]');
+ const prevGi = prevOpenDet ? Number(prevOpenDet.dataset.ckGi) : -1;
+ const prevScroll = prevOpenDet ? prevOpenDet.scrollTop : 0;
  let html = '';
  if (/gastar|orcamento|saldo|dinheiro|quanto|verba|ritmo/.test(q) && !/saque|atm|sobrar/.test(q)) {
   html = `<b>Orçamento D${d.dia}:</b> livre <span class="mono">${yenOnly(Math.max(0, dayRem))}</span> (${brl(Math.max(0, dayRem))}) do teto variável de ${yenOnly(sumDiaVar(d))}.<br><b>Ritmo ajustado (${remDays}d):</b> <span class="mono">${yenOnly(pace)}/dia</span> · Saldo compras: <span class="mono">${yenOnly(Math.max(0, m.comprasSaldo))}</span> · Espécie guia hoje: <span class="mono">${yenOnly(d.dinheiro)}</span>.`;
@@ -10732,9 +10735,7 @@ function renderCK() {
   const isRes = x => x.c.cat === 'Reservas';
   const isMao = x => !isRes(x) && String(x.c.momento || '').includes('embarque');
   window.__ckOpenGrp = window.__ckOpenGrp || {};
-   const prevOpenDet = $('ck-list')?.querySelector('details.ck-bag-group[open]');
-   const prevGi = prevOpenDet ? Number(prevOpenDet.dataset.ckGi) : -1;
-   const prevScroll = prevOpenDet ? prevOpenDet.scrollTop : 0;
+   
    const grp = (t, arr, gi) => arr.length ? `<details class="ck-bag-group${prevGi === gi ? ' no-anim' : ''}" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span>${t}</span><span class="mono" style="margin-left:auto">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
   const icoMao = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--info-bg);color:var(--info-ink);margin-right:8px;flex-shrink:0">' + svgIcon('bag', 'ui-ico-sm') + '</span>';
    const icoDesp = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--ok-bg);color:var(--ok);margin-right:8px;flex-shrink:0">' + svgIcon('box', 'ui-ico-sm') + '</span>';
