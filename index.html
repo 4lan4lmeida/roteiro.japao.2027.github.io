@@ -6504,6 +6504,161 @@ html[data-jst-sky="night"] { --jst-sky: radial-gradient(ellipse at 50% -15%, rgb
   pointer-events: none;
   animation: touchRipple 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* === UNIFIED DESIGN SYSTEM — JAPAN 2027 === */
+:root {
+  --ds-radius-xl: 22px;
+  --ds-radius-lg: 18px;
+  --ds-radius-md: 14px;
+  --ds-radius-sm: 10px;
+  --ds-radius-pill: 999px;
+  --ds-gap: 12px;
+  --ds-pad-x: 16px;
+  --ds-surface: color-mix(in srgb, var(--surface) 92%, transparent);
+  --ds-surface-solid: var(--surface);
+  --ds-surface-elev: color-mix(in srgb, var(--surface-2) 86%, var(--surface));
+  --ds-border: color-mix(in srgb, var(--line-strong, var(--line)) 65%, transparent);
+  --ds-highlight: rgba(255, 255, 255, 0.06);
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.14);
+  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Unified Screen Canvas & Spacing Rhythm */
+.screen {
+  padding-left: var(--ds-pad-x) !important;
+  padding-right: var(--ds-pad-x) !important;
+}
+.screen > * + * {
+  margin-top: var(--ds-gap);
+}
+
+/* 2. Unified Card Grammar across ALL 5 tabs (Hoje, Roteiro, Gastos, Checklist, Úteis) */
+#s-hoje .hoje-card,
+#s-hoje .hoje-budget-card,
+#s-hoje .hoje-mini-card,
+#s-hoje .hoje-step-card,
+#s-roteiro .rt-day-card,
+#s-roteiro .rt-step-item,
+#s-roteiro .rt-spec-bar,
+#s-gastos .gx-u-card,
+#s-gastos .gx-item,
+#s-gastos .gx-cat-bar-wrap,
+#s-checklist .ck-bag-group,
+#s-checklist .ck-row,
+#s-uteis .info-card,
+#s-uteis .guia-card,
+#s-uteis .util-tile,
+.card {
+  border-radius: var(--ds-radius-lg) !important;
+  border: 1px solid var(--ds-border) !important;
+  box-shadow: var(--ds-shadow-sm), inset 0 1px 0 var(--ds-highlight) !important;
+  transition: transform 0.18s var(--ds-ease), border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+/* Nested / list items use consistent medium radius */
+#s-hoje .hoje-step-card,
+#s-roteiro .rt-step-item,
+#s-gastos .gx-item,
+#s-checklist .ck-row {
+  border-radius: var(--ds-radius-md) !important;
+  background: var(--ds-surface) !important;
+}
+
+/* 3. Unified Typography Hierarchy */
+.sec-title,
+.section-title,
+#s-hoje .hoje-sec-lbl,
+#s-roteiro .rt-sec-lbl,
+#s-gastos .gx-sec-lbl,
+#s-checklist .ck-sec-lbl,
+#s-uteis .ut-sec-lbl {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--text3) !important;
+}
+
+/* 4. Unified Interactive Controls (Buttons, Pills, Chips) */
+.add-btn,
+.btn-board,
+.btn-primary,
+button[type="submit"] {
+  border-radius: var(--ds-radius-md) !important;
+  min-height: 44px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 28%, transparent), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  transition: transform 0.14s var(--ds-ease), filter 0.16s ease !important;
+}
+.add-btn:active,
+.btn-board:active,
+.btn-primary:active,
+button[type="submit"]:active,
+#info-guias .util-tile:active,
+.hoje-mini-card:active {
+  transform: scale(0.97) !important;
+}
+
+/* Unified Pills & Filter Chips */
+.chip,
+.pill,
+.filter-btn,
+.gx-filter-btn,
+.rt-filter-btn {
+  border-radius: var(--ds-radius-pill) !important;
+  border: 1px solid var(--ds-border) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease !important;
+}
+
+/* 5. Unified Form Inputs & Selects across all modals & screens */
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+  border-radius: var(--ds-radius-md) !important;
+  border: 1px solid var(--ds-border) !important;
+  background: var(--ds-surface-elev) !important;
+  color: var(--text) !important;
+  min-height: 44px;
+  font-family: inherit !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent) !important;
+}
+
+/* 6. Unified Modals, Bottom Sheets & Full-Screen Panels */
+.modal-box,
+#gasto-modal .modal-content,
+#day-picker-modal .modal-content,
+#global-search-modal .modal-content {
+  border-radius: var(--ds-radius-xl) !important;
+  border: 1px solid var(--ds-border) !important;
+  background: var(--ds-surface-solid) !important;
+  box-shadow: var(--ds-shadow-md), inset 0 1px 0 var(--ds-highlight) !important;
+}
+
+/* 7. Unified Glass Header & Floating Nav Harmony */
+#hdr {
+  border-bottom: 1px solid var(--ds-border) !important;
+}
+#nav {
+  border: 1px solid var(--ds-border) !important;
+  box-shadow: var(--ds-shadow-md), inset 0 1px 0 var(--ds-highlight) !important;
+}
+/* === END UNIFIED DESIGN SYSTEM === */
+
 </style>
 </head>
 <body>
