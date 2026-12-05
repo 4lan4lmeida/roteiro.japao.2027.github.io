@@ -1555,6 +1555,81 @@ body {
 }
 /* === END EDITORIAL LUXURY DIRECTION === */
 
+
+/* === HOJE FLIGHTY EDITORIAL REDESIGN === */
+/* 1. Hero & Protagonist Next-Action Card */
+#s-hoje #next-action-wrap {
+  margin-top: 2px !important;
+}
+#s-hoje #next-action-wrap .board-card,
+#s-hoje #next-action-wrap .next-card {
+  border-radius: 22px !important;
+  border: 1px solid color-mix(in srgb, var(--line-strong, var(--line)) 65%, transparent) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+}
+#s-hoje #next-action-wrap h1,
+#s-hoje #next-action-wrap h2,
+#s-hoje #next-action-wrap .next-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+/* 2. Quick Widgets: Calm, equal-height monochrome glass strip */
+#s-hoje #hoje-quick-widgets {
+  gap: 10px !important;
+}
+#s-hoje #hoje-quick-widgets > * {
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 52%, transparent) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 3. Grouped iOS / Flighty Drawer Stack (.hoje-acc-stack) */
+#s-hoje .hoje-acc-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+#s-hoje .hoje-acc-stack > details.hoje-extras-acc:not([open]) {
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--surface) 84%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent) !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s ease, transform 0.14s ease !important;
+}
+#s-hoje .hoje-acc-stack > details.hoje-extras-acc:not([open]):active {
+  transform: scale(0.985) !important;
+}
+#s-hoje .hoje-acc-stack > details.hoje-extras-acc > summary {
+  padding: 13px 15px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  letter-spacing: -0.01em !important;
+}
+#s-hoje .hoje-sum-ico svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.7 !important;
+}
+
+/* 4. Minimalist Timeline inside Hoje Cronograma */
+#s-hoje #cronograma.tl {
+  position: relative;
+  padding-left: 4px;
+}
+#s-hoje #cronograma .tl-item {
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--surface) 76%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 40%, transparent) !important;
+  box-shadow: none !important;
+  margin-bottom: 10px !important;
+}
+/* === END HOJE FLIGHTY EDITORIAL REDESIGN === */
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 </head>
