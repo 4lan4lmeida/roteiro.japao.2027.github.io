@@ -6360,7 +6360,7 @@ details.hoje-extras-acc[open] .rt-step-place {
   padding-top: 8px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
-#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child{display:none!important}</style>
+#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child{display:none!important}details.ck-bag-group[open].no-anim{animation:none!important}</style>
 </head>
 <body>
 
@@ -10732,7 +10732,10 @@ function renderCK() {
   const isRes = x => x.c.cat === 'Reservas';
   const isMao = x => !isRes(x) && String(x.c.momento || '').includes('embarque');
   window.__ckOpenGrp = window.__ckOpenGrp || {};
-   const grp = (t, arr, gi) => arr.length ? `<details class="ck-bag-group" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span>${t}</span><span class="mono" style="margin-left:auto">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
+   const prevOpenDet = $('ck-list')?.querySelector('details.ck-bag-group[open]');
+   const prevGi = prevOpenDet ? Number(prevOpenDet.dataset.ckGi) : -1;
+   const prevScroll = prevOpenDet ? prevOpenDet.scrollTop : 0;
+   const grp = (t, arr, gi) => arr.length ? `<details class="ck-bag-group${prevGi === gi ? ' no-anim' : ''}" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span>${t}</span><span class="mono" style="margin-left:auto">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
   const icoMao = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--info-bg);color:var(--info-ink);margin-right:8px;flex-shrink:0">' + svgIcon('bag', 'ui-ico-sm') + '</span>';
    const icoDesp = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--ok-bg);color:var(--ok);margin-right:8px;flex-shrink:0">' + svgIcon('box', 'ui-ico-sm') + '</span>';
    const icoRes = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-right:8px;flex-shrink:0">' + svgIcon('ticket', 'ui-ico-sm') + '</span>';
@@ -10746,6 +10749,7 @@ function renderCK() {
  const quickBar = '<div class="ck-quick-bar">' + ['Todos', 'Pendentes', 'Concluídos'].map(k => '<button type="button" class="ck-quick-chip ' + (E.ckCat === k ? 'active' : '') + '" data-ck-quick="' + k + '">' + k + '</button>').join('') + '</div>';
  $('ck-list').innerHTML = quickBar + html + '<div class="ckx-add-wrap"><button type="button" class="add-btn" id="btn-open-add-ck">+ Adicionar Item</button></div>';
  $('ck-list').querySelectorAll('[data-ck-quick]').forEach(b => { b.onclick = () => { E.ckCat = b.dataset.ckQuick; renderCK(); }; });
+ if (prevGi >= 0) { const curOpen = $('ck-list')?.querySelector('details.ck-bag-group[open]'); if (curOpen) curOpen.scrollTop = prevScroll; }
  $('ck-list').querySelectorAll('details.ck-bag-group[data-ck-gi]').forEach(d => { d.addEventListener('toggle', () => { window.__ckOpenGrp[Number(d.dataset.ckGi)] = d.open; }); });
  $('btn-open-add-ck').onclick = () => { $('ck-new-item').value = ''; $('ck-new-desc').value = ''; $('ck-new-err').classList.add('is-hidden'); setModalOpen('add-ck-modal', true); };
  if ($('btn-ck-empty-reset')) $('btn-ck-empty-reset').onclick = () => { E.ckCat = 'Todos'; renderCK(); };
