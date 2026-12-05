@@ -6898,7 +6898,8 @@ html.low-power-mode *, html.low-power-mode *::before, html.low-power-mode *::aft
         <button type="button" class="mbtn" data-met="dinheiro" aria-pressed="false">Espécie</button>
       </div>
     </div>
-        <div style="margin:8px 0"><input type="file" id="inp-gasto-recibo" accept="image/*" capture="environment" class="is-hidden"><button type="button" class="backup-btn" id="btn-gasto-recibo" style="width:100%;justify-content:center">📷 Foto rápida de recibo / etiqueta (offline)</button></div>
+        <label style="display:flex;align-items:center;gap:8px;margin:8px 0 4px;font:600 12.5px/1.2 var(--font-sans);color:var(--text2);cursor:pointer"><input type="checkbox" id="qg-taxfree" style="width:16px;height:16px;accent-color:var(--accent)"><span>Item elegível a Tax-Free (~10% OFF)</span></label>
+    <div style="margin:8px 0"><input type="file" id="inp-gasto-recibo" accept="image/*" capture="environment" class="is-hidden"><button type="button" class="backup-btn" id="btn-gasto-recibo" style="width:100%;justify-content:center">📷 Foto rápida de recibo / etiqueta (offline)</button></div>
 <button type="button" class="add-btn" id="btn-add-gasto-modal">+ Adicionar</button>
   </div>
 </div>
@@ -12411,17 +12412,22 @@ document.addEventListener('DOMContentLoaded', () => {
   };
  }
 
- const gvInp = document.getElementById('gv');
- if (gvInp) {
-  gvInp.addEventListener('input', () => {
-   const pv = document.getElementById('gv-brl-preview');
-   const val = Number(gvInp.value || 0);
-   if (pv && val >= 5500) {
-    const tf = Math.round(val / 1.1);
-    pv.textContent += ' · Tax-Free ≈ ' + brl(tf);
-   }
-  });
- }
+ const qgVal = document.getElementById('qg-val');
+ const qgTf = document.getElementById('qg-taxfree');
+ const syncQgTaxFree = () => {
+  const pv = document.getElementById('qg-brl-preview');
+  const val = Number(qgVal?.value || 0);
+  if (!pv) return;
+  const base = pv.textContent.split(' · Tax-Free')[0];
+  if (qgTf?.checked && val > 0) {
+   const tf = Math.round(val / 1.1);
+   pv.textContent = base + ' · Tax-Free ≈ ' + brl(tf);
+  } else {
+   pv.textContent = base;
+  }
+ };
+ if (qgVal) qgVal.addEventListener('input', () => setTimeout(syncQgTaxFree, 0));
+ if (qgTf) qgTf.addEventListener('change', syncQgTaxFree);
 
  if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol)) {
   navigator.serviceWorker.getRegistration().then(reg => {
