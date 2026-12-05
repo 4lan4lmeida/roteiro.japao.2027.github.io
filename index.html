@@ -6190,6 +6190,21 @@ html[data-theme="washi"] #hdr-day {
   justify-content: center;
 }
 .sa-dismiss-btn:active { transform: scale(0.9); }
+
+/* ===== Alerta Inteligente em 1 Linha (Visível sem precisar abrir!) ===== */
+#hoje-planb-acc:not([open]) {
+  background: rgba(212, 163, 89, 0.08) !important;
+  border: 1px solid rgba(212, 163, 89, 0.28) !important;
+  border-radius: 14px !important;
+}
+#hoje-planb-acc:not([open]) > summary {
+  padding: 10px 12px !important;
+}
+#hoje-planb-acc:not([open]) .hoje-sum-ico > span {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
 </style>
 </head>
 <body>
@@ -9773,6 +9788,17 @@ function renderHoje() {
  const smartCardsCount = renderHojeSmartAlerts(d, phase, todayDia, tk, hObj) || 0;
  const totalAlerts = alertCount + smartCardsCount + advice.filter(a => a.cls !== 'ok').length;
  if ($('hoje-planb-tag')) $('hoje-planb-tag').textContent = totalAlerts ? `${totalAlerts} alerta(s)` : 'Cortes & chuva';
+ {
+  const pbSpan = document.querySelector('#hoje-planb-acc > summary .hoje-sum-ico > span');
+  if (pbSpan) {
+   const wxD = (E.wx || {})[d.dia];
+   const rainMm = wxD && Number(wxD.rain || 0);
+   if (rainMm >= 3) pbSpan.textContent = 'Chuva (' + Math.round(rainMm) + 'mm) · Ver Plano B';
+   else if (Number(E.suicaSaldo || 0) < 1000 && d.transp > 0) pbSpan.textContent = 'Suica baixo (' + yenOnly(E.suicaSaldo || 0) + ') · Recarregar';
+   else if (d.planoB) pbSpan.textContent = 'Plano B: ' + d.planoB.slice(0, 44) + (d.planoB.length > 44 ? '…' : '');
+   else pbSpan.textContent = 'Dicas & Plano B do Dia ' + d.dia;
+  }
+ }
  loadWx(d, false);
  {
   const jstH = getTokyoNow().hour;
