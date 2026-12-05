@@ -6205,6 +6205,47 @@ html[data-theme="washi"] #hdr-day {
   font-weight: 600 !important;
   line-height: 1.3 !important;
 }
+
+/* ===== Padrão Unificado Tela Cheia + Botão X (Gastos & Roteiro) ===== */
+#s-gastos details.hoje-extras-acc[open],
+#s-roteiro details.hoje-extras-acc[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1040 !important;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--bg) !important;
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  animation: appOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#s-gastos details.hoje-extras-acc[open].app-closing,
+#s-roteiro details.hoje-extras-acc[open].app-closing {
+  animation: appMinimize 0.21s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+#s-gastos details.hoje-extras-acc[open] > summary,
+#s-roteiro details.hoje-extras-acc[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: calc(14px + var(--safe-top)) 16px 14px !important;
+  background: var(--hdr-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+#s-gastos details.hoje-extras-acc[open] > summary .hoje-acc-chev,
+#s-roteiro details.hoje-extras-acc[open] > summary .hoje-acc-chev {
+  display: none !important;
+}
+#s-gastos details.hoje-extras-acc[open] > .hoje-acc-body,
+#s-roteiro details.hoje-extras-acc[open] > .hoje-acc-body {
+  padding: 14px 16px calc(104px + var(--safe-bot)) !important;
+}
 </style>
 </head>
 <body>
@@ -11950,7 +11991,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
  }, true);
  $('btn-app-close-fab').onclick = () => {
-  const openDet = $('info-guias')?.querySelector('details.hoje-extras-acc[open]') || [$('hoje-rail-acc'), $('hoje-cron-acc'), $('hoje-meals-acc'), $('hoje-planb-acc')].find(el => el && el.open) || null;
+  const openDet = document.querySelector('.screen.active details.hoje-extras-acc[open]');
   if (openDet) closeOpenInfoApp(openDet);
   else $('btn-app-close-fab').classList.add('is-hidden');
  };
@@ -12023,6 +12064,21 @@ document.addEventListener('DOMContentLoaded', () => {
      card.appendChild(b);
     }
    });
+  }
+ });
+
+ 
+ document.addEventListener('toggle', e => {
+  const det = e.target;
+  if (!det || !det.matches('#s-gastos details.hoje-extras-acc, #s-roteiro details.hoje-extras-acc')) return;
+  const anyOpen = Boolean(document.querySelector('.screen.active details.hoje-extras-acc[open]'));
+  $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
+ }, true);
+ document.addEventListener('click', e => {
+  const sum = e.target.closest('#s-gastos details.hoje-extras-acc[open] > summary, #s-roteiro details.hoje-extras-acc[open] > summary');
+  if (sum) {
+   e.preventDefault();
+   closeOpenInfoApp(sum.parentElement);
   }
  });
 
