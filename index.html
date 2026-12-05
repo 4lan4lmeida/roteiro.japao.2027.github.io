@@ -5949,7 +5949,29 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
   margin-top: 0 !important;
   justify-content: flex-end !important;
 }
-#s-hoje .board-focus .st-code-box{justify-self:start!important;align-self:center!important;width:fit-content!important;padding:3px 7px!important;font-size:11px!important}</style>
+#s-hoje .board-focus .st-code-box{justify-self:start!important;align-self:center!important;width:fit-content!important;padding:3px 7px!important;font-size:11px!important}
+/* ===== Contraste Perfeito no Tema Claro (Washi) ===== */
+html[data-theme="washi"] #s-hoje .board-focus::before {
+  background: linear-gradient(90deg, rgba(13, 19, 26, 0.84) 0%, rgba(13, 19, 26, 0.45) 55%, rgba(13, 19, 26, 0.80) 100%) !important;
+}
+html[data-theme="washi"] #s-hoje .board-focus .board-focus-title,
+html[data-theme="washi"] #s-hoje .board-focus .board-focus-title span,
+html[data-theme="washi"] #s-hoje .board-focus .board-focus-meta,
+html[data-theme="washi"] #s-hoje .board-focus .board-focus-meta * {
+  color: #F2EFE9 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+html[data-theme="washi"] #s-hoje .board-focus .st-code-box {
+  background: rgba(196, 73, 65, 0.88) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+html[data-theme="washi"] .step-by-step li::before {
+  color: var(--accent-deep) !important;
+  background: rgba(196, 73, 65, 0.14) !important;
+  border-color: rgba(196, 73, 65, 0.42) !important;
+}
+</style>
 </head>
 <body>
 
