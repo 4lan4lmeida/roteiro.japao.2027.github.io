@@ -12453,14 +12453,50 @@ document.addEventListener('DOMContentLoaded', () => {
  const recInp = document.getElementById('inp-gasto-recibo');
  if (recBtn && recInp) {
   recBtn.onclick = () => recInp.click();
+  const loadTesseract = () => {
+   if (window.Tesseract) return Promise.resolve(window.Tesseract);
+   return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload = () => res(window.Tesseract);
+    s.onerror = rej;
+    document.head.appendChild(s);
+   });
+  };
+  const extractYenFromText = txt => {
+   const clean = String(txt || '').replace(/[Oo]/g, '0');
+   const hits = [];
+   for (const m of clean.matchAll(/(?:¥|￥|JPY|total|合計)?\s*(\d{1,3}(?:[,\.]\d{3})+|\d{2,6})/gi)) {
+    const n = Number(m[1].replace(/[,\.]/g, ''));
+    if (n >= 50 && n <= 500000) hits.push({n, boost: /¥|￥|jpy|total|合計/i.test(m[0]) ? 1 : 0});
+   }
+   if (!hits.length) return 0;
+   hits.sort((a, b) => (b.boost - a.boost) || (b.n - a.n));
+   return hits[0].n;
+  };
   recInp.onchange = async () => {
    const f = recInp.files?.[0];
    if (!f) return;
+   recBtn.textContent = 'Salvando e lendo valor (OCR)…';
    try {
-    const dataUrl = await compressImageFile(f, 1200, 0.78);
+    const dataUrl = await compressImageFile(f, 1200, 0.82);
     await idbPutPhoto({id: 'rec-' + Date.now(), scope: 'vouchers', name: 'Recibo D' + (E.diaV || 1), dataUrl, ts: Date.now()});
-    showToast('Recibo salvo offline no Cofre!');
+    try {
+     const T = await loadTesseract();
+     const res = await T.recognize(dataUrl, 'eng');
+     const val = extractYenFromText(res?.data?.text || '');
+     if (val > 0) {
+      const qv = document.getElementById('qg-val');
+      if (qv) { qv.value = String(val); qv.dispatchEvent(new Event('input', {bubbles: true})); }
+      showToast('Recibo salvo + valor lido: ' + yenOnly(val));
+     } else {
+      showToast('Recibo salvo offline! Digite o valor manualmente.');
+     }
+    } catch (_) {
+     showToast('Recibo salvo offline! (OCR precisa de 1º uso online)');
+    }
    } catch (_) { showToast('Não foi possível salvar a foto'); }
+   recBtn.textContent = '📷 Foto rápida de recibo / etiqueta (offline)';
    recInp.value = '';
   };
  }
