@@ -9219,7 +9219,7 @@ function renderHoje() {
     <span class="hj-bud-inline-val ${remDia < 0 ? 'over' : ''}">${remDia < 0 ? 'Acima ' + yenOnly(Math.abs(remDia)) : 'Livre ' + yenOnly(remDia)} <small style="font-weight:500;font-size:0.78rem;color:var(--text3)">(${brl(Math.abs(remDia))})</small></span>
     <span class="hj-bud-inline-sub">Espécie guia: ${yenOnly(d.dinheiro)} · Total previsto: ${yenOnly(sumDiaTotal(d))}${d.hotelYen > 0 ? ` (incl. hotel ${yenOnly(d.hotelYen)})` : ''}</span>
    </div>
-   <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto"><span style="color:#F87171;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:4px">−${svgIcon('cash', 'ui-ico')}</span></button>
+   <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto"><span style="color:#F87171;display:inline-flex;align-items:center;justify-content:center;gap:4px"><svg style="width:12px;height:12px;display:block" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="6" x2="10" y2="6"/></svg>${svgIcon('cash', 'ui-ico')}</span></button>
   </div>
  </div>`;
  $('btn-hoje-top-gasto').onclick = openQuickGastoModal;
