@@ -5838,7 +5838,26 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
 #s-gastos #hist-card .empty-state-box { padding: 14px 8px !important; min-height: 0 !important; }
 #s-gastos #hist-card::before { display: none !important; }
 #s-gastos .hoje-acc-stack > details.hoje-extras-acc > summary { padding: 11px 14px !important; }
-#hoje-cron-acc:not([open]){display:none!important}</style>
+#hoje-cron-acc:not([open]){display:none!important}
+/* ===== Hoje Ultra-Minimalista: Sem Hotel, Relógios Iguais & Botões Só Ícone ===== */
+#s-hoje .st-hotel { display: none !important; }
+#s-hoje .board-clock-col:first-child .board-clock,
+#s-hoje .board-clock-col:nth-child(2) .board-clock.live-jst {
+  font-size: 1.45rem !important;
+  line-height: 1.15 !important;
+}
+#s-hoje .board-actions-triple .btn-board span { display: none !important; }
+#s-hoje .board-actions-triple .btn-board {
+  padding: 11px 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+#s-hoje .board-actions-triple .btn-board svg {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+}
+</style>
 </head>
 <body>
 
