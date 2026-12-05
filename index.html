@@ -6132,6 +6132,64 @@ html[data-theme="washi"] #hdr-day {
   flex-direction: column;
   gap: 4px;
 }
+
+/* ===== Ajustes e Alerta: Inteligente, Compacto e Tela Cheia ===== */
+#hoje-planb-acc[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1040 !important;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--bg) !important;
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  animation: appOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#hoje-planb-acc[open].app-closing {
+  animation: appMinimize 0.21s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+#hoje-planb-acc[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: calc(14px + var(--safe-top)) 16px 14px !important;
+  background: var(--hdr-bg) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+#hoje-planb-acc[open] > summary .hoje-acc-chev { display: none !important; }
+#hoje-planb-acc[open] > .hoje-acc-body {
+  padding: 14px 16px calc(104px + var(--safe-bot)) !important;
+}
+#hoje-smart-alerts > div, #hoje-extra > div {
+  position: relative;
+  border-radius: 14px !important;
+  padding: 11px 13px !important;
+  margin-bottom: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: var(--surface) !important;
+}
+.sa-dismiss-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0;
+  color: var(--text3);
+  font: 700 11px/1 var(--font-sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sa-dismiss-btn:active { transform: scale(0.9); }
 </style>
 </head>
 <body>
@@ -11866,7 +11924,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-app-close-fab')?.classList.toggle('is-hidden', !anyOpen);
  }, true);
  $('btn-app-close-fab').onclick = () => {
-  const openDet = $('info-guias')?.querySelector('details.hoje-extras-acc[open]') || [$('hoje-rail-acc'), $('hoje-cron-acc'), $('hoje-meals-acc')].find(el => el && el.open) || null;
+  const openDet = $('info-guias')?.querySelector('details.hoje-extras-acc[open]') || [$('hoje-rail-acc'), $('hoje-cron-acc'), $('hoje-meals-acc'), $('hoje-planb-acc')].find(el => el && el.open) || null;
   if (openDet) closeOpenInfoApp(openDet);
   else $('btn-app-close-fab').classList.add('is-hidden');
  };
@@ -11901,7 +11959,7 @@ document.addEventListener('DOMContentLoaded', () => {
    if (ma) { ma.open = true; $('btn-app-close-fab')?.classList.remove('is-hidden'); }
    return;
   }
-  const openHojeSum = e.target.closest('#hoje-cron-acc[open] > summary, #hoje-meals-acc[open] > summary');
+  const openHojeSum = e.target.closest('#hoje-cron-acc[open] > summary, #hoje-meals-acc[open] > summary, #hoje-planb-acc[open] > summary');
   if (openHojeSum) {
    e.preventDefault();
    closeOpenInfoApp(openHojeSum.parentElement);
@@ -11919,6 +11977,26 @@ document.addEventListener('DOMContentLoaded', () => {
      break;
     }
    }
+  }
+ });
+
+ 
+ $('hoje-planb-acc')?.addEventListener('toggle', () => {
+  const pb = $('hoje-planb-acc');
+  if (!pb) return;
+  $('btn-app-close-fab')?.classList.toggle('is-hidden', !pb.open);
+  if (pb.open) {
+   pb.querySelectorAll('#hoje-smart-alerts > div, #hoje-extra > div').forEach((card, i) => {
+    if (!card.querySelector('.sa-dismiss-btn') && !card.querySelector('button')) {
+     const b = document.createElement('button');
+     b.type = 'button';
+     b.className = 'sa-dismiss-btn';
+     b.title = 'Marcar como visto';
+     b.textContent = '✓';
+     b.onclick = () => { card.style.display = 'none'; showToast('Alerta marcado como visto'); };
+     card.appendChild(b);
+    }
+   });
   }
  });
 
