@@ -5913,7 +5913,7 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
   padding: 14px 16px !important;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
 }
-</style>
+#hoje-meals-acc:not([open]){display:none!important}</style>
 </head>
 <body>
 
@@ -9183,7 +9183,7 @@ function renderHoje() {
     <span class="hj-bud-inline-val ${remDia < 0 ? 'over' : ''}">${remDia < 0 ? 'Acima ' + yenOnly(Math.abs(remDia)) : 'Livre ' + yenOnly(remDia)} <small style="font-weight:500;font-size:0.78rem;color:var(--text3)">(${brl(Math.abs(remDia))})</small></span>
     <span class="hj-bud-inline-sub">Espécie guia: ${yenOnly(d.dinheiro)} · Total previsto: ${yenOnly(sumDiaTotal(d))}${d.hotelYen > 0 ? ` (incl. hotel ${yenOnly(d.hotelYen)})` : ''}</span>
    </div>
-   <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto">${svgIcon('cash', 'ui-ico-sm')} + Gasto D${d.dia}</button>
+   <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto"><span style="color:#F87171;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:4px">−${svgIcon('cash', 'ui-ico')}</span></button>
   </div>
  </div>`;
  $('btn-hoje-top-gasto').onclick = openQuickGastoModal;
