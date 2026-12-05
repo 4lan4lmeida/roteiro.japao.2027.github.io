@@ -6412,6 +6412,23 @@ details.hoje-extras-acc[open] .rt-step-place {
 }
 .rt-day::before { left: -10px; clip-path: inset(0 0 0 50%); }
 .rt-day::after { right: -10px; clip-path: inset(0 50% 0 0); }
+
+/* ===== Recursos Avançados JS (Voz, Economia de Bateria & PWA Update) ===== */
+.gs-mic-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text2); display: inline-flex; align-items: center;
+  justify-content: center; cursor: pointer; flex-shrink: 0; transition: background 0.15s, color 0.15s;
+}
+.gs-mic-btn.listening {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(196, 73, 65, 0.28);
+}
+html.low-power-mode *, html.low-power-mode *::before, html.low-power-mode *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 </style>
 </head>
 <body>
@@ -6809,7 +6826,8 @@ details.hoje-extras-acc[open] .rt-step-place {
     </div>
     <div style="padding:10px 14px 0">
       <button type="button" class="backup-btn" id="btn-open-full-route" style="width:100%;justify-content:center" onclick="routeViewMode='list';setModalOpen('dados-modal',false);goTo('roteiro');">Ver Roteiro Completo (21 dias)</button>
-    </div>
+    
+      <button type="button" class="backup-btn" id="btn-share-trip" style="width:100%;justify-content:center;margin-top:8px">Compartilhar Progresso / WhatsApp</button></div>
     <div id="dm-body"></div>
   </div>
 </div>
@@ -7048,6 +7066,7 @@ details.hoje-extras-acc[open] .rt-step-place {
     <div class="gs-input-row">
       <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="gs-input" type="search" placeholder="Pergunte ou busque (gasto, hotel, Shinkansen, ramen, 110...)" autocomplete="off">
+      <button type="button" class="gs-mic-btn" id="btn-gs-voice" aria-label="Buscar por voz" title="Buscar por voz"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button>
     </div>
     <div class="gs-hints" id="gs-hints">
       <button type="button" class="gs-hint-chip" data-gs-q="Quanto gastar hoje?">Quanto gastar hoje?</button>
@@ -12287,6 +12306,142 @@ document.addEventListener('DOMContentLoaded', () => {
   });
  }
 });
+
+// ===== ADVANCED JS ENGINE (Haptics, Web Audio, Voice, Wake Lock, Battery, Web Share, Tax-Free, PWA Update) =====
+(function initAdvancedFeatures() {
+ const haptic = (ms = 12) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {} };
+ const playStampSound = () => {
+  try {
+   const AC = window.AudioContext || window.webkitAudioContext;
+   if (!AC) return;
+   const ctx = new AC();
+   const osc = ctx.createOscillator();
+   const gain = ctx.createGain();
+   osc.type = 'triangle';
+   osc.frequency.setValueAtTime(160, ctx.currentTime);
+   osc.frequency.exponentialRampToValueAtTime(52, ctx.currentTime + 0.11);
+   gain.gain.setValueAtTime(0.18, ctx.currentTime);
+   gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+   osc.connect(gain); gain.connect(ctx.destination);
+   osc.start(); osc.stop(ctx.currentTime + 0.14);
+  } catch (_) {}
+ };
+ document.addEventListener('click', e => {
+  if (e.target.closest('#btn-complete-next-now')) { haptic([15, 30, 15]); playStampSound(); }
+  else if (e.target.closest('.ck-item, .nb, #btn-add-gasto, .sm-pick-btn')) { haptic(10); }
+ });
+
+ const micBtn = document.getElementById('btn-gs-voice');
+ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (micBtn) {
+  if (!SR) { micBtn.style.display = 'none'; }
+  else {
+   let rec = null;
+   micBtn.onclick = () => {
+    if (rec) { try { rec.stop(); } catch (_) {} rec = null; micBtn.classList.remove('listening'); return; }
+    rec = new SR();
+    rec.lang = 'pt-BR';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    micBtn.classList.add('listening');
+    haptic(15);
+    rec.onresult = ev => {
+     const txt = ev.results?.[0]?.[0]?.transcript || '';
+     const inp = document.getElementById('gs-input');
+     if (inp && txt) {
+      inp.value = txt;
+      inp.dispatchEvent(new Event('input', {bubbles: true}));
+     }
+    };
+    rec.onerror = () => { micBtn.classList.remove('listening'); rec = null; };
+    rec.onend = () => { micBtn.classList.remove('listening'); rec = null; };
+    try { rec.start(); } catch (_) { micBtn.classList.remove('listening'); rec = null; }
+   };
+  }
+ }
+
+ let wakeLock = null;
+ const setWakeLock = async on => {
+  try {
+   if (on && 'wakeLock' in navigator && !wakeLock) {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+   } else if (!on && wakeLock) {
+    await wakeLock.release(); wakeLock = null;
+   }
+  } catch (_) {}
+ };
+ const watchModal = id => {
+  const el = document.getElementById(id);
+  if (!el || !('MutationObserver' in window)) return;
+  new MutationObserver(() => setWakeLock(el.classList.contains('open'))).observe(el, {attributes: true, attributeFilter: ['class']});
+ };
+ watchModal('phrase-modal');
+ watchModal('photo-viewer-modal');
+
+ if ('getBattery' in navigator) {
+  navigator.getBattery().then(bat => {
+   const syncBat = () => {
+    const low = !bat.charging && bat.level <= 0.20;
+    document.documentElement.classList.toggle('low-power-mode', low);
+   };
+   syncBat();
+   bat.addEventListener('levelchange', syncBat);
+   bat.addEventListener('chargingchange', syncBat);
+  }).catch(() => {});
+ }
+
+ const shareBtn = document.getElementById('btn-share-trip');
+ if (shareBtn) {
+  shareBtn.onclick = async () => {
+   const doneCk = Object.values(E.ck || {}).filter(Boolean).length;
+   const totalSpent = sumGastos(E.gastos || []);
+   const dCur = DIAS[(E.diaV || 1) - 1] || DIAS[0];
+   const text = [
+    'Japão 2027 · Dia ' + dCur.dia + ' (' + dCur.base + ')',
+    '• Gastos registrados: ' + yenOnly(totalSpent) + ' (' + brl(totalSpent) + ')',
+    '• Checklist: ' + doneCk + ' itens prontos',
+    '• Roteiro: ' + window.location.href
+   ].join('\n');
+   if (navigator.share) {
+    try { await navigator.share({title: 'Japão 2027 · Progresso', text}); return; } catch (_) {}
+   }
+   copyTextOffline(text, 'Resumo copiado para colar no WhatsApp!');
+  };
+ }
+
+ const gvInp = document.getElementById('gv');
+ if (gvInp) {
+  gvInp.addEventListener('input', () => {
+   const pv = document.getElementById('gv-brl-preview');
+   const val = Number(gvInp.value || 0);
+   if (pv && val >= 5500) {
+    const tf = Math.round(val / 1.1);
+    pv.textContent += ' · Tax-Free ≈ ' + brl(tf);
+   }
+  });
+ }
+
+ if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol)) {
+  navigator.serviceWorker.getRegistration().then(reg => {
+   if (!reg) return;
+   reg.addEventListener('updatefound', () => {
+    const nw = reg.installing;
+    if (!nw) return;
+    nw.addEventListener('statechange', () => {
+     if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+      const t = document.getElementById('toast');
+      if (t) {
+       t.innerHTML = '<span>Nova versão disponível</span> <button type="button" class="toast-undo-btn" onclick="location.reload()">Atualizar</button>';
+       t.classList.add('show');
+      }
+     }
+    });
+   });
+  }).catch(() => {});
+ }
+})();
+
 </script>
 </body>
 </html>
