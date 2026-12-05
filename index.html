@@ -9088,7 +9088,7 @@ function renderHoje() {
    <span class="board-focus-day">D${String(d.dia).padStart(2, '0')} · ${esc(dayDateShort)}</span>
    <span class="jp-anchor" aria-hidden="true">${esc(jpCity)} · ${esc(d.base)}</span>
   </div>
- <div class="hj-hero-meta-pills"><span class="hj-hero-pill" id="hj-wx-pill">☀ <b id="hj-wx-t">—</b></span><span class="hj-hero-pill ok">👣 ${stepsLbl}</span></div></div>`;
+ <div class="hj-hero-meta-pills"><span class="hj-hero-pill" id="hj-wx-pill">☀ <b id="hj-wx-t">—</b></span><span class="hj-hero-pill ok">👣 ${Math.round(((RT_PASSOS[d.dia] || [12000])[0]) / 1000)}K</span></div></div>`;
  const hObj = HOTEIS.find(h => h.cidade === d.base);
  const stepsNum = (RT_PASSOS[d.dia] || [0])[0];
  const stepsLbl = (k => (Number.isInteger(k) ? k : k.toFixed(1).replace('.', ',')) + 'K')(stepsNum / 1000);
