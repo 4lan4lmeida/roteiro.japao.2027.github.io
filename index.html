@@ -5838,7 +5838,7 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
 #s-gastos #hist-card .empty-state-box { padding: 14px 8px !important; min-height: 0 !important; }
 #s-gastos #hist-card::before { display: none !important; }
 #s-gastos .hoje-acc-stack > details.hoje-extras-acc > summary { padding: 11px 14px !important; }
-</style>
+#hoje-cron-acc:not([open]){display:none!important}</style>
 </head>
 <body>
 
@@ -8204,6 +8204,7 @@ function goTo(id, pushHash = true) {
  const target = SCREENS.includes(normId) ? normId : 'hoje';
  activeScreen = target;
  document.querySelectorAll('.screen details[open]').forEach(el => { el.open = false; });
+ $('btn-app-close-fab')?.classList.add('is-hidden');
  document.querySelectorAll('.screen').forEach(s => {
   const active = s.id === `s-${target}`;
   s.classList.toggle('active', active);
@@ -9056,7 +9057,7 @@ function renderHoje() {
   nextWrap.innerHTML = `<div class="departure-board" data-city-strip="${esc(d.base)}" aria-label="Painel de partida do dia">
    ${boardHeaderHTML}
    <div class="board-time-row">
-    <div class="board-clock-col"><span class="board-clock-lbl">PRÓXIMA (EST.)</span><div class="board-clock">${esc(nc.h)}</div></div>
+    <div class="board-clock-col"><span class="board-clock-lbl" style="display:inline-flex;align-items:center;gap:4px"><svg style="width:12px;height:12px;color:var(--accent);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>PRÓXIMA</span><div class="board-clock">${esc(nc.h)}</div></div>
     <div class="board-clock-col"><span class="board-clock-lbl jst-lbl"><i></i>AGORA JST <span class="jst-period-kanji" aria-hidden="true"></span></span><div class="board-clock live-jst">--:--</div></div>
     <div class="plat-box" style="gap:6px">${getMetroRingHTML(lmPlat, platLabel)}<span class="jr-capsule" style="background:${platBg};color:${platFg};border-color:${platBg}">${esc(platLabel)}</span></div>
    </div>
