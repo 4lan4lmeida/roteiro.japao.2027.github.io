@@ -6282,6 +6282,84 @@ details.ck-bag-group[open] > summary.ckx-gt::after { display: none !important; }
 details.ck-bag-group[open] > .ck-item-shell {
   margin: 0 14px 8px !important;
 }
+
+/* ===== Redesenho Editorial dos Painéis em Tela Cheia (Leitura Leve & Sem Cansaço) ===== */
+details.hoje-extras-acc[open] > .hoje-acc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px calc(110px + var(--safe-bot)) !important;
+}
+details.hoje-extras-acc[open] > summary .hoje-sum-ico > span {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+details.hoje-extras-acc[open] .inf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+details.hoje-extras-acc[open] .inf-card,
+details.hoje-extras-acc[open] .acc-row,
+details.hoje-extras-acc[open] .rt-g,
+details.hoje-extras-acc[open] .rt-s,
+details.hoje-extras-acc[open] .rt-note,
+details.hoje-extras-acc[open] .rt-planob,
+details.hoje-extras-acc[open] .rt-route-guide {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  box-shadow: none !important;
+}
+html[data-theme="washi"] details.hoje-extras-acc[open] .inf-card,
+html[data-theme="washi"] details.hoje-extras-acc[open] .acc-row,
+html[data-theme="washi"] details.hoje-extras-acc[open] .rt-g,
+html[data-theme="washi"] details.hoje-extras-acc[open] .rt-s,
+html[data-theme="washi"] details.hoje-extras-acc[open] .rt-note,
+html[data-theme="washi"] details.hoje-extras-acc[open] .rt-planob,
+html[data-theme="washi"] details.hoje-extras-acc[open] .rt-route-guide {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(26, 25, 23, 0.09) !important;
+}
+details.hoje-extras-acc[open] .inf-card h5,
+details.hoje-extras-acc[open] .acc-row > b,
+details.hoje-extras-acc[open] .rt-tl-c h5 {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--text) !important;
+  margin-bottom: 4px;
+}
+details.hoje-extras-acc[open] .inf-card p,
+details.hoje-extras-acc[open] .acc-item-p,
+details.hoje-extras-acc[open] .rt-s p,
+details.hoje-extras-acc[open] .rt-note p,
+details.hoje-extras-acc[open] .rt-planob p,
+details.hoje-extras-acc[open] .rt-route-guide p {
+  font-size: 13px !important;
+  line-height: 1.52 !important;
+  color: var(--text2) !important;
+}
+details.hoje-extras-acc[open] .rt-tl-it {
+  margin-bottom: 14px !important;
+}
+details.hoje-extras-acc[open] .rt-tl-c {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 16px !important;
+  padding: 13px 14px !important;
+}
+html[data-theme="washi"] details.hoje-extras-acc[open] .rt-tl-c {
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(26, 25, 23, 0.09) !important;
+}
+details.hoje-extras-acc[open] .rt-step-place {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
 </style>
 </head>
 <body>
