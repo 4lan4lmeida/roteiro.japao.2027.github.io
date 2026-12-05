@@ -5828,6 +5828,16 @@ details.ck-bag-group>summary.ckx-gt>span:first-child{display:inline-flex;align-i
   padding: 10px 6px !important;
   font-size: 11.5px !important;
 }
+
+/* ===== Gastos: Ultra-Enxuto & Refinado ===== */
+#s-gastos .gx-u-card { padding: 13px 14px !important; gap: 8px !important; }
+#s-gastos .gx-u-sub { white-space: nowrap; }
+#s-gastos .gx-u-prog { margin: 4px 0 !important; }
+#s-gastos .add-btn { padding: 11px 16px !important; margin-top: 8px !important; margin-bottom: 8px !important; }
+#s-gastos #hist-card { padding: 12px 14px !important; }
+#s-gastos #hist-card .empty-state-box { padding: 14px 8px !important; min-height: 0 !important; }
+#s-gastos #hist-card::before { display: none !important; }
+#s-gastos .hoje-acc-stack > details.hoje-extras-acc > summary { padding: 11px 14px !important; }
 </style>
 </head>
 <body>
@@ -9882,7 +9892,7 @@ function renderGastos() {
 
  const filtered = E.gastos.filter(g => (E.histCatF === 'Todas' || g.cat === E.histCatF) && (E.histMetF === 'Todos' || g.met === E.histMetF) && (!E.histOnlyDay || Number(g.dia) === E.diaV));
  const gs = E.allHist ? filtered : filtered.slice(-5);
- $('btn-toggle-hist').textContent = E.allHist ? 'Recentes' : `Todos (${filtered.length})`;
+ $('btn-toggle-hist').textContent = E.allHist ? 'Recentes' : `Todos (${filtered.length})`; $('btn-toggle-hist').classList.toggle('is-hidden', E.gastos.length === 0);
  $('hist-list').innerHTML = gs.length ? [...gs].reverse().map(g => {
   const catName = CAT_LABEL[g.cat] || g.cat;
   const metName = g.met === 'suica' ? 'Suica' : (g.met === 'cartao' ? 'Cartão' : 'Espécie');
