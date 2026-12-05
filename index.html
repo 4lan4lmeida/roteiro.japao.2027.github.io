@@ -6429,6 +6429,18 @@ html.low-power-mode *, html.low-power-mode *::before, html.low-power-mode *::aft
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* ===== Auditoria UX/UI: Contraste Washi ao Sol & Respiro Botão X ===== */
+html[data-theme="washi"] {
+  --text2: #3A3731;
+  --text3: #575248;
+}
+details.hoje-extras-acc[open] > .hoje-acc-body {
+  padding-bottom: calc(124px + var(--safe-bot)) !important;
+}
+details.ck-bag-group[open] {
+  padding-bottom: calc(124px + var(--safe-bot)) !important;
+}
 </style>
 </head>
 <body>
@@ -12477,7 +12489,7 @@ document.addEventListener('DOMContentLoaded', () => {
   recInp.onchange = async () => {
    const f = recInp.files?.[0];
    if (!f) return;
-   recBtn.textContent = 'Salvando e lendo valor (OCR)…';
+   recBtn.textContent = window.Tesseract ? 'Lendo valor do recibo (OCR)…' : 'Baixando motor OCR offline (1ª vez)…';
    try {
     const dataUrl = await compressImageFile(f, 1200, 0.82);
     await idbPutPhoto({id: 'rec-' + Date.now(), scope: 'vouchers', name: 'Recibo D' + (E.diaV || 1), dataUrl, ts: Date.now()});
