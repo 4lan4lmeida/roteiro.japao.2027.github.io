@@ -6360,7 +6360,7 @@ details.hoje-extras-acc[open] .rt-step-place {
   padding-top: 8px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
-#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child{display:none!important}details.ck-bag-group[open].no-anim{animation:none!important}</style>
+#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child{display:none!important}details.ck-bag-group[open].no-anim{animation:none!important}details.hoje-extras-acc[open],details.ck-bag-group[open]{transition:none!important}</style>
 </head>
 <body>
 
@@ -8676,7 +8676,7 @@ function openDayPicker() {
 }
 
 function updateHeader(screenId = activeScreen) {
- const names = {hoje: 'Hoje', roteiro: 'Roteiro', gastos: 'Gastos', checklist: 'Checklist', info: 'Úteis/Dados'};
+ const names = {hoje: 'Hoje', roteiro: 'Roteiro', gastos: 'Gastos', checklist: 'Checklist', info: 'Úteis'};
  $('hdr-title').textContent = names[screenId] || 'Japão 2027';
  const hp = $('hdr-prev'), hn = $('hdr-next');
  const d = DIAS[E.diaV - 1] || DIAS[0];
