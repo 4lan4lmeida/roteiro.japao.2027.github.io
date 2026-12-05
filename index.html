@@ -7947,7 +7947,7 @@ function formatDiaDate(diaNum) {
 function sumDiaTotal(d) { return d.food + d.transp + d.ingressos + d.hotelYen + d.compras; }
 function sumDiaVar(d) { return d.food + d.transp + d.ingressos + d.compras; }
 function sumGastos(list = E.gastos) { return list.reduce((s, g) => s + Number(g.v || 0), 0); }
-function getTargetLogDia() { return E.diaV || getDia(); }
+function getTargetLogastoDia() { return E.diaV || getDia(); }
 
 function getTransitLineMeta(txt) {
  const s = norm(txt || '');
@@ -9239,7 +9239,7 @@ function renderHoje() {
    <div class="hj-bud-inline-meta">
     <span class="hj-bud-inline-lbl">D${d.dia} · Variável (${yenOnly(gastoDia)} / ${yenOnly(planDia)})</span>
     <span class="hj-bud-inline-val ${remDia < 0 ? 'over' : ''}">${remDia < 0 ? 'Acima ' + yenOnly(Math.abs(remDia)) : 'Livre ' + yenOnly(remDia)} <small style="font-weight:500;font-size:0.78rem;color:var(--text3)">(${brl(Math.abs(remDia))})</small></span>
-    <div style="margin-top:8px;height:6px;border-radius:999px;background:rgba(255,255,255,0.09);overflow:hidden;width:100%"><i style="display:block;height:100%;width:${Math.min(100, Math.round((gDia / Math.max(1, dayVar)) * 100))}%;background:${gDia > dayVar ? '#F87171' : (gDia > dayVar * 0.75 ? '#D4A359' : '#34D399')};border-radius:999px;transition:width 0.3s ease"></i></div>
+    <div style="margin-top:8px;height:6px;border-radius:999px;background:rgba(255,255,255,0.09);overflow:hidden;width:100%"><i style="display:block;height:100%;width:${Math.min(100, Math.round((gastoDia / Math.max(1, planDia)) * 100))}%;background:${gastoDia > planDia ? '#F87171' : (gastoDia > planDia * 0.75 ? '#D4A359' : '#34D399')};border-radius:999px;transition:width 0.3s ease"></i></div>
    </div>
    <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto"><span style="color:#F87171;display:inline-flex;align-items:center;justify-content:center;gap:4px"><svg style="width:12px;height:12px;display:block" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="6" x2="10" y2="6"/></svg>${svgIcon('cash', 'ui-ico')}</span></button>
   </div>
@@ -10055,7 +10055,7 @@ updateHeader('gastos');
 }
 
 function pushGasto(v, cat, desc, met, diaNum) {
- const diaRef = Math.max(1, Math.min(21, Number(diaNum) || getTargetLogDia()));
+ const diaRef = Math.max(1, Math.min(21, Number(diaNum) || getTargetLogastoDia()));
  const now = new Date();
  const hora = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
  const val = Math.round(v);
@@ -10095,7 +10095,7 @@ function syncQuickCategoryPills() {
 }
 
 function openQuickGastoModal() {
- const targetDia = getTargetLogDia();
+ const targetDia = getTargetLogastoDia();
  $('mg-dia').innerHTML = DIAS.map(x => `<option value="${x.dia}">D${String(x.dia).padStart(2, '0')} · ${formatDiaDate(x.dia)} · ${esc(x.base)}</option>`).join('');
  $('mg-dia').value = String(targetDia);
  const d = DIAS[targetDia - 1];
@@ -11229,14 +11229,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const v = parseInt($('gv').value, 10);
   if (!Number.isFinite(v) || v <= 0) { setFieldError('gv', 'gv-err', 'Informe um valor maior que ¥ 0.'); $('gv').focus(); return; }
   setFieldError('gv', 'gv-err', '');
-  pushGasto(v, $('gcat').value, $('gdesc').value, E.met, Number($('gdia').value) || getTargetLogDia());
+  pushGasto(v, $('gcat').value, $('gdesc').value, E.met, Number($('gdia').value) || getTargetLogastoDia());
   $('gv').value = ''; $('gdesc').value = ''; updateLiveBrlPreview('gv', 'gv-brl-preview');
  };
  $('btn-add-gasto-modal').onclick = () => {
   const v = parseInt($('mgv').value, 10);
   if (!Number.isFinite(v) || v <= 0) { setFieldError('mgv', 'mgv-err', 'Informe um valor maior que ¥ 0.'); $('mgv').focus(); return; }
   setFieldError('mgv', 'mgv-err', '');
-  pushGasto(v, $('mgcat').value, $('mgdesc').value, E.mmet, Number($('mg-dia').value) || getTargetLogDia());
+  pushGasto(v, $('mgcat').value, $('mgdesc').value, E.mmet, Number($('mg-dia').value) || getTargetLogastoDia());
   $('mgv').value = ''; $('mgdesc').value = ''; updateLiveBrlPreview('mgv', 'mgv-brl-preview');
   setModalOpen('gasto-modal', false);
  };
