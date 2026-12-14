@@ -1,11 +1,12 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v49';
+const CACHE_VERSION = 'japao2027-v53';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const APP_SHELL = [
   './',
   './index.html',
+  './routes.json',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -49,21 +50,21 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // 1. Same-origin navigations & app shell: Network-first with instant Cache fallback
+  // 1. Same-origin navigations & app shell: Cache-first with background refresh (100% offline-ready)
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req)
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(STATIC_CACHE).then(cache => cache.put(req, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() =>
-          caches.match(req, { ignoreSearch: true })
-            .then(cached => cached || caches.match('./index.html') || caches.match('./'))
-        )
+      caches.match(req, { ignoreSearch: true }).then(cached => {
+        const net = fetch(req)
+          .then(res => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(STATIC_CACHE).then(cache => cache.put(req, copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached || caches.match('./index.html') || caches.match('./'));
+        return cached || net;
+      })
     );
     return;
   }
