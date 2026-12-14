@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v53';
+const CACHE_VERSION = 'japao2027-v54';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -19,8 +19,9 @@ const CACHEABLE_EXTERNAL_HOSTS = [
   'unpkg.com',
   'upload.wikimedia.org',
   'en.wikipedia.org',
-  'basemaps.cartocdn.com',
+  'server.arcgisonline.com',
   'tile.openstreetmap.org',
+  'cyberjapandata.gsi.go.jp',
   'cdn.jsdelivr.net'
 ];
 

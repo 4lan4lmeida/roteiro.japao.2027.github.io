@@ -1719,11 +1719,11 @@ body.rt-map-active #hdr.hdr-hidden {
   position: absolute;
   top: 10px;
   left: 12px;
-  width: 168px;
+  width: 164px;
   margin: 0;
   z-index: 30;
   background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 .rt-map-shell {
   position: relative;
@@ -1754,6 +1754,12 @@ html[data-theme="washi"] .rt-map-canvas {
   background: transparent;
   font-family: var(--font-sans);
 }
+html:not([data-theme="washi"]) .rt-map-canvas .leaflet-tile-pane {
+  filter: invert(94%) hue-rotate(180deg) brightness(90%) contrast(94%) saturate(80%);
+}
+html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
+  filter: none;
+}
 .rt-map-fab-stack {
   position: absolute;
   top: 10px;
@@ -1774,7 +1780,7 @@ html[data-theme="washi"] .rt-map-canvas {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   transition: transform 0.12s ease, border-color 0.15s ease;
 }
 .rt-map-fab:active {
@@ -1784,48 +1790,15 @@ html[data-theme="washi"] .rt-map-canvas {
   border-color: var(--info);
   color: var(--info-ink);
 }
-.rt-map-route-pill {
-  position: absolute;
-  top: 68px;
-  left: 12px;
-  z-index: 20;
-  max-width: calc(100% - 80px);
-  min-height: 32px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.rt-map-pill-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.rt-pin-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: auto;
-}
+
+/* Numbered Circular Pins (White center + Colored border matching editorial map style) */
 .rt-pin-dot {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pin-c, var(--accent));
+  color: var(--pin-c, var(--accent));
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 800;
@@ -1833,35 +1806,56 @@ html[data-theme="washi"] .rt-map-canvas {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.44);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
 }
 .rt-pin-dot.is-selected {
+  background: var(--pin-c, var(--accent));
+  color: #FFFFFF;
+  border-color: #FFFFFF;
   transform: scale(1.22);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.34), 0 4px 14px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.36), 0 4px 12px rgba(0, 0, 0, 0.48);
 }
-.rt-pin-lbl {
-  margin-top: 3px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(13, 19, 26, 0.90);
-  color: #F2EFE9;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.rt-pin-daybadge {
+  padding: 2px 7px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--pin-c, var(--accent));
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+  cursor: pointer;
   white-space: nowrap;
-  max-width: 148px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+.rt-pin-daybadge.is-selected {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.32), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.rt-route-anchor-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pill-c, var(--accent));
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  white-space: nowrap;
   pointer-events: none;
 }
-html[data-theme="washi"] .rt-pin-lbl {
-  background: rgba(250, 246, 236, 0.96);
-  color: #1A1917;
-  border-color: rgba(26, 25, 23, 0.18);
-}
+
 .rt-vec-layer {
   position: relative;
   width: 100%;
@@ -1887,12 +1881,18 @@ html[data-theme="washi"] .rt-pin-lbl {
 }
 .rt-vec-pin-pos {
   position: absolute;
-  transform: translate(-50%, -13px);
+  transform: translate(-50%, -50%);
   pointer-events: auto;
   z-index: 4;
 }
 .rt-vec-pin-pos.is-top {
   z-index: 9;
+}
+.rt-vec-anchor-pos {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
 }
 .rt-vec-pop {
   position: absolute;
@@ -1938,7 +1938,7 @@ html[data-theme="washi"] .rt-pin-lbl {
   box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.28);
 }
 
-/* Draggable 3-stage Bottom Sheet */
+/* Draggable 3-stage Editorial Bottom Sheet */
 .rt-map-sheet {
   position: absolute;
   left: 0;
@@ -1947,11 +1947,11 @@ html[data-theme="washi"] .rt-pin-lbl {
   z-index: 25;
   height: 48%;
   max-height: 88%;
-  min-height: 106px;
+  min-height: 86px;
   background: var(--surface);
   border-top: 1px solid var(--line-strong);
   border-radius: 22px 22px 0 0;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.34);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1961,13 +1961,22 @@ html[data-theme="washi"] .rt-pin-lbl {
   transition: none;
 }
 .rt-map-sheet[data-snap="collapsed"] {
-  height: max(106px, 18%);
+  height: 86px;
 }
 .rt-map-sheet[data-snap="half"] {
   height: 48%;
 }
 .rt-map-sheet[data-snap="expanded"] {
   height: 85%;
+}
+.rt-map-sheet[data-snap="collapsed"] .rt-sheet-bases,
+.rt-map-sheet[data-snap="collapsed"] .rt-sheet-chips,
+.rt-map-sheet[data-snap="collapsed"] .rt-sheet-body,
+.rt-map-sheet[data-snap="collapsed"] .rt-sheet-actions {
+  display: none;
+}
+.rt-map-sheet[data-snap="collapsed"] .rt-sheet-head {
+  border-bottom: none;
 }
 .rt-sheet-head {
   padding: 8px 16px 10px;
@@ -1978,7 +1987,7 @@ html[data-theme="washi"] .rt-pin-lbl {
   user-select: none;
 }
 .rt-sheet-grip {
-  width: 40px;
+  width: 38px;
   height: 4px;
   border-radius: 999px;
   background: var(--line-strong);
@@ -1987,8 +1996,16 @@ html[data-theme="washi"] .rt-pin-lbl {
 .rt-sheet-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+}
+.rt-sheet-hero-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
 }
 .rt-sheet-title {
   font-family: var(--font-display);
@@ -2004,18 +2021,6 @@ html[data-theme="washi"] .rt-pin-lbl {
   color: var(--text3);
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
-}
-.rt-sheet-snap-hint {
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface-2);
-  color: var(--text2);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 .rt-sheet-bases {
   display: flex;
@@ -2068,37 +2073,43 @@ html[data-theme="washi"] .rt-pin-lbl {
   gap: 5px;
 }
 .rt-day-chip.active {
-  background: var(--accent);
-  color: #FFFFFF;
-  border-color: var(--accent);
+  background: var(--text);
+  color: var(--bg);
+  border-color: transparent;
 }
 .rt-sheet-body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 10px 16px;
+  padding: 6px 16px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 .rt-ov-card {
   width: 100%;
   text-align: left;
-  padding: 12px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
+  padding: 12px 2px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
+.rt-ov-card:last-child {
+  border-bottom: none;
+}
 .rt-ov-card.is-highlighted {
-  border-color: var(--hl-c, var(--accent));
-  box-shadow: 0 0 0 1px var(--hl-c, var(--accent));
+  background: color-mix(in srgb, var(--hl-c, var(--accent)) 11%, transparent);
+  border-radius: 14px;
+  padding: 12px 10px;
+  border-bottom-color: transparent;
 }
 .rt-ov-top {
   display: flex;
@@ -2114,13 +2125,14 @@ html[data-theme="washi"] .rt-pin-lbl {
   flex: 1;
 }
 .rt-ov-daypill {
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 800;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 .rt-ov-title {
   font-size: 13.5px;
@@ -2146,48 +2158,54 @@ html[data-theme="washi"] .rt-pin-lbl {
 .rt-ov-thumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 .rt-ov-thumb {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--surface-2);
   overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   flex-shrink: 0;
-  color: var(--text2);
+  color: #FFFFFF;
 }
-.rt-ov-thumb img {
+.rt-ov-thumb-bg,
+.rt-ov-thumb-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.rt-ov-thumb-init {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--text);
+.rt-ov-thumb-bg {
+  opacity: 0.72;
+}
+.rt-ov-thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 19, 26, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rt-ov-thumb-photo {
+  z-index: 2;
 }
 .rt-ov-thumb-more {
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   border-radius: 10px;
-  border: 1px dashed var(--line-strong);
-  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
   color: var(--text2);
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2198,7 +2216,9 @@ html[data-theme="washi"] .rt-pin-lbl {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 2px;
+  padding: 6px 2px 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
 }
 .rt-stop-row {
   width: 100%;
@@ -2206,21 +2226,30 @@ html[data-theme="washi"] .rt-pin-lbl {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 11px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
+  padding: 10px 4px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   cursor: pointer;
 }
+.rt-stop-row:last-child {
+  border-bottom: none;
+}
 .rt-stop-row.active {
-  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 12px;
+  padding: 10px 8px;
+  border-bottom-color: transparent;
 }
 .rt-stop-num {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  border: 2.5px solid var(--stop-c, var(--accent));
+  color: var(--stop-c, var(--accent));
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 800;
@@ -2228,6 +2257,11 @@ html[data-theme="washi"] .rt-pin-lbl {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+.rt-stop-row.active .rt-stop-num {
+  background: var(--stop-c, var(--accent));
+  color: #FFFFFF;
+  border-color: #FFFFFF;
 }
 .rt-stop-copy {
   min-width: 0;
@@ -2254,7 +2288,7 @@ html[data-theme="washi"] .rt-pin-lbl {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
-  padding: 8px 16px 12px;
+  padding: 8px 16px 10px;
   border-top: 1px solid var(--line);
   background: var(--surface);
   flex-shrink: 0;
@@ -2262,7 +2296,7 @@ html[data-theme="washi"] .rt-pin-lbl {
 .rt-sheet-gmaps {
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--accent);
   color: #FFFFFF;
@@ -2277,7 +2311,7 @@ html[data-theme="washi"] .rt-pin-lbl {
 .rt-sheet-daybtn {
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--surface-2);
   color: var(--text);
@@ -2854,6 +2888,7 @@ let routeViewMode = 'day';
 let mapFilterDia = 'all';
 let mapHighlightDia = null;
 let mapBaseFilter = 'Todas';
+let mapBaseUserPicked = false;
 let mapSnapState = 'half';
 let mapSelectedStop = null;
 let mapUserGps = null;
@@ -6619,6 +6654,8 @@ function setSelectedDia(diaNum, opts = {}) {
  E.diaV = n;
  E.rotDia = n;
  if (!opts.keepMapFilter && routeViewMode === 'map' && activeScreen === 'roteiro') {
+  const dSel = DIAS[n - 1];
+  if (dSel) mapBaseFilter = dSel.base === 'Voo' ? 'Osaka' : dSel.base;
   mapFilterDia = n;
   mapHighlightDia = n;
   mapSelectedStop = null;
@@ -7388,8 +7425,42 @@ function buildDayFullRouteUrl(d) {
 
 // === INTERACTIVE FULLSCREEN MAP ENGINE + OSRM ROUTES + BOTTOM SHEET ===
 const MAP_OVERVIEW_PALETTE = ['#C44941', '#D4A359', '#4E7AE8', '#2FA889', '#9B6EE8'];
+const CITY_URBAN_CENTER = {
+ 'Tóquio': [35.6812, 139.7671],
+ 'Quioto': [35.0023, 135.7589],
+ 'Osaka': [34.6687, 135.5013]
+};
+const STOP_WIKI_SLUGS = {
+ 1: ['Narita_International_Airport', 'Ginza', 'Ginza_Station', 'Hibiya'],
+ 2: ['Meiji_Shrine', 'Takeshita_Street', 'Shibuya_Crossing', 'Shibuya_Sky'],
+ 3: ['Tokyo_Disneyland', 'Pooh%27s_Hunny_Hunt', 'Cinderella_Castle', 'Maihama_Station'],
+ 4: ['Sens%C5%8D-ji', 'Kaminarimon', 'Akihabara', 'Ueno_Park'],
+ 5: ['Tokyo_DisneySea', 'Mount_Prometheus', 'Fantasy_Springs', 'Tower_of_Terror'],
+ 6: ['Lake_Ashi', 'Hakone_Shrine', 'Owakudani', 'Odawara_Castle'],
+ 7: ['K%C5%8Dtoku-in', 'Hasedera_(Kamakura)', 'Tsurugaoka_Hachimang%C5%AB', 'Enoshima'],
+ 8: ['Shinjuku', 'Tokyo_Metropolitan_Government_Building', 'Shinjuku_Gyoen', 'Nakano_Broadway'],
+ 9: ['Arakurayama_Sengen_Park', 'Lake_Kawaguchi', 'Mount_Fuji', 'Kawaguchiko_Station'],
+ 10: ['Shinkansen', 'Kyoto_Station', 'Gion', 'Pontocho'],
+ 11: ['Fushimi_Inari-taisha', 'Nishiki_Market', 'T%C5%8D-ji', 'Kamogawa_River'],
+ 12: ['Ginkaku-ji', 'Philosopher%27s_Walk', 'Nanzen-ji', 'Kyoto'],
+ 13: ['Arashiyama', 'Tenry%C5%AB-ji', 'Kinkaku-ji', 'Ry%C5%8Dan-ji'],
+ 14: ['Nara_Park', 'T%C5%8Ddai-ji', 'Kasuga-taisha', 'Kintetsu_Nara_Station'],
+ 15: ['Kyoto_Imperial_Palace', 'Kiyomizu-dera', 'K%C5%8Ddai-ji', 'Higashiyama_Ward,_Kyoto'],
+ 16: ['Kyoto_Station', 'Namba', 'D%C5%8Dtonbori', 'Takoyaki'],
+ 17: ['Universal_Studios_Japan', 'Super_Nintendo_World', 'The_Wizarding_World_of_Harry_Potter', 'Osaka'],
+ 18: ['Himeji_Castle', 'Himeji_Station', 'Shinsaibashi', 'D%C5%8Dtonbori'],
+ 19: ['Hiroshima_Peace_Memorial_Park', 'Hiroshima_Peace_Memorial', 'Itsukushima_Shrine', 'Momijidani_Park'],
+ 20: ['Osaka_Castle', 'Osaka_Castle_Park', 'Shinsekai', 'Umeda_Sky_Building'],
+ 21: ['Namba_Station', 'Kansai_International_Airport', 'Osaka_Bay', 'Nankai_Electric_Railway']
+};
+
 let ROUTES_CACHE = null;
 let routesLoadPromise = null;
+let OSRM_HYDRATING = new Set();
+let WIKI_THUMB_CACHE = (() => {
+ try { return JSON.parse(localStorage.getItem('j27.wikiThumbs.v1') || '{}') || {}; } catch (_) { return {}; }
+})();
+let WIKI_THUMB_INFLIGHT = new Set();
 let leafletLoadPromise = null;
 let activeFullMap = null;
 let vecMapCtrl = null;
@@ -7424,16 +7495,46 @@ function formatKmPt(km) {
 function loadRoutesJson() {
  if (ROUTES_CACHE) return Promise.resolve(ROUTES_CACHE);
  if (routesLoadPromise) return routesLoadPromise;
+ const mergeLocal = baseObj => {
+  const out = Object.assign({}, baseObj || {});
+  try {
+   const saved = JSON.parse(localStorage.getItem('j27.osrmRoutes.v1') || '{}');
+   Object.keys(saved || {}).forEach(k => {
+    if (saved[k] && Array.isArray(saved[k].segments)) out[k] = saved[k];
+   });
+  } catch (_) {}
+  return out;
+ };
  routesLoadPromise = fetch('./routes.json', { cache: 'force-cache' })
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(data => { ROUTES_CACHE = data || {}; return ROUTES_CACHE; })
-  .catch(() => { ROUTES_CACHE = {}; return ROUTES_CACHE; });
+  .then(data => { ROUTES_CACHE = mergeLocal(data); return ROUTES_CACHE; })
+  .catch(() => { ROUTES_CACHE = mergeLocal({}); return ROUTES_CACHE; });
  return routesLoadPromise;
+}
+
+function buildSegmentsFromGeometry(geom) {
+ const segs = [];
+ if (!Array.isArray(geom) || geom.length < 2) return segs;
+ let curSolid = [geom[0]];
+ for (let i = 1; i < geom.length; i++) {
+  const prev = geom[i - 1];
+  const cur = geom[i];
+  const jumpKm = haversineKm(prev, cur);
+  if (jumpKm > 28) {
+   if (curSolid.length >= 2) segs.push({ coords: curSolid, dashed: false });
+   segs.push({ coords: [prev, cur], dashed: true });
+   curSolid = [cur];
+  } else {
+   curSolid.push(cur);
+  }
+ }
+ if (curSolid.length >= 2) segs.push({ coords: curSolid, dashed: false });
+ return segs;
 }
 
 function getDayRouteData(diaNum) {
  const d = DIAS[diaNum - 1];
- if (!d) return { geometry: [], distanceKm: 0, stops: [] };
+ if (!d) return { geometry: [], segments: [], distanceKm: 0, stops: [], source: 'fallback' };
  const stops = (d.cron || []).map((c, idx) => ({
   idx,
   num: idx + 1,
@@ -7445,14 +7546,184 @@ function getDayRouteData(diaNum) {
  })).filter(s => s.coords);
 
  const entry = ROUTES_CACHE && ROUTES_CACHE[String(diaNum)];
+ if (entry && Array.isArray(entry.segments) && entry.segments.length && Number.isFinite(entry.distanceKm)) {
+  const flat = [];
+  entry.segments.forEach(sg => (sg.coords || []).forEach(pt => flat.push(pt)));
+  return { geometry: flat, segments: entry.segments, distanceKm: entry.distanceKm, stops, source: entry.source || 'osrm' };
+ }
  if (entry && Array.isArray(entry.geometry) && entry.geometry.length >= 2 && Number.isFinite(entry.distanceKm)) {
-  return { geometry: entry.geometry, distanceKm: entry.distanceKm, stops };
+  return {
+   geometry: entry.geometry,
+   segments: buildSegmentsFromGeometry(entry.geometry),
+   distanceKm: entry.distanceKm,
+   stops,
+   source: entry.source || 'fallback'
+  };
  }
 
  const pts = stops.map(s => s.coords);
  let km = 0;
  for (let i = 1; i < pts.length; i++) km += haversineKm(pts[i - 1], pts[i]) * 1.25;
- return { geometry: pts, distanceKm: Number(Math.max(0.1, km).toFixed(1)), stops };
+ return {
+  geometry: pts,
+  segments: buildSegmentsFromGeometry(pts),
+  distanceKm: Number(Math.max(0.1, km).toFixed(1)),
+  stops,
+  source: 'fallback'
+ };
+}
+
+function getRouteMidpoint(rd, filterBase) {
+ const cityCenter = CITY_URBAN_CENTER[filterBase];
+ let candSeg = null;
+ if (cityCenter) {
+  candSeg = rd.segments.find(sg => !sg.dashed && sg.coords.some(pt => haversineKm(cityCenter, pt) <= 22));
+ }
+ if (!candSeg) candSeg = rd.segments.find(sg => !sg.dashed) || rd.segments[0];
+ if (candSeg && candSeg.coords && candSeg.coords.length >= 2) {
+  const stopPts = (rd.stops || []).map(s => s.coords);
+  const cands = [];
+  for (let i = 0; i < candSeg.coords.length - 1; i++) {
+   const a = candSeg.coords[i], b = candSeg.coords[i + 1];
+   cands.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+  }
+  let best = cands[0], bestMinD = -1;
+  for (const pt of cands) {
+   let minD = Infinity;
+   for (const sp of stopPts) {
+    const d = haversineKm(pt, sp);
+    if (d < minD) minD = d;
+   }
+   if (minD > bestMinD) {
+    bestMinD = minD;
+    best = pt;
+   }
+  }
+  return best;
+ }
+ if (candSeg && candSeg.coords && candSeg.coords.length) return candSeg.coords[0];
+ return rd.stops[0] ? rd.stops[0].coords : null;
+}
+
+async function hydrateOsrmRoutesForDays(diaNums) {
+ if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+ if (!ROUTES_CACHE) ROUTES_CACHE = {};
+ let updatedAny = false;
+ const toFetch = diaNums.filter(dn => {
+  const cur = ROUTES_CACHE[String(dn)];
+  return (!cur || cur.source !== 'osrm') && !OSRM_HYDRATING.has(dn);
+ }).slice(0, 6);
+ if (!toFetch.length) return;
+
+ for (const dn of toFetch) {
+  OSRM_HYDRATING.add(dn);
+  try {
+   const d = DIAS[dn - 1];
+   if (!d) continue;
+   const pts = [];
+   (d.cron || []).forEach(c => {
+    if (Array.isArray(c.coords) && c.coords.length === 2) {
+     if (!pts.length || haversineKm(pts[pts.length - 1], c.coords) >= 0.025) pts.push(c.coords);
+    }
+   });
+   if (pts.length < 2) continue;
+   const segs = [];
+   let totalKm = 0;
+   let osrmHits = 0;
+   let localAttempted = 0;
+   for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const dist = haversineKm(a, b);
+    if (dist > 45) {
+     segs.push({ coords: [a, b], dashed: true });
+     totalKm += dist * 1.15;
+     continue;
+    }
+    localAttempted++;
+    const prof = dist <= 4.5 ? 'foot' : 'driving';
+    let segDone = false;
+    try {
+     const url = `https://router.project-osrm.org/route/v1/${prof}/${a[1]},${a[0]};${b[1]},${b[0]}?overview=simplified&geometries=geojson`;
+     const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
+     if (res.ok) {
+      const j = await res.json();
+      const rt = j && j.routes && j.routes[0];
+      if (rt && rt.geometry && Array.isArray(rt.geometry.coordinates) && rt.geometry.coordinates.length >= 2) {
+       const coords = rt.geometry.coordinates.map(([ln, la]) => [Number(la.toFixed(5)), Number(ln.toFixed(5))]);
+       segs.push({ coords, dashed: false });
+       totalKm += (Number(rt.distance) || dist * 1000) / 1000;
+       osrmHits++;
+       segDone = true;
+      }
+     }
+    } catch (_) {}
+    if (!segDone) {
+     segs.push({ coords: [a, b], dashed: dist > 25 });
+     totalKm += dist * 1.25;
+    }
+   }
+   if (osrmHits > 0 && segs.length) {
+    ROUTES_CACHE[String(dn)] = {
+     segments: segs,
+     distanceKm: Number(Math.max(0.1, totalKm).toFixed(1)),
+     source: osrmHits >= localAttempted ? 'osrm' : 'hybrid'
+    };
+    updatedAny = true;
+    try {
+     const saved = JSON.parse(localStorage.getItem('j27.osrmRoutes.v1') || '{}');
+     saved[String(dn)] = ROUTES_CACHE[String(dn)];
+     localStorage.setItem('j27.osrmRoutes.v1', JSON.stringify(saved));
+    } catch (_) {}
+   }
+  } finally {
+   OSRM_HYDRATING.delete(dn);
+  }
+ }
+ if (updatedAny && activeScreen === 'roteiro' && routeViewMode === 'map') {
+  renderMapSheetOnly();
+  renderMapCanvas({ skipFit: true });
+ }
+}
+
+async function hydrateStopWikiThumbs(diaNums) {
+ if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+ let changed = false;
+ const pendingSlugs = [];
+ diaNums.forEach(dn => {
+  const slugs = STOP_WIKI_SLUGS[dn] || [];
+  slugs.forEach((slug, idx) => {
+   const cacheKey = `${dn}-${idx}`;
+   if (!WIKI_THUMB_CACHE[cacheKey] && !WIKI_THUMB_INFLIGHT.has(cacheKey)) {
+    pendingSlugs.push({ dn, idx, slug, cacheKey });
+   }
+  });
+ });
+ const batch = pendingSlugs.slice(0, 12);
+ if (!batch.length) return;
+ await Promise.all(batch.map(async item => {
+  WIKI_THUMB_INFLIGHT.add(item.cacheKey);
+  try {
+   const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${item.slug}`, { cache: 'force-cache' });
+   if (!r.ok) return;
+   const j = await r.json();
+   const src = j?.thumbnail?.source || j?.originalimage?.source;
+   if (src) {
+    WIKI_THUMB_CACHE[item.cacheKey] = src;
+    changed = true;
+   }
+  } catch (_) {
+  } finally {
+   WIKI_THUMB_INFLIGHT.delete(item.cacheKey);
+  }
+ }));
+ if (changed) {
+  try { localStorage.setItem('j27.wikiThumbs.v1', JSON.stringify(WIKI_THUMB_CACHE)); } catch (_) {}
+  if (activeScreen === 'roteiro' && routeViewMode === 'map') renderMapSheetOnly();
+ }
+}
+
+function getStopThumbUrl(diaNum, stopIdx) {
+ return (wikiPhotoCache[diaNum]?.[stopIdx]?.src) || WIKI_THUMB_CACHE[`${diaNum}-${stopIdx}`] || '';
 }
 
 function getFilteredMapDias() {
@@ -7470,7 +7741,7 @@ function ensureLeafletLoaded() {
  leafletLoadPromise = new Promise(resolve => {
   let done = false;
   const finish = ok => { if (done) return; done = true; if (!ok) leafletLoadPromise = null; resolve(ok); };
-  const timer = setTimeout(() => finish(Boolean(window.L)), 2600);
+  const timer = setTimeout(() => finish(Boolean(window.L)), 2800);
   try {
    if (!document.querySelector('link[data-leaflet-css]')) {
     const lnk = document.createElement('link');
@@ -7543,16 +7814,6 @@ function inferStopCatIcon(c) {
  return 'ticket';
 }
 
-function getStopInitials(c) {
- const raw = String(c.mapNome || c.a || 'JP')
-  .replace(/\([^)]*\)/g, ' ')
-  .replace(/estação|templo|santuário|parque|castelo|museu/gi, ' ')
-  .trim();
- const words = raw.split(/[\s\/·\-]+/).filter(Boolean);
- if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
- return (words[0] || 'JP').slice(0, 2).toUpperCase();
-}
-
 function getDisplayPinCoords(stops) {
  const seen = {};
  return stops.map(s => {
@@ -7561,7 +7822,7 @@ function getDisplayPinCoords(stops) {
   seen[key] = k + 1;
   if (k === 0) return s.coords;
   const ang = (k * 65 * Math.PI) / 180;
-  const rad = 0.00045 * Math.ceil(k / 4);
+  const rad = 0.00042 * Math.ceil(k / 4);
   return [s.coords[0] + Math.sin(ang) * rad, s.coords[1] + Math.cos(ang) * rad];
  });
 }
@@ -7573,8 +7834,6 @@ function applySheetSnap(snap, immediate = false) {
  sh.style.height = '';
  if (immediate) sh.classList.add('is-dragging');
  sh.dataset.snap = snap;
- const lbl = { collapsed: 'Recolhida', half: 'Meia tela', expanded: 'Expandida' }[snap] || 'Meia tela';
- if ($('rt-sheet-snap-hint')) $('rt-sheet-snap-hint').textContent = lbl;
  if (immediate) sh.classList.remove('is-dragging');
  setTimeout(() => {
   syncMapViewportMetrics();
@@ -7588,10 +7847,6 @@ function buildInteractiveMapShell() {
  if (mapShellBuilt && $('rt-map-canvas') && $('rt-map-sheet')) return;
  shell.innerHTML = `
   <div id="rt-map-canvas" class="rt-map-canvas" aria-label="Canvas do mapa do Japão"></div>
-  <div id="rt-map-route-pill" class="rt-map-route-pill" aria-live="polite">
-   <span class="rt-map-pill-dot" id="rt-map-pill-dot"></span>
-   <span id="rt-map-pill-txt">Visão Geral</span>
-  </div>
   <div class="rt-map-fab-stack">
    <button type="button" class="rt-map-fab" id="btn-map-center" aria-label="Centralizar rota do dia" title="Centralizar rota">${svgIcon('crosshair', 'ui-ico')}</button>
    <button type="button" class="rt-map-fab" id="btn-map-gps" aria-label="Minha localização GPS" title="Minha localização">${svgIcon('compass', 'ui-ico')}</button>
@@ -7600,11 +7855,11 @@ function buildInteractiveMapShell() {
    <div id="rt-sheet-head" class="rt-sheet-head" role="button" tabindex="0" aria-label="Arrastar ou alternar altura da gaveta">
     <div class="rt-sheet-grip" aria-hidden="true"></div>
     <div class="rt-sheet-title-row">
+     <img id="rt-sheet-hero-thumb" class="rt-sheet-hero-thumb" src="${getCityFallbackBg('Tóquio')}" alt="">
      <div>
       <div class="rt-sheet-title">Japão 2027</div>
       <div class="rt-sheet-sub" id="rt-sheet-sub">21 dias · 127 paradas</div>
      </div>
-     <span class="rt-sheet-snap-hint" id="rt-sheet-snap-hint">Meia tela</span>
     </div>
    </div>
    <div class="rt-sheet-bases" id="rt-sheet-bases" role="tablist" aria-label="Filtrar por cidade-base"></div>
@@ -7647,7 +7902,7 @@ function wireInteractiveSheetEvents() {
    const dy = e.clientY - dragStartY;
    if (Math.abs(dy) > 5) moved = true;
    const shellH = getShellH();
-   const minH = Math.max(106, Math.round(shellH * 0.16));
+   const minH = 86;
    const maxH = Math.round(shellH * 0.88);
    const nextH = Math.max(minH, Math.min(maxH, dragStartH - dy));
    sh.style.height = `${nextH}px`;
@@ -7665,7 +7920,7 @@ function wireInteractiveSheetEvents() {
    const shellH = getShellH();
    const ratio = sh.getBoundingClientRect().height / shellH;
    const snaps = [
-    { k: 'collapsed', v: 0.18 },
+    { k: 'collapsed', v: 0.16 },
     { k: 'half', v: 0.48 },
     { k: 'expanded', v: 0.85 }
    ];
@@ -7689,10 +7944,13 @@ function wireInteractiveSheetEvents() {
  shell.addEventListener('click', e => {
   const baseBtn = e.target.closest('[data-map-base]');
   if (baseBtn) {
+   mapBaseUserPicked = true;
    mapBaseFilter = baseBtn.dataset.mapBase;
    const vis = getFilteredMapDias();
    if (mapFilterDia !== 'all' && !vis.some(x => x.dia === Number(mapFilterDia))) {
     mapFilterDia = 'all';
+   }
+   if (!vis.some(x => x.dia === Number(mapHighlightDia))) {
     mapHighlightDia = vis[0]?.dia || null;
    }
    mapSelectedStop = null;
@@ -7732,7 +7990,6 @@ function wireInteractiveSheetEvents() {
     mapSelectedStop = null;
     setSelectedDia(dn, { render: false, keepMapFilter: true });
     updateHeader('roteiro');
-    renderMapPill();
     renderMapSheetOnly();
     renderMapCanvas({ skipFit: true });
    }
@@ -7770,7 +8027,7 @@ function wireInteractiveSheetEvents() {
    navigator.geolocation.getCurrentPosition(pos => {
     if (btn) btn.classList.remove('is-busy');
     mapUserGps = [pos.coords.latitude, pos.coords.longitude];
-    renderMapCanvas();
+    renderMapCanvas({ skipFit: true });
     focusCoords(mapUserGps, 14);
     showToast('Localização atual exibida no mapa');
    }, () => {
@@ -7786,7 +8043,7 @@ function getMapBottomPadPx() {
  const h = sh ? Math.round(sh.getBoundingClientRect().height || 0) : 0;
  const canvas = $('rt-map-canvas');
  const ch = canvas ? Math.round(canvas.getBoundingClientRect().height || 640) : 640;
- return Math.min(Math.round(ch * 0.72), Math.max(120, h + 20));
+ return Math.min(Math.round(ch * 0.72), Math.max(100, h + 18));
 }
 
 function createOfflineVectorMap(container, isWashi) {
@@ -7807,11 +8064,12 @@ function createOfflineVectorMap(container, isWashi) {
  if ($('rt-vec-pop-close')) $('rt-vec-pop-close').onclick = e => { e.stopPropagation(); popEl.classList.add('is-hidden'); };
 
  const state = {
-  centerLat: 35.2,
-  centerLng: 136.5,
-  zoom: 6,
+  centerLat: 35.68,
+  centerLng: 139.76,
+  zoom: 12,
   lines: [],
   markers: [],
+  anchor: null,
   userDot: null
  };
 
@@ -7844,7 +8102,9 @@ function createOfflineVectorMap(container, isWashi) {
   const refColor = isWashi ? 'rgba(26,25,23,0.18)' : 'rgba(242,239,233,0.16)';
   const anchors = [
    [35.6812, 139.7671, '東京 Tóquio'],
-   [35.3606, 138.7274, '富士山 Fuji'],
+   [35.6595, 139.7004, '渋谷 Shibuya'],
+   [35.6915, 139.7011, '新宿 Shinjuku'],
+   [35.7148, 139.7967, '浅草 Asakusa'],
    [35.0116, 135.7681, '京都 Quioto'],
    [34.6937, 135.5023, '大阪 Osaka'],
    [34.3853, 132.4553, '広島 Hiroshima']
@@ -7875,11 +8135,22 @@ function createOfflineVectorMap(container, isWashi) {
   state.markers.forEach((m, idx) => {
    const [px, py] = project(m.lat, m.lng);
    if (px < -40 || px > w + 40 || py < -40 || py > h + 40) return;
-   const selCls = m.selected ? ' is-selected' : '';
    const topCls = m.selected ? ' is-top' : '';
-   const lblHtml = m.showLabel ? `<span class="rt-pin-lbl">${esc(m.shortLabel)}</span>` : '';
-   pinsHtml += `<div class="rt-vec-pin-pos${topCls}" style="left:${px.toFixed(1)}px;top:${py.toFixed(1)}px" data-vec-pin="${idx}"><div class="rt-pin-wrap"><div class="rt-pin-dot${selCls}" style="background:${m.color}">${m.num}</div>${lblHtml}</div></div>`;
+   const op = m.opacity ?? 1;
+   if (m.dayBadge) {
+    pinsHtml += `<div class="rt-vec-pin-pos${topCls}" style="left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;opacity:${op}" data-vec-pin="${idx}"><div class="rt-pin-daybadge${m.selected ? ' is-selected' : ''}" style="--pin-c:${m.color}">${m.num}</div></div>`;
+   } else {
+    pinsHtml += `<div class="rt-vec-pin-pos${topCls}" style="left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;opacity:${op}" data-vec-pin="${idx}"><div class="rt-pin-dot${m.selected ? ' is-selected' : ''}" style="--pin-c:${m.color}">${m.num}</div></div>`;
+   }
   });
+  if (state.anchor && state.anchor.coords) {
+   const [ax, ay] = project(state.anchor.coords[0], state.anchor.coords[1]);
+   if (ax > -60 && ax < w + 60 && ay > -30 && ay < h + 30) {
+    const cx = Math.max(64, Math.min(w - 64, ax));
+    const cy = Math.max(84, Math.min(h - 104, ay));
+    pinsHtml += `<div class="rt-vec-anchor-pos" style="left:${cx.toFixed(1)}px;top:${cy.toFixed(1)}px"><div class="rt-route-anchor-pill" style="--pill-c:${state.anchor.color}">${esc(state.anchor.text)}</div></div>`;
+   }
+  }
   if (state.userDot) {
    const [ux, uy] = project(state.userDot[0], state.userDot[1]);
    pinsHtml += `<div class="rt-vec-pin-pos is-top" style="left:${ux.toFixed(1)}px;top:${uy.toFixed(1)}px"><div class="rt-user-gps-dot" title="Sua localização"></div></div>`;
@@ -7887,7 +8158,6 @@ function createOfflineVectorMap(container, isWashi) {
   pinsEl.innerHTML = pinsHtml;
  };
 
- // Pan & zoom interactions
  let panning = false, panX = 0, panY = 0, startCenterMercX = 0, startCenterMercY = 0, moved = false;
  layer.addEventListener('pointerdown', e => {
   if (e.target.closest('#rt-vec-pop')) return;
@@ -7946,8 +8216,8 @@ function createOfflineVectorMap(container, isWashi) {
    if (!coords || !coords.length) return;
    const w = Math.max(240, container.clientWidth || 390);
    const h = Math.max(260, container.clientHeight || 600);
-   const usableW = Math.max(120, w - 56);
-   const usableH = Math.max(110, h - botPad - 88);
+   const usableW = Math.max(120, w - 92);
+   const usableH = Math.max(110, h - botPad - 98);
    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
    for (const [la, ln] of coords) {
     const mx = mercX(ln), my = mercY(la);
@@ -7962,8 +8232,7 @@ function createOfflineVectorMap(container, isWashi) {
    const sc = Math.pow(2, state.zoom);
    const midX = (minX + maxX) / 2;
    const midY = (minY + maxY) / 2;
-   // Shift center slightly south so geometry appears cleanly above Bottom Sheet
-   const shiftPx = (botPad - 80) / 2;
+   const shiftPx = (botPad - 76) / 2;
    state.centerLng = unmercX(midX);
    state.centerLat = unmercY(midY + shiftPx / sc);
    draw();
@@ -7971,14 +8240,15 @@ function createOfflineVectorMap(container, isWashi) {
   setView(coord, z = 14, botPad = 240) {
    state.zoom = z;
    const sc = Math.pow(2, state.zoom);
-   const shiftPx = (botPad - 80) / 2;
+   const shiftPx = (botPad - 76) / 2;
    state.centerLng = coord[1];
    state.centerLat = unmercY(mercY(coord[0]) + shiftPx / sc);
    draw();
   },
-  setData(lines, markers, userDot) {
+  setData(lines, markers, anchor, userDot) {
    state.lines = lines;
    state.markers = markers;
+   state.anchor = anchor;
    state.userDot = userDot;
    draw();
   },
@@ -7996,9 +8266,18 @@ function getBoundsCoords(diasList) {
  const all = [];
  diasList.forEach(d => {
   const rd = getDayRouteData(d.dia);
-  rd.geometry.forEach(pt => all.push(pt));
   rd.stops.forEach(s => all.push(s.coords));
  });
+ if (mapFilterDia === 'all' && mapBaseFilter !== 'Todas') {
+  const center = CITY_URBAN_CENTER[mapBaseFilter];
+  if (center) {
+   const urban = all.filter(pt => haversineKm(center, pt) <= 20);
+   if (urban.length >= 3) return urban;
+  }
+ }
+ if (!all.length) {
+  diasList.forEach(d => getDayRouteData(d.dia).geometry.forEach(pt => all.push(pt)));
+ }
  return all;
 }
 
@@ -8012,9 +8291,9 @@ function fitActiveMapBounds() {
   try {
    const b = window.L.latLngBounds(coords);
    activeFullMap.fitBounds(b, {
-    paddingTopLeft: [24, 98],
-    paddingBottomRight: [24, botPad],
-    maxZoom: mapFilterDia === 'all' ? 12 : 15
+    paddingTopLeft: [44, 88],
+    paddingBottomRight: [44, botPad],
+    maxZoom: mapFilterDia === 'all' ? 14 : 15
    });
   } catch (_) {}
  } else if (vecMapCtrl) {
@@ -8041,8 +8320,8 @@ function focusMapStop(diaNum, stopIdx) {
  focusCoords(stop.coords, 14.5);
  renderMapCanvas({ skipFit: true });
  const sub = `D${diaNum} · Parada #${stop.num}${stop.h ? ' · ' + stop.h : ''}`;
- if (activeFullMap && !activeFullMap.isVector && activeFullMap._stopMarkers && activeFullMap._stopMarkers[stopIdx]) {
-  try { activeFullMap._stopMarkers[stopIdx].openPopup(); } catch (_) {}
+ if (activeFullMap && !activeFullMap.isVector && activeFullMap._stopMarkers && activeFullMap._stopMarkers[`${diaNum}-${stopIdx}`]) {
+  try { activeFullMap._stopMarkers[`${diaNum}-${stopIdx}`].openPopup(); } catch (_) {}
  } else if (vecMapCtrl) {
   vecMapCtrl.showPopup(sub, stop.label);
  }
@@ -8054,9 +8333,16 @@ async function renderMapCanvas(opts = {}) {
  const isWashi = document.documentElement.getAttribute('data-theme') === 'washi';
  const vis = getFilteredMapDias();
  const isOverview = mapFilterDia === 'all';
- const activeDia = isOverview ? (mapHighlightDia || null) : Number(mapFilterDia);
+ const isCityOverview = isOverview && mapBaseFilter !== 'Todas';
+ const activeDia = isOverview ? (mapHighlightDia || vis[0]?.dia || null) : Number(mapFilterDia);
 
- // Ensure engine exists
+ const activeDayRd = activeDia ? getDayRouteData(activeDia) : null;
+ const anchorPill = activeDayRd ? {
+  coords: getRouteMidpoint(activeDayRd, isOverview ? mapBaseFilter : null),
+  color: getDayRouteColor(activeDia, isOverview),
+  text: `D${activeDia} · ${formatKmPt(activeDayRd.distanceKm)}`
+ } : null;
+
  const useLeaflet = await ensureLeafletLoaded();
  if (activeScreen !== 'roteiro' || routeViewMode !== 'map') return;
 
@@ -8068,27 +8354,32 @@ async function renderMapCanvas(opts = {}) {
    activeFullMap = map;
    activeFullMap._layersGroup = window.L.layerGroup().addTo(map);
   }
-  const tileThemeKey = isWashi ? 'washi' : 'sumi';
-  if (activeFullMap._tileThemeKey !== tileThemeKey) {
-   activeFullMap._tileThemeKey = tileThemeKey;
-   if (activeFullMap._tileLayer) activeFullMap.removeLayer(activeFullMap._tileLayer);
-   const tileUrl = isWashi
-    ? 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
-    : 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-   const tl = window.L.tileLayer(tileUrl, { maxZoom: 18 });
-   let errs = 0;
-   tl.on('tileerror', () => {
-    errs++;
-    if (errs === 3 && !tl._triedOsm) {
-     tl._triedOsm = true;
-     activeFullMap.removeLayer(tl);
-     const osm = window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 });
+  if (!activeFullMap._tileLayer) {
+   const esri = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
+   let esriErrs = 0;
+   esri.on('tileerror', () => {
+    esriErrs++;
+    if (esriErrs === 3 && !activeFullMap._triedOsm) {
+     activeFullMap._triedOsm = true;
+     activeFullMap.removeLayer(esri);
+     const osm = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
+     let osmErrs = 0;
+     osm.on('tileerror', () => {
+      osmErrs++;
+      if (osmErrs === 3 && !activeFullMap._triedGsi) {
+       activeFullMap._triedGsi = true;
+       activeFullMap.removeLayer(osm);
+       const gsi = window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', { maxZoom: 18 });
+       activeFullMap._tileLayer = gsi;
+       gsi.addTo(activeFullMap);
+      }
+     });
      activeFullMap._tileLayer = osm;
      osm.addTo(activeFullMap);
     }
    });
-   activeFullMap._tileLayer = tl;
-   tl.addTo(activeFullMap);
+   activeFullMap._tileLayer = esri;
+   esri.addTo(activeFullMap);
   }
 
   const grp = activeFullMap._layersGroup;
@@ -8098,70 +8389,102 @@ async function renderMapCanvas(opts = {}) {
   if (isOverview) {
    vis.forEach(d => {
     const rd = getDayRouteData(d.dia);
-    if (rd.geometry.length < 2) return;
     const col = getDayRouteColor(d.dia, true);
     const isAct = activeDia ? activeDia === d.dia : false;
-    const op = activeDia ? (isAct ? 1 : 0.30) : 0.88;
-    const wt = isAct ? 5 : 3;
-    const poly = window.L.polyline(rd.geometry, { color: col, weight: wt, opacity: op });
-    poly.on('click', () => {
+    const op = activeDia ? (isAct ? 0.96 : 0.34) : 0.88;
+    const wt = isAct ? 4.5 : 3;
+    const selectDayFn = () => {
      mapHighlightDia = d.dia;
      setSelectedDia(d.dia, { render: false, keepMapFilter: true });
      updateHeader('roteiro');
-     renderMapPill();
      renderMapSheetOnly();
      renderMapCanvas({ skipFit: true });
+    };
+    rd.segments.forEach(sg => {
+     if (!sg.coords || sg.coords.length < 2) return;
+     const poly = window.L.polyline(sg.coords, {
+      color: col,
+      weight: sg.dashed ? 2 : wt,
+      opacity: sg.dashed ? (isAct ? 0.55 : 0.18) : op,
+      dashArray: sg.dashed ? '6 8' : null
+     });
+     poly.on('click', selectDayFn);
+     poly.addTo(grp);
+     if (isAct && !sg.dashed) poly.bringToFront();
     });
-    poly.addTo(grp);
-    if (isAct) poly.bringToFront();
-    const startPt = rd.stops[0];
-    if (startPt) {
+    if (isCityOverview) {
+     const pinCoords = getDisplayPinCoords(rd.stops);
+     const pinOp = activeDia ? (isAct ? 1 : 0.42) : 0.92;
+     rd.stops.forEach((s, idx) => {
+      const sel = isAct && mapSelectedStop === idx;
+      const ic = window.L.divIcon({
+       className: '',
+       html: `<div class="rt-pin-dot${sel ? ' is-selected' : ''}" style="--pin-c:${col};opacity:${pinOp}">${s.num}</div>`,
+       iconSize: [24, 24],
+       iconAnchor: [12, 12]
+      });
+      const mk = window.L.marker(pinCoords[idx], { icon: ic, zIndexOffset: isAct ? 400 : 0 }).addTo(grp);
+      mk.bindPopup(`<b>D${d.dia} · ${s.num}. ${esc(s.label)}</b><br><small>${esc(s.h || '')} · ${esc(s.fullTitle)}</small>`);
+      mk.on('click', selectDayFn);
+      activeFullMap._stopMarkers[`${d.dia}-${idx}`] = mk;
+     });
+    } else if (rd.stops[0]) {
+     const pinOp = activeDia ? (isAct ? 1 : 0.45) : 1;
      const ic = window.L.divIcon({
       className: '',
-      html: `<div class="rt-pin-dot${isAct ? ' is-selected' : ''}" style="background:${col};opacity:${activeDia && !isAct ? 0.45 : 1}">D${d.dia}</div>`,
-      iconSize: [26, 26],
-      iconAnchor: [13, 13]
+      html: `<div class="rt-pin-daybadge${isAct ? ' is-selected' : ''}" style="--pin-c:${col};opacity:${pinOp}">D${d.dia}</div>`,
+      iconSize: [34, 24],
+      iconAnchor: [17, 12]
      });
-     const mk = window.L.marker(startPt.coords, { icon: ic }).addTo(grp);
-     mk.on('click', () => {
-      mapHighlightDia = d.dia;
-      setSelectedDia(d.dia, { render: false, keepMapFilter: true });
-      updateHeader('roteiro');
-      renderMapPill();
-      renderMapSheetOnly();
-      renderMapCanvas({ skipFit: true });
-     });
+     const mk = window.L.marker(rd.stops[0].coords, { icon: ic, zIndexOffset: isAct ? 400 : 0 }).addTo(grp);
+     mk.on('click', selectDayFn);
     }
    });
   } else {
    const dn = Number(mapFilterDia);
    const rd = getDayRouteData(dn);
    const col = getDayRouteColor(dn, false);
-   if (rd.geometry.length >= 2) {
-    window.L.polyline(rd.geometry, { color: col, weight: 4.5, opacity: 0.96 }).addTo(grp);
-   }
+   rd.segments.forEach(sg => {
+    if (!sg.coords || sg.coords.length < 2) return;
+    window.L.polyline(sg.coords, {
+     color: col,
+     weight: sg.dashed ? 2.5 : 4.5,
+     opacity: sg.dashed ? 0.55 : 0.96,
+     dashArray: sg.dashed ? '6 8' : null
+    }).addTo(grp);
+   });
    const pinCoords = getDisplayPinCoords(rd.stops);
    rd.stops.forEach((s, idx) => {
     const sel = mapSelectedStop === idx;
     const ic = window.L.divIcon({
      className: '',
-     html: `<div class="rt-pin-wrap"><div class="rt-pin-dot${sel ? ' is-selected' : ''}" style="background:${col}">${s.num}</div><span class="rt-pin-lbl">${esc(s.label)}</span></div>`,
-     iconSize: [148, 46],
-     iconAnchor: [74, 13]
+     html: `<div class="rt-pin-dot${sel ? ' is-selected' : ''}" style="--pin-c:${col}">${s.num}</div>`,
+     iconSize: [24, 24],
+     iconAnchor: [12, 12]
     });
-    const mk = window.L.marker(pinCoords[idx], { icon: ic }).addTo(grp);
+    const mk = window.L.marker(pinCoords[idx], { icon: ic, zIndexOffset: sel ? 500 : 100 }).addTo(grp);
     mk.bindPopup(`<b>${s.num}. ${esc(s.label)}</b><br><small>${esc(s.h || '')} · ${esc(s.fullTitle)}</small>`);
     mk.on('click', () => {
      mapSelectedStop = idx;
      renderMapSheetOnly();
     });
-    activeFullMap._stopMarkers[idx] = mk;
+    activeFullMap._stopMarkers[`${dn}-${idx}`] = mk;
    });
+  }
+
+  if (anchorPill && anchorPill.coords) {
+   const aIc = window.L.divIcon({
+    className: '',
+    html: `<div class="rt-route-anchor-pill" style="--pill-c:${anchorPill.color}">${esc(anchorPill.text)}</div>`,
+    iconSize: [110, 24],
+    iconAnchor: [55, 12]
+   });
+   window.L.marker(anchorPill.coords, { icon: aIc, interactive: false, zIndexOffset: 700 }).addTo(grp);
   }
 
   if (mapUserGps) {
    const uic = window.L.divIcon({ className: '', html: '<div class="rt-user-gps-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
-   window.L.marker(mapUserGps, { icon: uic }).addTo(grp);
+   window.L.marker(mapUserGps, { icon: uic, zIndexOffset: 800 }).addTo(grp);
   }
   if (!opts.skipFit) fitActiveMapBounds();
   return;
@@ -8181,36 +8504,54 @@ async function renderMapCanvas(opts = {}) {
  if (isOverview) {
   vis.forEach(d => {
    const rd = getDayRouteData(d.dia);
-   if (rd.geometry.length < 2) return;
    const col = getDayRouteColor(d.dia, true);
    const isAct = activeDia ? activeDia === d.dia : false;
    const onDayTap = () => {
     mapHighlightDia = d.dia;
     setSelectedDia(d.dia, { render: false, keepMapFilter: true });
     updateHeader('roteiro');
-    renderMapPill();
     renderMapSheetOnly();
     renderMapCanvas({ skipFit: true });
    };
-   lines.push({
-    coords: rd.geometry,
-    color: col,
-    weight: isAct ? 5 : 3,
-    opacity: activeDia ? (isAct ? 1 : 0.30) : 0.90,
-    onClick: onDayTap
+   rd.segments.forEach(sg => {
+    if (!sg.coords || sg.coords.length < 2) return;
+    lines.push({
+     coords: sg.coords,
+     color: col,
+     weight: sg.dashed ? 2 : (isAct ? 4.5 : 3),
+     opacity: sg.dashed ? (isAct ? 0.55 : 0.18) : (activeDia ? (isAct ? 0.96 : 0.34) : 0.88),
+     dash: sg.dashed ? '6 8' : '',
+     onClick: onDayTap
+    });
    });
-   const startPt = rd.stops[0];
-   if (startPt) {
+   if (isCityOverview) {
+    const pinCoords = getDisplayPinCoords(rd.stops);
+    const pinOp = activeDia ? (isAct ? 1 : 0.42) : 0.92;
+    rd.stops.forEach((s, idx) => {
+     markers.push({
+      lat: pinCoords[idx][0],
+      lng: pinCoords[idx][1],
+      num: String(s.num),
+      sub: `D${d.dia} · Parada #${s.num}${s.h ? ' · ' + s.h : ''}`,
+      title: s.label,
+      color: col,
+      selected: isAct && mapSelectedStop === idx,
+      opacity: pinOp,
+      dayBadge: false,
+      onClick: onDayTap
+     });
+    });
+   } else if (rd.stops[0]) {
     markers.push({
-     lat: startPt.coords[0],
-     lng: startPt.coords[1],
+     lat: rd.stops[0].coords[0],
+     lng: rd.stops[0].coords[1],
      num: `D${d.dia}`,
-     shortLabel: d.base,
      sub: `Dia ${d.dia} · ${formatKmPt(rd.distanceKm)}`,
      title: d.foco,
      color: col,
      selected: isAct,
-     showLabel: false,
+     opacity: activeDia ? (isAct ? 1 : 0.45) : 1,
+     dayBadge: true,
      onClick: onDayTap
     });
    }
@@ -8219,21 +8560,28 @@ async function renderMapCanvas(opts = {}) {
   const dn = Number(mapFilterDia);
   const rd = getDayRouteData(dn);
   const col = getDayRouteColor(dn, false);
-  if (rd.geometry.length >= 2) {
-   lines.push({ coords: rd.geometry, color: col, weight: 4.5, opacity: 0.96 });
-  }
+  rd.segments.forEach(sg => {
+   if (!sg.coords || sg.coords.length < 2) return;
+   lines.push({
+    coords: sg.coords,
+    color: col,
+    weight: sg.dashed ? 2.5 : 4.5,
+    opacity: sg.dashed ? 0.55 : 0.96,
+    dash: sg.dashed ? '6 8' : ''
+   });
+  });
   const pinCoords = getDisplayPinCoords(rd.stops);
   rd.stops.forEach((s, idx) => {
    markers.push({
     lat: pinCoords[idx][0],
     lng: pinCoords[idx][1],
     num: String(s.num),
-    shortLabel: s.label,
     sub: `D${dn} · Parada #${s.num}${s.h ? ' · ' + s.h : ''}`,
     title: s.label,
     color: col,
     selected: mapSelectedStop === idx,
-    showLabel: true,
+    opacity: 1,
+    dayBadge: false,
     onClick: () => {
      mapSelectedStop = idx;
      renderMapSheetOnly();
@@ -8241,31 +8589,8 @@ async function renderMapCanvas(opts = {}) {
    });
   });
  }
- vecMapCtrl.setData(lines, markers, mapUserGps);
+ vecMapCtrl.setData(lines, markers, anchorPill, mapUserGps);
  if (!opts.skipFit) fitActiveMapBounds();
-}
-
-function renderMapPill() {
- const dot = $('rt-map-pill-dot');
- const txt = $('rt-map-pill-txt');
- if (!dot || !txt) return;
- if (mapFilterDia === 'all') {
-  const vis = getFilteredMapDias();
-  if (mapHighlightDia && vis.some(d => d.dia === mapHighlightDia)) {
-   const rd = getDayRouteData(mapHighlightDia);
-   dot.style.background = getDayRouteColor(mapHighlightDia, true);
-   txt.textContent = `D${mapHighlightDia} · ${formatKmPt(rd.distanceKm)}`;
-   return;
-  }
-  const totalKm = vis.reduce((s, d) => s + getDayRouteData(d.dia).distanceKm, 0);
-  dot.style.background = '#34D399';
-  txt.textContent = `Visão Geral · ${vis.length}d · ${formatKmPt(totalKm)}`;
-  return;
- }
- const dn = Number(mapFilterDia);
- const rd = getDayRouteData(dn);
- dot.style.background = getDayRouteColor(dn, false);
- txt.textContent = `D${dn} · ${formatKmPt(rd.distanceKm)}`;
 }
 
 function renderMapSheetOnly() {
@@ -8274,6 +8599,12 @@ function renderMapSheetOnly() {
  const isOverview = mapFilterDia === 'all';
  const activeDia = isOverview ? (mapHighlightDia || vis[0]?.dia || E.rotDia || 1) : Number(mapFilterDia);
  const activeDayObj = DIAS[activeDia - 1] || vis[0] || DIAS[0];
+
+ const heroThumb = $('rt-sheet-hero-thumb');
+ if (heroThumb) {
+  const realHero = getStopThumbUrl(activeDayObj.dia, 0) || getCityFallbackBg(activeDayObj.base);
+  if (heroThumb.src !== realHero) heroThumb.src = realHero;
+ }
 
  if ($('rt-sheet-sub')) {
   $('rt-sheet-sub').textContent = isOverview
@@ -8295,7 +8626,7 @@ function renderMapSheetOnly() {
    `<button type="button" class="rt-day-chip${isOverview ? ' active' : ''}" role="tab" aria-selected="${isOverview}" data-map-chip="all">Visão Geral</button>` +
    vis.map(d => {
     const act = !isOverview && Number(mapFilterDia) === d.dia;
-    return `<button type="button" class="rt-day-chip${act ? ' active' : ''}" role="tab" aria-selected="${act}" data-map-chip="${d.dia}">D${d.dia}</button>`;
+    return `<button type="button" class="rt-day-chip${act ? ' active' : ''}" role="tab" aria-selected="${act}" data-map-chip="${d.dia}">Dia ${d.dia}</button>`;
    }).join('');
  }
 
@@ -8311,16 +8642,16 @@ function renderMapSheetOnly() {
     const hl = mapHighlightDia === d.dia;
     const visibleStops = (d.cron || []).slice(0, 4);
     const extra = Math.max(0, (d.cron || []).length - 4);
+    const cityFallback = getCityFallbackBg(d.base);
     const thumbsHtml = visibleStops.map((c, idx) => {
-     const cachedImg = wikiPhotoCache[d.dia]?.[idx]?.src || '';
+     const realPhoto = getStopThumbUrl(d.dia, idx);
      const ico = svgIcon(inferStopCatIcon(c), 'ui-ico-sm');
-     const init = esc(getStopInitials(c));
-     return `<div class="rt-ov-thumb" title="${esc(c.mapNome || c.a)}">${ico}<span class="rt-ov-thumb-init">${init}</span>${cachedImg ? `<img src="${esc(cachedImg)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>`;
+     return `<div class="rt-ov-thumb" title="${esc(c.mapNome || c.a)}"><img class="rt-ov-thumb-bg" src="${cityFallback}" alt=""><span class="rt-ov-thumb-scrim">${ico}</span>${realPhoto ? `<img class="rt-ov-thumb-photo" src="${esc(realPhoto)}" alt="${esc(c.mapNome || '')}" loading="lazy" onerror="this.remove()">` : ''}</div>`;
     }).join('') + (extra > 0 ? `<div class="rt-ov-thumb-more">+${extra}</div>` : '');
     return `<button type="button" class="rt-ov-card${hl ? ' is-highlighted' : ''}" style="--hl-c:${col}" data-map-ov-dia="${d.dia}">
      <div class="rt-ov-top">
       <div class="rt-ov-left">
-       <span class="rt-ov-daypill" style="background:${col}">D${d.dia}</span>
+       <span class="rt-ov-daypill" style="background:${col}">Dia ${d.dia}</span>
        <span class="rt-ov-title">${esc(d.foco)}</span>
       </div>
       <span class="rt-ov-meta">${formatKmPt(rd.distanceKm)} · ${(d.cron || []).length} paradas</span>
@@ -8335,14 +8666,14 @@ function renderMapSheetOnly() {
    bodyEl.innerHTML = `
     <div class="rt-day-sheet-banner">
      <div style="display:flex;align-items:center;gap:8px;min-width:0">
-      <span class="rt-ov-daypill" style="background:${col}">D${d.dia}</span>
+      <span class="rt-ov-daypill" style="background:${col}">Dia ${d.dia}</span>
       <b style="font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.foco)}</b>
      </div>
      <span class="rt-ov-meta">${formatKmPt(rd.distanceKm)}</span>
     </div>` +
     rd.stops.map((s, idx) => `
-     <button type="button" class="rt-stop-row${mapSelectedStop === idx ? ' active' : ''}" data-map-stop="${idx}">
-      <span class="rt-stop-num" style="background:${col}">${s.num}</span>
+     <button type="button" class="rt-stop-row${mapSelectedStop === idx ? ' active' : ''}" style="--stop-c:${col}" data-map-stop="${idx}">
+      <span class="rt-stop-num" style="--stop-c:${col}">${s.num}</span>
       <span class="rt-stop-copy">
        <small>${esc(s.h || 'Parada')} · ${esc(d.base)}</small>
        <b>${esc(s.label)}</b>
@@ -8358,8 +8689,8 @@ function renderMapSheetOnly() {
   const targetDay = activeDayObj;
   const gmapsUrl = buildDayFullRouteUrl(targetDay) || 'https://www.google.com/maps/';
   actEl.innerHTML = `
-   <a class="rt-sheet-gmaps" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer">${svgIcon('externalLink', 'ui-ico-sm')}<span>Abrir rota no Google Maps</span></a>
-   <button type="button" class="rt-sheet-daybtn" id="btn-sheet-open-day">${svgIcon('doc', 'ui-ico-sm')}<span>Abrir ficha do dia</span></button>`;
+   <a class="rt-sheet-gmaps" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer">${svgIcon('externalLink', 'ui-ico-sm')}<span>Google Maps</span></a>
+   <button type="button" class="rt-sheet-daybtn" id="btn-sheet-open-day">${svgIcon('doc', 'ui-ico-sm')}<span>Ficha do dia</span></button>`;
  }
 }
 
@@ -8368,14 +8699,21 @@ async function renderInteractiveMap(opts = {}) {
  syncMapScreenState(true);
  await loadRoutesJson();
  if (activeScreen !== 'roteiro' || routeViewMode !== 'map') return;
- renderMapPill();
  renderMapSheetOnly();
  await renderMapCanvas(opts);
+ const visIds = getFilteredMapDias().map(d => d.dia);
+ hydrateOsrmRoutesForDays(visIds);
+ hydrateStopWikiThumbs(visIds);
 }
 
 function setRoteiroMode(mode) {
  routeViewMode = mode === 'map' ? 'map' : (mode === 'list' ? 'list' : 'day');
  if (routeViewMode === 'map') {
+  if (!mapBaseUserPicked) {
+   const dCur = DIAS[(E.rotDia || E.diaV || 1) - 1] || DIAS[0];
+   mapBaseFilter = dCur.base === 'Voo' ? 'Osaka' : (dCur.base || 'Tóquio');
+   mapHighlightDia = dCur.dia;
+  }
   mapFilterDia = mapFilterDia || 'all';
   renderRoteiro();
  } else {
@@ -10286,7 +10624,7 @@ function handleFactoryResetBtn(b) {
   ckCat: 'Pendentes', met: 'suica', mmet: 'suica', emet: 'suica'
  });
  TAXA = 0.037; TAXA_UPDATED = ''; TAXA_SOURCE = 'referência';
- showCompletedSteps = false; routeViewMode = 'day'; mapFilterDia = 'all'; mapHighlightDia = null; mapBaseFilter = 'Todas'; mapSnapState = 'half'; mapSelectedStop = null; syncMapScreenState(false);
+ showCompletedSteps = false; routeViewMode = 'day'; mapFilterDia = 'all'; mapHighlightDia = null; mapBaseFilter = 'Todas'; mapBaseUserPicked = false; mapSnapState = 'half'; mapSelectedStop = null; syncMapScreenState(false);
 
  setModalOpen('dados-modal', false);
  updateNotifBadge();
