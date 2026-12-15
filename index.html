@@ -2326,6 +2326,171 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
 }
 /* === END MODO MAPA INTERATIVO === */
 
+/* === ACERVO DE IMAGENS LOCAIS (v55) === */
+.rt-photo-card.has-multi .rt-photo-cap {
+  padding-bottom: 28px;
+}
+.rt-photo-cap span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rt-photo-cap span:last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.rt-photo-dots {
+  bottom: 8px;
+}
+.rt-photo-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(13, 19, 26, 0.68);
+  color: #F2EFE9;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.rt-photo-nav:hover {
+  background: rgba(13, 19, 26, 0.88);
+}
+.rt-photo-nav:active {
+  transform: translateY(-50%) scale(0.92);
+}
+.rt-photo-nav.prev { left: 10px; }
+.rt-photo-nav.next { right: 10px; }
+.rt-photo-nav svg { width: 16px; height: 16px; }
+.dc-cover {
+  position: relative;
+  height: 116px;
+  margin: -15px -15px 12px;
+  overflow: hidden;
+  border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0;
+  background: var(--surface-2);
+}
+.dc-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dc-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.06) 0%, rgba(10, 14, 20, 0.62) 100%);
+  pointer-events: none;
+}
+.dc-cover-count {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(13, 19, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F2EFE9;
+  font: 700 11px/1.1 var(--font-mono);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.rt-next-thumb {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.rt-next-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.rt-next-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.45) 0%, rgba(10, 14, 20, 0.84) 100%);
+}
+.rt-next-thumb small {
+  font: 800 11px/1.1 var(--font-mono);
+  color: #FF948D;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+.rt-next-thumb b {
+  font: 800 12px/1.15 var(--font-sans);
+  color: #F2EFE9;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+.dm-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.dm-gal-item {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.dm-gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.dm-gal-item:active img {
+  transform: scale(1.04);
+}
+.dm-gal-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 14px 7px 5px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 20, 0.86) 100%);
+  color: #F2EFE9;
+  font: 600 10.5px/1.2 var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+@media print {
+  .dc-cover, .dm-gallery-strip, .rt-photo-nav { display: none !important; }
+}
+/* === END ACERVO DE IMAGENS LOCAIS === */
+
 </style>
 </head>
 <body>
@@ -7008,10 +7173,10 @@ function openDayPicker() {
   <div class="dp-grid">${p.dias.map(d => {
    const doneCount = d.cron.filter((_, i) => E.cronCheck[`${d.dia}-${i}`]).length;
    const allDone = doneCount === d.cron.length && d.cron.length > 0;
-   const cached = wikiPhotoCache[d.dia]?.[0]?.src || wikiPhotoCache[d.dia]?.[0]?.url;
-   const initSrc = cached || getCityFallbackBg(d.base);
+   const thumbSrc = getDayCoverUrl(d.dia, d.base);
+   const fallbackSrc = getCityFallbackBg(d.base);
    return `<button type="button" class="dp-item ${d.dia === E.diaV ? 'active' : ''}" data-pick-dia="${d.dia}">
-    <img class="dp-bg" data-dp-photo="${d.dia}" src="${initSrc}" alt="" decoding="async">
+    <img class="dp-bg" data-dp-photo="${d.dia}" src="${esc(thumbSrc)}" data-fallback="${esc(fallbackSrc)}" alt="" loading="lazy" decoding="async">
     <div class="dp-item-top"><span class="dp-cal-badge" style="white-space:nowrap">D${String(d.dia).padStart(2, '0')} · ${formatDiaDate(d.dia).slice(5)}</span>${allDone ? svgIcon('check', 'ui-ico-sm') : ''}</div>
     <div class="dp-item-sub">${esc(d.foco)}</div>
    </button>`;
@@ -7021,53 +7186,13 @@ function openDayPicker() {
  const markDpLoaded = img => img.closest('.dp-item')?.classList.add('loaded');
  body.querySelectorAll('img.dp-bg').forEach(im => {
   im.onload = () => markDpLoaded(im);
-  im.onerror = () => markDpLoaded(im);
+  im.onerror = () => {
+   const fb = im.dataset.fallback;
+   if (fb && im.src !== fb) im.src = fb;
+   markDpLoaded(im);
+  };
   if (im.complete && im.naturalWidth > 0) markDpLoaded(im);
  });
-
- // Carrega fotos reais dos pontos turísticos sob demanda com pré-carregamento seguro
- const applyPhoto = (img, url) => {
-  if (!url) { markDpLoaded(img); return; }
-  const pre = new Image();
-  pre.referrerPolicy = 'no-referrer';
-  pre.onload = () => { img.src = url; markDpLoaded(img); };
-  pre.onerror = () => markDpLoaded(img);
-  pre.src = url;
- };
- const loadTilePhoto = async img => {
-  const diaNum = Number(img.dataset.dpPhoto);
-  const existing = wikiPhotoCache[diaNum]?.[0]?.src || wikiPhotoCache[diaNum]?.[0]?.url;
-  if (existing) { applyPhoto(img, existing); return; }
-  const lm = WIKI_DAY_LANDMARK[diaNum];
-  if (!lm?.slugs?.length) return;
-  for (const slug of lm.slugs) {
-   try {
-    const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
-    if (!r.ok) continue;
-    const j = await r.json();
-    const rawUrl = j.thumbnail?.source || j.originalimage?.source;
-    if (rawUrl) {
-     if (!wikiPhotoCache[diaNum]) wikiPhotoCache[diaNum] = [{src: rawUrl, url: rawUrl, caption: lm.label || ''}];
-     applyPhoto(img, rawUrl);
-     return;
-    }
-   } catch (_) {}
-  }
- };
- const imgs = [...body.querySelectorAll('img[data-dp-photo]')];
- if ('IntersectionObserver' in window) {
-  const obs = new IntersectionObserver(entries => {
-   entries.forEach(en => {
-    if (en.isIntersecting) {
-     obs.unobserve(en.target);
-     loadTilePhoto(en.target);
-    }
-   });
-  }, {root: body.closest('.modal-sheet') || null, rootMargin: '160px'});
-  imgs.forEach(im => obs.observe(im));
- } else {
-  imgs.slice(0, 12).forEach(loadTilePhoto);
- }
 }
 
 function updateHeader(screenId = activeScreen) {
@@ -7279,55 +7404,140 @@ function renderGruQuotaBox() {
   <div style="font-size:0.74rem;color:var(--text3);margin-top:4px">Compras registradas: ${yenOnly(compYen)} (${refLbl}).</div>`;
 }
 
-// Landmark real photos via Wikipedia REST API (online with fallback slugs & session cache)
-const WIKI_DAY_LANDMARK = {
- 1: {slugs: ['Ginza', 'Tokyo'], label: 'Ginza · Tóquio'},
- 2: {slugs: ['Shibuya_Crossing', 'Shibuya'], label: 'Shibuya Crossing · Tóquio'},
- 3: {slugs: ['Tokyo_Disneyland', 'Tokyo_Disney_Resort'], label: 'Tokyo Disneyland'},
- 4: {slugs: ['Sens%C5%8D-ji', 'Asakusa'], label: 'Senso-ji · Asakusa'},
- 5: {slugs: ['Tokyo_DisneySea', 'Tokyo_Disney_Resort'], label: 'Tokyo DisneySea'},
- 6: {slugs: ['Lake_Ashi', 'Hakone'], label: 'Lago Ashi · Hakone'},
- 7: {slugs: ['K%C5%8Dtoku-in', 'Kamakura'], label: 'Grande Buda · Kamakura'},
- 8: {slugs: ['Ginza', 'Shinjuku'], label: 'Ginza & Shinjuku · Tóquio'},
- 9: {slugs: ['Arakurayama_Sengen_Park', 'Lake_Kawaguchi', 'Mount_Fuji'], label: 'Chureito Pagoda · Monte Fuji'},
- 10: {slugs: ['Kyoto_Station', 'Tokaido_Shinkansen'], label: 'Kyoto Station · Shinkansen'},
- 11: {slugs: ['Fushimi_Inari-taisha', 'Kyoto'], label: 'Fushimi Inari-taisha · Quioto'},
- 12: {slugs: ['Ginkaku-ji', 'Nanzen-ji'], label: 'Ginkaku-ji · Caminho do Filósofo'},
- 13: {slugs: ['Arashiyama', 'Kinkaku-ji'], label: 'Arashiyama · Quioto'},
- 14: {slugs: ['T%C5%8Ddai-ji', 'Nara_Park'], label: 'Todai-ji · Nara'},
- 15: {slugs: ['Kiyomizu-dera', 'Higashiyama_Ward,_Kyoto'], label: 'Kiyomizu-dera · Higashiyama'},
- 16: {slugs: ['D%C5%8Dtonbori', 'Osaka'], label: 'Dotonbori · Osaka'},
- 17: {slugs: ['Universal_Studios_Japan', 'Osaka'], label: 'Universal Studios Japan'},
- 18: {slugs: ['Himeji_Castle', 'Dotonbori'], label: 'Castelo de Himeji · Osaka'},
- 19: {slugs: ['Itsukushima_Shrine', 'Hiroshima_Peace_Memorial'], label: 'Santuário Itsukushima · Miyajima'},
- 20: {slugs: ['Osaka_Castle', 'Osaka'], label: 'Parque do Castelo de Osaka'},
- 21: {slugs: ['Kansai_International_Airport', 'Osaka'], label: 'Kansai International Airport (KIX)'}
+// Acervo local de imagens curadas do roteiro (51 fotos WebP offline-first)
+const DAY_LOCAL_PHOTOS = {
+ 1: [
+  {"src": "./images/01-Toquio/D01_Toquio_Chegada-Ginza-leve_ACERVO.webp", "label": "Chegada + Ginza leve", "source": "Acervo · 1/3"},
+  {"src": "./images/01-Toquio/D01_Toquio_Access-Express-Higashi-Ginza_ACERVO.webp", "label": "Access Express → Higashi-Ginza", "source": "Acervo · 2/3"},
+  {"src": "./images/01-Toquio/D01_Toquio_Beco-gastronomico-em-Ginza_ACERVO.webp", "label": "Beco gastronômico em Ginza", "source": "Acervo · 3/3"}
+ ],
+ 2: [
+  {"src": "./images/01-Toquio/D02_Toquio_Shibuya-Harajuku-Pokemon_ACERVO.webp", "label": "Shibuya + Harajuku & Pokémon", "source": "Acervo · 1/3"},
+  {"src": "./images/01-Toquio/D02_Toquio_Santuario-Meiji-Jingu_ACERVO.webp", "label": "Santuário Meiji Jingu", "source": "Acervo · 2/3"},
+  {"src": "./images/01-Toquio/D02_Toquio_Harajuku-Takeshita-Street_ACERVO.webp", "label": "Harajuku & Takeshita Street", "source": "Acervo · 3/3"}
+ ],
+ 3: [
+  {"src": "./images/01-Toquio/D03_Toquio_Tokyo-Disneyland_ACERVO.webp", "label": "Tokyo Disneyland", "source": "Acervo · 1/2"},
+  {"src": "./images/01-Toquio/D03_Toquio_Parada-eletrica-noturna_ACERVO.webp", "label": "Parada elétrica noturna", "source": "Acervo · 2/2"}
+ ],
+ 4: [
+  {"src": "./images/01-Toquio/D04_Toquio_Asakusa-Akihabara_ACERVO.webp", "label": "Asakusa + Akihabara", "source": "Acervo · 1/3"},
+  {"src": "./images/01-Toquio/D04_Toquio_Akihabara-Electric-Town_ACERVO.webp", "label": "Akihabara Electric Town", "source": "Acervo · 2/3"},
+  {"src": "./images/01-Toquio/D04_Toquio_Tonkotsu-Ramen-artesanal_ACERVO.webp", "label": "Tonkotsu Ramen artesanal", "source": "Acervo · 3/3"}
+ ],
+ 5: [
+  {"src": "./images/01-Toquio/D05_Toquio_Tokyo-DisneySea_ACERVO.webp", "label": "Tokyo DisneySea", "source": "Acervo · 1/2"},
+  {"src": "./images/01-Toquio/D05_Toquio_Show-noturno-nas-aguas_ACERVO.webp", "label": "Show noturno nas águas", "source": "Acervo · 2/2"}
+ ],
+ 6: [
+  {"src": "./images/01-Toquio/D06_Toquio_Hakone-Bloco-Clima_ACERVO.webp", "label": "Hakone · Bloco Clima", "source": "Acervo · 1/2"},
+  {"src": "./images/01-Toquio/D06_Toquio_Teleferico-sobre-Owakudani_ACERVO.webp", "label": "Teleférico sobre Owakudani", "source": "Acervo · 2/2"}
+ ],
+ 7: [
+  {"src": "./images/01-Toquio/D07_Toquio_Kamakura-Bloco-Clima_ACERVO.webp", "label": "Kamakura · Bloco Clima", "source": "Acervo · 1/2"},
+  {"src": "./images/01-Toquio/D07_Toquio_Trem-Enoden-na-costa-de-Shonan_ACERVO.webp", "label": "Trem Enoden na costa de Shonan", "source": "Acervo · 2/2"}
+ ],
+ 8: [
+  {"src": "./images/01-Toquio/D08_Toquio_Respiro-Shinjuku-Takkyubin_ACERVO.webp", "label": "Respiro + Shinjuku & Takkyubin", "source": "Acervo · 1/2"},
+  {"src": "./images/01-Toquio/D08_Toquio_Jardim-Shinjuku-Gyoen_ACERVO.webp", "label": "Jardim Shinjuku Gyoen", "source": "Acervo · 2/2"}
+ ],
+ 9: [
+  {"src": "./images/01-Toquio/D09_Toquio_Kawaguchiko-Chureito-Pagoda_ACERVO.webp", "label": "Kawaguchiko + Chureito Pagoda", "source": "Acervo · 1/2"},
+  {"src": "./images/01-Toquio/D09_Toquio_Margem-do-Lago-Kawaguchiko_ACERVO.webp", "label": "Margem do Lago Kawaguchiko", "source": "Acervo · 2/2"}
+ ],
+ 10: [
+  {"src": "./images/02-Quioto/D10_Quioto_Shinkansen-Quioto-teamLab-Gion_ACERVO.webp", "label": "Shinkansen → Quioto + teamLab & Gion", "source": "Acervo · 1/3"},
+  {"src": "./images/02-Quioto/D10_Quioto_Tokaido-Shinkansen-rumo-a-Quioto_ACERVO.webp", "label": "Tokaido Shinkansen rumo a Quioto", "source": "Acervo · 2/3"},
+  {"src": "./images/02-Quioto/D10_Quioto_Arte-imersiva-em-Quioto_ACERVO.webp", "label": "Arte imersiva em Quioto", "source": "Acervo · 3/3"}
+ ],
+ 11: [
+  {"src": "./images/02-Quioto/D11_Quioto_Fushimi-Inari-Nishiki-To-ji-Noite_ACERVO.webp", "label": "Fushimi Inari + Nishiki + To-ji Noite", "source": "Acervo · 1/3"},
+  {"src": "./images/02-Quioto/D11_Quioto_Iluminacao-Noturna-Templo-To-ji_ACERVO.webp", "label": "Iluminação Noturna · Templo To-ji", "source": "Acervo · 2/3"},
+  {"src": "./images/02-Quioto/D11_Quioto_Nishiki-Market_ACERVO.webp", "label": "Nishiki Market", "source": "Acervo · 3/3"}
+ ],
+ 12: [
+  {"src": "./images/02-Quioto/D12_Quioto_Ginkaku-ji-Philosopher-s-Path-Nanzen-ji_ACERVO.webp", "label": "Ginkaku-ji + Philosopher’s Path + Nanzen-ji", "source": "Acervo · 1/3"},
+  {"src": "./images/02-Quioto/D12_Quioto_Ginkaku-ji-Jardim-de-Areia_ACERVO.webp", "label": "Ginkaku-ji & Jardim de Areia", "source": "Acervo · 2/3"},
+  {"src": "./images/02-Quioto/D12_Quioto_Aqueduto-de-tijolos-de-Nanzen-ji_ACERVO.webp", "label": "Aqueduto de tijolos de Nanzen-ji", "source": "Acervo · 3/3"}
+ ],
+ 13: [
+  {"src": "./images/02-Quioto/D13_Quioto_Arashiyama-Kinkaku-ji-Ryoan-ji_ACERVO.webp", "label": "Arashiyama + Kinkaku-ji + Ryoan-ji", "source": "Acervo · 1/3"},
+  {"src": "./images/02-Quioto/D13_Quioto_Bambuzal-de-Arashiyama_ACERVO.webp", "label": "Bambuzal de Arashiyama", "source": "Acervo · 2/3"},
+  {"src": "./images/02-Quioto/D13_Quioto_Jardim-Zen-Ryoan-ji_ACERVO.webp", "label": "Jardim Zen Ryoan-ji", "source": "Acervo · 3/3"}
+ ],
+ 14: [
+  {"src": "./images/02-Quioto/D14_Quioto_Nara-Bate-volta_ACERVO.webp", "label": "Nara · Bate-volta", "source": "Acervo · 1/2"},
+  {"src": "./images/02-Quioto/D14_Quioto_Lanternas-de-pedra-de-Kasuga-Taisha_ACERVO.webp", "label": "Lanternas de pedra de Kasuga Taisha", "source": "Acervo · 2/2"}
+ ],
+ 15: [
+  {"src": "./images/02-Quioto/D15_Quioto_Kiyomizu-dera-Higashiyama-Kodai-ji-Noite_ACERVO.webp", "label": "Kiyomizu-dera + Higashiyama & Kodai-ji Noite", "source": "Acervo · 1/3"},
+  {"src": "./images/02-Quioto/D15_Quioto_Terraco-de-Kiyomizu-dera-ao-por-do-sol_ACERVO.webp", "label": "Terraço de Kiyomizu-dera ao pôr do sol", "source": "Acervo · 2/3"},
+  {"src": "./images/02-Quioto/D15_Quioto_Ladeiras-de-Sannenzaka-Ninenzaka_ACERVO.webp", "label": "Ladeiras de Sannenzaka & Ninenzaka", "source": "Acervo · 3/3"}
+ ],
+ 16: [
+  {"src": "./images/03-Osaka/D16_Osaka_Quioto-Osaka-Namba-Dotonbori_ACERVO.webp", "label": "Quioto → Osaka + Namba & Dotonbori", "source": "Acervo · 1/2"},
+  {"src": "./images/03-Osaka/D16_Osaka_Beco-Hozenji-Yokocho_ACERVO.webp", "label": "Beco Hozenji Yokocho", "source": "Acervo · 2/2"}
+ ],
+ 17: [
+  {"src": "./images/03-Osaka/D17_Osaka_Universal-Studios-Japan-USJ_ACERVO.webp", "label": "Universal Studios Japan (USJ)", "source": "Acervo · 1/2"},
+  {"src": "./images/03-Osaka/D17_Osaka_Mundo-colorido-de-jogos-em-Osaka_ACERVO.webp", "label": "Mundo colorido de jogos em Osaka", "source": "Acervo · 2/2"}
+ ],
+ 18: [
+  {"src": "./images/03-Osaka/D18_Osaka_Castelo-de-Himeji-Shinsaibashi-Dotonbori_ACERVO.webp", "label": "Castelo de Himeji + Shinsaibashi & Dotonbori", "source": "Acervo · 1/2"},
+  {"src": "./images/03-Osaka/D18_Osaka_Okonomiyaki-na-chapa-em-Dotonbori_ACERVO.webp", "label": "Okonomiyaki na chapa em Dotonbori", "source": "Acervo · 2/2"}
+ ],
+ 19: [
+  {"src": "./images/03-Osaka/D19_Osaka_Hiroshima-Miyajima-Momijidani_ACERVO.webp", "label": "Hiroshima + Miyajima & Momijidani", "source": "Acervo · 1/3"},
+  {"src": "./images/03-Osaka/D19_Osaka_Vale-de-bordos-em-Momijidani-Park_ACERVO.webp", "label": "Vale de bordos em Momijidani Park", "source": "Acervo · 2/3"},
+  {"src": "./images/03-Osaka/D19_Osaka_Memorial-da-Paz-de-Hiroshima_ACERVO.webp", "label": "Memorial da Paz de Hiroshima", "source": "Acervo · 3/3"}
+ ],
+ 20: [
+  {"src": "./images/03-Osaka/D20_Osaka_Castelo-de-Osaka-Compras-Finais_ACERVO.webp", "label": "Castelo de Osaka + Compras Finais", "source": "Acervo · 1/2"},
+  {"src": "./images/03-Osaka/D20_Osaka_Kushikatsu-despedida-em-Osaka_ACERVO.webp", "label": "Kushikatsu & despedida em Osaka", "source": "Acervo · 2/2"}
+ ],
+ 21: [
+  {"src": "./images/04-Retorno/D21_Voo_Retorno-Osaka-KIX-Brasil_ACERVO.webp", "label": "Retorno · Osaka → KIX → Brasil", "source": "Acervo · 1/2"},
+  {"src": "./images/04-Retorno/D21_Voo_Nankai-Rapi-t-cruzando-a-baia_ACERVO.webp", "label": "Nankai Rapi:t cruzando a baía", "source": "Acervo · 2/2"}
+ ]
 };
-const wikiPhotoCache = {};
-const wikiPhotoIdx = {};
-function upgradeWikiThumb(url, width = 960) {
- return String(url || '').replace(/\/(\d+)px-([^/]+)$/, `/${width}px-$2`);
+const dayPhotoIdx = {};
+function getDayLocalPhotos(diaNum) {
+ return DAY_LOCAL_PHOTOS[Number(diaNum)] || [];
+}
+function getDayCoverUrl(diaNum, base) {
+ return DAY_LOCAL_PHOTOS[Number(diaNum)]?.[0]?.src || getCityFallbackBg(base || DIAS[Number(diaNum) - 1]?.base);
+}
+function openLocalPhotoViewer(title, src) {
+ photoViewerCurrentId = null;
+ $('pv-title').textContent = title || 'Imagem do roteiro';
+ $('photo-viewer-img').src = src || '';
+ $('btn-pv-delete').classList.add('is-hidden');
+ $('btn-pv-set-cover').classList.add('is-hidden');
+ setModalOpen('photo-viewer-modal', true);
 }
 function paintLandmarkCard(diaNum, items, idx = 0) {
  const slot = $('rt-landmark-photo');
  if (!slot || E.rotDia !== diaNum || !items.length) return;
  const safeIdx = ((idx % items.length) + items.length) % items.length;
- wikiPhotoIdx[diaNum] = safeIdx;
+ dayPhotoIdx[diaNum] = safeIdx;
  const cur = items[safeIdx];
  const multi = items.length > 1;
- slot.innerHTML = `<div class="rt-photo-card" id="rt-photo-card">
-  <img id="rt-photo-img" src="${esc(cur.src)}" alt="${esc(cur.label)}" loading="lazy">
-  ${multi ? `<div class="rt-photo-dots" role="tablist" aria-label="Fotos do dia">${items.map((_, i) => `<button type="button" class="rt-photo-dot ${i === safeIdx ? 'active' : ''}" data-photo-dot="${i}" aria-label="Foto ${i + 1} de ${items.length}" aria-selected="${i === safeIdx}"></button>`).join('')}</div>` : ''}
+ const fallbackUrl = getCityFallbackBg(DIAS[diaNum - 1]?.base);
+ slot.innerHTML = `<div class="rt-photo-card${multi ? ' has-multi' : ''}" id="rt-photo-card">
+  <img id="rt-photo-img" src="${esc(cur.src)}" alt="${esc(cur.label)}" decoding="async">
+  ${multi ? `<button type="button" class="rt-photo-nav prev" data-photo-nav="-1" aria-label="Foto anterior">${svgIcon('chevronLeft', 'ui-ico-sm')}</button><button type="button" class="rt-photo-nav next" data-photo-nav="1" aria-label="Próxima foto">${svgIcon('chevronRight', 'ui-ico-sm')}</button><div class="rt-photo-dots" role="tablist" aria-label="Fotos do dia">${items.map((_, i) => `<button type="button" class="rt-photo-dot ${i === safeIdx ? 'active' : ''}" data-photo-dot="${i}" aria-label="Foto ${i + 1} de ${items.length}" aria-selected="${i === safeIdx}"></button>`).join('')}</div>` : ''}
   <div class="rt-photo-cap"><span>${esc(cur.label)}</span><span style="opacity:0.75">${esc(cur.source)}</span></div>
  </div>`;
  const img = $('rt-photo-img');
  const card = $('rt-photo-card');
  if (img && card) {
-  img.onload = () => card.classList.add('loaded');
-  if (img.complete && img.naturalWidth > 0) card.classList.add('loaded');
+  const markLoaded = () => card.classList.add('loaded');
+  img.onload = markLoaded;
+  if (img.complete && img.naturalWidth > 0) markLoaded();
   img.onerror = () => {
    if (cur.fallback && img.src !== cur.fallback) { img.src = cur.fallback; }
-   else { card.remove(); }
+   else if (fallbackUrl && img.src !== fallbackUrl) { img.src = fallbackUrl; markLoaded(); }
+   else { markLoaded(); }
   };
   let px = 0;
   if (multi) {
@@ -7337,17 +7547,18 @@ function paintLandmarkCard(diaNum, items, idx = 0) {
     const dx = e.changedTouches[0].clientX - px;
     if (Math.abs(dx) > 40) paintLandmarkCard(diaNum, items, dx < 0 ? safeIdx + 1 : safeIdx - 1);
    }, {passive: true});
+   card.querySelectorAll('[data-photo-nav]').forEach(btn => {
+    btn.onclick = e => {
+     e.stopPropagation();
+     paintLandmarkCard(diaNum, items, safeIdx + Number(btn.dataset.photoNav));
+    };
+   });
    card.querySelectorAll('[data-photo-dot]').forEach(dot => {
     dot.onclick = e => { e.stopPropagation(); paintLandmarkCard(diaNum, items, Number(dot.dataset.photoDot)); };
    });
   }
   img.onclick = () => {
-   photoViewerCurrentId = null;
-   $('pv-title').textContent = cur.label;
-   $('photo-viewer-img').src = img.currentSrc || cur.src;
-   $('btn-pv-delete').classList.add('is-hidden');
-   $('btn-pv-set-cover').classList.add('is-hidden');
-   setModalOpen('photo-viewer-modal', true);
+   openLocalPhotoViewer(`D${String(diaNum).padStart(2, '0')} · ${cur.label}`, img.currentSrc || cur.src);
   };
  }
 }
@@ -7355,47 +7566,24 @@ function paintLandmarkCard(diaNum, items, idx = 0) {
 async function loadDayLandmarkPhoto(diaNum) {
  const slot = $('rt-landmark-photo');
  if (!slot) return;
- const meta = WIKI_DAY_LANDMARK[diaNum];
- if (!meta) return;
-
- // 1. Check custom offline user cover photo first (IndexedDB)
- const customItems = [];
+ const localItems = getDayLocalPhotos(diaNum);
  const coverId = E.dayCovers && E.dayCovers[String(diaNum)];
  if (coverId) {
-  const dayPhotos = await idbGetPhotos(`dia-${diaNum}`);
-  const hit = dayPhotos.find(p => p.id === coverId);
-  if (hit) customItems.push({src: hit.dataUrl, fallback: '', label: hit.label || meta.label, source: 'Sua foto (offline)'});
- }
- if (customItems.length) {
-  paintLandmarkCard(diaNum, customItems, 0);
- }
-
- // 2. Load HD Wikimedia photos (cached per session, graceful offline skip)
- if (wikiPhotoCache[diaNum]) {
-  const merged = [...customItems, ...wikiPhotoCache[diaNum]];
-  if (merged.length) paintLandmarkCard(diaNum, merged, wikiPhotoIdx[diaNum] || 0);
-  return;
- }
- if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
- if (!customItems.length) slot.innerHTML = '<div class="rt-photo-card" aria-hidden="true"></div>';
-
- const fetched = [];
- for (const slug of meta.slugs) {
   try {
-   const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`, {cache: 'force-cache'});
-   if (!r.ok) continue;
-   const j = await r.json();
-   const raw = j?.thumbnail?.source || j?.originalimage?.source;
-   if (raw) {
-    const hd = upgradeWikiThumb(raw, 960);
-    fetched.push({src: hd, fallback: raw, label: j?.title || meta.label, source: 'Wikimedia HD'});
+   const dayPhotos = await idbGetPhotos(`dia-${diaNum}`);
+   if (E.rotDia !== diaNum) return;
+   const hit = dayPhotos.find(p => p.id === coverId);
+   if (hit) {
+    paintLandmarkCard(diaNum, [{src: hit.dataUrl, fallback: '', label: hit.label || `Dia ${diaNum}`, source: 'Sua foto (offline)'}, ...localItems], 0);
+    return;
    }
   } catch (_) {}
  }
- wikiPhotoCache[diaNum] = fetched;
- const merged = [...customItems, ...fetched];
- if (merged.length) paintLandmarkCard(diaNum, merged, 0);
- else if ($('rt-landmark-photo') && E.rotDia === diaNum) $('rt-landmark-photo').innerHTML = '';
+ if (localItems.length) {
+  paintLandmarkCard(diaNum, localItems, dayPhotoIdx[diaNum] || 0);
+ } else if ($('rt-landmark-photo') && E.rotDia === diaNum) {
+  $('rt-landmark-photo').innerHTML = '';
+ }
 }
 
 function buildDayFullRouteUrl(d) {
@@ -7430,37 +7618,10 @@ const CITY_URBAN_CENTER = {
  'Quioto': [35.0023, 135.7589],
  'Osaka': [34.6687, 135.5013]
 };
-const STOP_WIKI_SLUGS = {
- 1: ['Narita_International_Airport', 'Ginza', 'Ginza_Station', 'Hibiya'],
- 2: ['Meiji_Shrine', 'Takeshita_Street', 'Shibuya_Crossing', 'Shibuya_Sky'],
- 3: ['Tokyo_Disneyland', 'Pooh%27s_Hunny_Hunt', 'Cinderella_Castle', 'Maihama_Station'],
- 4: ['Sens%C5%8D-ji', 'Kaminarimon', 'Akihabara', 'Ueno_Park'],
- 5: ['Tokyo_DisneySea', 'Mount_Prometheus', 'Fantasy_Springs', 'Tower_of_Terror'],
- 6: ['Lake_Ashi', 'Hakone_Shrine', 'Owakudani', 'Odawara_Castle'],
- 7: ['K%C5%8Dtoku-in', 'Hasedera_(Kamakura)', 'Tsurugaoka_Hachimang%C5%AB', 'Enoshima'],
- 8: ['Shinjuku', 'Tokyo_Metropolitan_Government_Building', 'Shinjuku_Gyoen', 'Nakano_Broadway'],
- 9: ['Arakurayama_Sengen_Park', 'Lake_Kawaguchi', 'Mount_Fuji', 'Kawaguchiko_Station'],
- 10: ['Shinkansen', 'Kyoto_Station', 'Gion', 'Pontocho'],
- 11: ['Fushimi_Inari-taisha', 'Nishiki_Market', 'T%C5%8D-ji', 'Kamogawa_River'],
- 12: ['Ginkaku-ji', 'Philosopher%27s_Walk', 'Nanzen-ji', 'Kyoto'],
- 13: ['Arashiyama', 'Tenry%C5%AB-ji', 'Kinkaku-ji', 'Ry%C5%8Dan-ji'],
- 14: ['Nara_Park', 'T%C5%8Ddai-ji', 'Kasuga-taisha', 'Kintetsu_Nara_Station'],
- 15: ['Kyoto_Imperial_Palace', 'Kiyomizu-dera', 'K%C5%8Ddai-ji', 'Higashiyama_Ward,_Kyoto'],
- 16: ['Kyoto_Station', 'Namba', 'D%C5%8Dtonbori', 'Takoyaki'],
- 17: ['Universal_Studios_Japan', 'Super_Nintendo_World', 'The_Wizarding_World_of_Harry_Potter', 'Osaka'],
- 18: ['Himeji_Castle', 'Himeji_Station', 'Shinsaibashi', 'D%C5%8Dtonbori'],
- 19: ['Hiroshima_Peace_Memorial_Park', 'Hiroshima_Peace_Memorial', 'Itsukushima_Shrine', 'Momijidani_Park'],
- 20: ['Osaka_Castle', 'Osaka_Castle_Park', 'Shinsekai', 'Umeda_Sky_Building'],
- 21: ['Namba_Station', 'Kansai_International_Airport', 'Osaka_Bay', 'Nankai_Electric_Railway']
-};
 
 let ROUTES_CACHE = null;
 let routesLoadPromise = null;
 let OSRM_HYDRATING = new Set();
-let WIKI_THUMB_CACHE = (() => {
- try { return JSON.parse(localStorage.getItem('j27.wikiThumbs.v1') || '{}') || {}; } catch (_) { return {}; }
-})();
-let WIKI_THUMB_INFLIGHT = new Set();
 let leafletLoadPromise = null;
 let activeFullMap = null;
 let vecMapCtrl = null;
@@ -7685,45 +7846,8 @@ async function hydrateOsrmRoutesForDays(diaNums) {
  }
 }
 
-async function hydrateStopWikiThumbs(diaNums) {
- if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
- let changed = false;
- const pendingSlugs = [];
- diaNums.forEach(dn => {
-  const slugs = STOP_WIKI_SLUGS[dn] || [];
-  slugs.forEach((slug, idx) => {
-   const cacheKey = `${dn}-${idx}`;
-   if (!WIKI_THUMB_CACHE[cacheKey] && !WIKI_THUMB_INFLIGHT.has(cacheKey)) {
-    pendingSlugs.push({ dn, idx, slug, cacheKey });
-   }
-  });
- });
- const batch = pendingSlugs.slice(0, 12);
- if (!batch.length) return;
- await Promise.all(batch.map(async item => {
-  WIKI_THUMB_INFLIGHT.add(item.cacheKey);
-  try {
-   const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${item.slug}`, { cache: 'force-cache' });
-   if (!r.ok) return;
-   const j = await r.json();
-   const src = j?.thumbnail?.source || j?.originalimage?.source;
-   if (src) {
-    WIKI_THUMB_CACHE[item.cacheKey] = src;
-    changed = true;
-   }
-  } catch (_) {
-  } finally {
-   WIKI_THUMB_INFLIGHT.delete(item.cacheKey);
-  }
- }));
- if (changed) {
-  try { localStorage.setItem('j27.wikiThumbs.v1', JSON.stringify(WIKI_THUMB_CACHE)); } catch (_) {}
-  if (activeScreen === 'roteiro' && routeViewMode === 'map') renderMapSheetOnly();
- }
-}
-
 function getStopThumbUrl(diaNum, stopIdx) {
- return (wikiPhotoCache[diaNum]?.[stopIdx]?.src) || WIKI_THUMB_CACHE[`${diaNum}-${stopIdx}`] || '';
+ return DAY_LOCAL_PHOTOS[diaNum]?.[stopIdx]?.src || '';
 }
 
 function getFilteredMapDias() {
@@ -7841,10 +7965,12 @@ function applySheetSnap(snap, immediate = false) {
  }, 250);
 }
 
-function buildInteractiveMapShell() {
+ function buildInteractiveMapShell() {
  const shell = $('rt-map-shell');
  if (!shell) return;
  if (mapShellBuilt && $('rt-map-canvas') && $('rt-map-sheet')) return;
+ const initDia = mapFilterDia === 'all' ? (mapHighlightDia || E.rotDia || 1) : Number(mapFilterDia);
+ const initDayObj = DIAS[initDia - 1] || DIAS[0];
  shell.innerHTML = `
   <div id="rt-map-canvas" class="rt-map-canvas" aria-label="Canvas do mapa do Japão"></div>
   <div class="rt-map-fab-stack">
@@ -7855,7 +7981,7 @@ function buildInteractiveMapShell() {
    <div id="rt-sheet-head" class="rt-sheet-head" role="button" tabindex="0" aria-label="Arrastar ou alternar altura da gaveta">
     <div class="rt-sheet-grip" aria-hidden="true"></div>
     <div class="rt-sheet-title-row">
-     <img id="rt-sheet-hero-thumb" class="rt-sheet-hero-thumb" src="${getCityFallbackBg('Tóquio')}" alt="">
+     <img id="rt-sheet-hero-thumb" class="rt-sheet-hero-thumb" src="${esc(getDayCoverUrl(initDayObj.dia, initDayObj.base))}" alt="">
      <div>
       <div class="rt-sheet-title">Japão 2027</div>
       <div class="rt-sheet-sub" id="rt-sheet-sub">21 dias · 127 paradas</div>
@@ -8602,8 +8728,8 @@ function renderMapSheetOnly() {
 
  const heroThumb = $('rt-sheet-hero-thumb');
  if (heroThumb) {
-  const realHero = getStopThumbUrl(activeDayObj.dia, 0) || getCityFallbackBg(activeDayObj.base);
-  if (heroThumb.src !== realHero) heroThumb.src = realHero;
+  const realHero = getDayCoverUrl(activeDayObj.dia, activeDayObj.base);
+  if (heroThumb.getAttribute('src') !== realHero) heroThumb.src = realHero;
  }
 
  if ($('rt-sheet-sub')) {
@@ -8640,13 +8766,13 @@ function renderMapSheetOnly() {
     const rd = getDayRouteData(d.dia);
     const col = getDayRouteColor(d.dia, true);
     const hl = mapHighlightDia === d.dia;
-    const visibleStops = (d.cron || []).slice(0, 4);
-    const extra = Math.max(0, (d.cron || []).length - 4);
+    const dayPhotos = getDayLocalPhotos(d.dia);
+    const extra = Math.max(0, (d.cron || []).length - dayPhotos.length);
     const cityFallback = getCityFallbackBg(d.base);
-    const thumbsHtml = visibleStops.map((c, idx) => {
-     const realPhoto = getStopThumbUrl(d.dia, idx);
-     const ico = svgIcon(inferStopCatIcon(c), 'ui-ico-sm');
-     return `<div class="rt-ov-thumb" title="${esc(c.mapNome || c.a)}"><img class="rt-ov-thumb-bg" src="${cityFallback}" alt=""><span class="rt-ov-thumb-scrim">${ico}</span>${realPhoto ? `<img class="rt-ov-thumb-photo" src="${esc(realPhoto)}" alt="${esc(c.mapNome || '')}" loading="lazy" onerror="this.remove()">` : ''}</div>`;
+    const thumbsHtml = dayPhotos.map((p, idx) => {
+     const c = (d.cron || [])[idx];
+     const ico = svgIcon(c ? inferStopCatIcon(c) : 'pin', 'ui-ico-sm');
+     return `<div class="rt-ov-thumb" title="${esc(p.label)}"><img class="rt-ov-thumb-bg" src="${cityFallback}" alt=""><span class="rt-ov-thumb-scrim">${ico}</span><img class="rt-ov-thumb-photo" src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy" decoding="async" onerror="this.remove()"></div>`;
     }).join('') + (extra > 0 ? `<div class="rt-ov-thumb-more">+${extra}</div>` : '');
     return `<button type="button" class="rt-ov-card${hl ? ' is-highlighted' : ''}" style="--hl-c:${col}" data-map-ov-dia="${d.dia}">
      <div class="rt-ov-top">
@@ -8703,7 +8829,6 @@ async function renderInteractiveMap(opts = {}) {
  await renderMapCanvas(opts);
  const visIds = getFilteredMapDias().map(d => d.dia);
  hydrateOsrmRoutesForDays(visIds);
- hydrateStopWikiThumbs(visIds);
 }
 
 function setRoteiroMode(mode) {
@@ -9117,7 +9242,7 @@ function renderHoje() {
  const cleanFoco = cleanDayTitle(d.foco);
  const mFoco = cleanFoco.match(/^(.+?)(?:\s+—\s+|\s+\+\s+)(.+)$/);
  const dayDateShort = formatDiaDate(d.dia).replace(',', '').toUpperCase();
- const focoHTML = `<div class="board-focus"><img class="hj-hero-bg" id="hj-hero-bg" src="${wikiPhotoCache[d.dia]?.[0]?.src||wikiPhotoCache[d.dia]?.[0]?.url||getCityFallbackBg(d.base)}" alt="" decoding="async">
+ const focoHTML = `<div class="board-focus"><img class="hj-hero-bg" id="hj-hero-bg" src="${esc(getDayCoverUrl(d.dia, d.base))}" alt="" decoding="async">
   <div class="hj-hero-row1">
    <span class="st-code-box">${esc(code)}</span>
    <div class="board-focus-title">${mFoco ? `${esc(mFoco[1])} · <span>${esc(mFoco[2])}</span>` : esc(cleanFoco)}</div>
@@ -9553,7 +9678,15 @@ $('hoje-planb-tag').textContent = totalAlerts ? `${totalAlerts} alerta(s)` : 'Co
    }
   }
  }
- const hjBg=$('hj-hero-bg');if(hjBg&&!wikiPhotoCache[d.dia]?.[0]?.src){const lm=WIKI_DAY_LANDMARK[d.dia];if(lm?.slugs?.[0]){fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+lm.slugs[0]).then(r=>r.ok?r.json():null).then(j=>{const u=j?.thumbnail?.source||j?.originalimage?.source;if(u){wikiPhotoCache[d.dia]=[{src:u,url:u,caption:lm.label||''}];const p=new Image();p.referrerPolicy='no-referrer';p.onload=()=>{const el=$('hj-hero-bg');if(el)el.src=u;};p.src=u;}}).catch(()=>{});}}
+ const hjCoverId = E.dayCovers && E.dayCovers[String(d.dia)];
+ if (hjCoverId && $('hj-hero-bg')) {
+  const reqDia = d.dia;
+  idbGetPhotos(`dia-${reqDia}`).then(list => {
+   const hit = list.find(p => p.id === hjCoverId);
+   const el = $('hj-hero-bg');
+   if (hit && el && E.diaV === reqDia) el.src = hit.dataUrl;
+  }).catch(() => {});
+ }
  tickJst();
  if (!window.__jst) window.__jst = setInterval(tickJst, 15000);
  if (activeScreen === 'hoje') syncHash('hoje');
@@ -9772,7 +9905,11 @@ function renderRoteiro() {
    const pills = (d.cron || []).slice(0, 4).map(c => `<span class="rt-atr-pill">${esc(c.mapNome || c.a.split('(')[0].trim())}</span>`).join('');
    const extraCount = Math.max(0, (d.cron || []).length - 4);
    const phaseHdr = (!tokens.length && (i === 0 || list[i - 1].base !== d.base)) ? `<div class="grp-head" data-city-strip="${esc(d.base)}"><h3>${phaseTitle(d.base)}</h3><span>${phaseRange(d.base)}</span></div>` : '';
+   const photos = getDayLocalPhotos(d.dia);
+   const coverUrl = getDayCoverUrl(d.dia, d.base);
+   const cityFallback = getCityFallbackBg(d.base);
    return `${phaseHdr}<button type="button" class="day-card ${isToday ? 'is-today-card' : ''}" data-city-strip="${esc(d.base)}" data-modal-dia="${d.dia}">
+    <div class="dc-cover"><img src="${esc(coverUrl)}" alt="${esc(d.foco)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${cityFallback}'">${photos.length ? `<span class="dc-cover-count">${photos.length} fotos</span>` : ''}</div>
     <div class="dc-top"><div class="dc-left"><span class="dc-num">D${d.dia} · ${formatDiaDate(d.dia)}</span>${cityBadgeHTML(d.base)}${isToday ? '<span class="rt-today-badge">Dia Ativo</span>' : ''}</div>${riskBadgeHTML(d.risco)}</div>
     ${conn ? `<div class="rt-conn-strip">${svgIcon('train', 'ui-ico-sm')}<span>${esc(conn)}</span></div>` : ''}
     <div class="dc-title">${esc(d.foco)}</div>
@@ -9822,7 +9959,8 @@ function renderRoteiro() {
  const idx = DIAS.findIndex(x => x.dia === d.dia);
  const next = DIAS.slice(idx + 1, idx + 4).map(x => {
   const dt = rtDate(x.dia);
-  return `<button type="button" class="rt-next" data-rt-dia="${x.dia}"><div class="rt-next-d"><small>D${String(x.dia).padStart(2, '0')}</small><b>${RT_WD[dt.getDay()]}</b></div><div class="rt-next-b"><h5>${esc(x.foco)}</h5><p>${esc(x.dica || x.transporte)}</p><span>${esc(x.passes || x.plataforma || '')}</span></div><div class="rt-next-n"><b>${x.cron.length}</b><small>Etapas</small></div></button>`;
+  const thumb = getDayCoverUrl(x.dia, x.base);
+  return `<button type="button" class="rt-next" data-rt-dia="${x.dia}"><div class="rt-next-thumb"><img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><small>D${String(x.dia).padStart(2, '0')}</small><b>${RT_WD[dt.getDay()]}</b></div><div class="rt-next-b"><h5>${esc(x.foco)}</h5><p>${esc(x.dica || x.transporte)}</p><span>${esc(x.passes || x.plataforma || '')}</span></div><div class="rt-next-n"><b>${x.cron.length}</b><small>Etapas</small></div></button>`;
  }).join('');
 
  $('roteiro-body').innerHTML = `
@@ -9838,6 +9976,10 @@ function renderRoteiro() {
 function openDayModal(n) {
  const d = DIAS[n - 1];
  if (!d) return;
+ const localGal = getDayLocalPhotos(d.dia);
+ const galHtml = localGal.length
+  ? `<div class="dm-gallery-strip">${localGal.map((p, idx) => `<button type="button" class="dm-gal-item" data-dm-gal-idx="${idx}" aria-label="Ampliar ${esc(p.label)}"><img src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy" decoding="async"><span class="dm-gal-cap">${esc(p.label)}</span></button>`).join('')}</div>`
+  : '';
  $('day-modal-body').innerHTML = `
   <div class="sheet-grip" aria-hidden="true"></div>
   <div class="day-modal-meta">
@@ -9846,6 +9988,7 @@ function openDayModal(n) {
    ${d.koyo ? `<span class="dc-tag koyo-tag">${svgIcon('leaf', 'ui-ico-sm')} Koyo</span>` : ''}
   </div>
   <h2 id="day-modal-title" tabindex="-1" style="margin:6px 0 12px">${esc(d.foco)}</h2>
+  ${galHtml}
   <button type="button" class="btn-primary" id="btn-dm-go-hoje" style="margin-bottom:12px">Abrir Dia ${d.dia} na aba Hoje</button>
   <div class="card">
    <h4 style="margin-bottom:6px">Chegar e dormir</h4>
@@ -9901,6 +10044,12 @@ function openDayModal(n) {
   </div>`;
  setModalOpen('day-modal', true);
  $('day-modal-box').scrollTop = 0;
+ $('day-modal-body').querySelectorAll('[data-dm-gal-idx]').forEach(btn => {
+  btn.onclick = () => {
+   const p = localGal[Number(btn.dataset.dmGalIdx)];
+   if (p) openLocalPhotoViewer(`D${String(d.dia).padStart(2, '0')} · ${p.label}`, p.src);
+  };
+ });
  $('day-note-inp').oninput = e => { E.dayNotes[String(d.dia)] = e.target.value; save(); };
  renderPhotoGridInto('day-photo-grid', `dia-${d.dia}`);
  $('btn-add-day-photo').onclick = () => $('inp-day-photo').click();
