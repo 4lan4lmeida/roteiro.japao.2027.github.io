@@ -1,8 +1,8 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v56';
+const CACHE_VERSION = 'japao2027-v60';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
-const MEDIA_CACHE = 'japao2027-media-v1';
+const MEDIA_CACHE = 'japao2027-media-v2';
 
 const APP_SHELL = [
   './',
@@ -74,6 +74,29 @@ const DAY_IMAGE_ASSETS = [
   './images/04-Retorno/D21_Voo_Nankai-Rapi-t-cruzando-a-baia_ACERVO.webp'
 ];
 
+const FOOD_IMAGE_ASSETS = [
+  './assets/food/wagyu.webp',
+  './assets/food/yakiniku.webp',
+  './assets/food/tonkatsu.webp',
+  './assets/food/kushikatsu.webp',
+  './assets/food/tempura.webp',
+  './assets/food/udon.webp',
+  './assets/food/curry.webp',
+  './assets/food/ramen.webp',
+  './assets/food/shoyu-ramen.webp',
+  './assets/food/tsukemen.webp',
+  './assets/food/sushi.webp',
+  './assets/food/maguro-don.webp',
+  './assets/food/gyudon.webp',
+  './assets/food/okonomiyaki.webp',
+  './assets/food/ramen-kyoto.webp',
+  './assets/food/market.webp',
+  './assets/food/ginza-dining.webp',
+  './assets/food/harajuku-sweets.webp',
+  './assets/food/osaka-street.webp',
+  './assets/food/dotonbori-night.webp'
+];
+
 const CACHEABLE_EXTERNAL_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com',
@@ -90,7 +113,7 @@ async function precacheMedia() {
   try {
     const cache = await caches.open(MEDIA_CACHE);
     const pending = [];
-    for (const path of DAY_IMAGE_ASSETS) {
+    for (const path of [...DAY_IMAGE_ASSETS, ...FOOD_IMAGE_ASSETS]) {
       const hit = await cache.match(path, { ignoreSearch: true });
       if (!hit) pending.push(path);
     }
@@ -133,8 +156,8 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // 1. Same-origin local itinerary images: Cache-first via MEDIA_CACHE (100% offline-ready)
-  if (url.origin === self.location.origin && url.pathname.includes('/images/')) {
+  // 1. Same-origin local itinerary & food images: Cache-first via MEDIA_CACHE (100% offline-ready)
+  if (url.origin === self.location.origin && (url.pathname.includes('/images/') || url.pathname.includes('/assets/food/'))) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(cache =>
         cache.match(req, { ignoreSearch: true }).then(cached => {

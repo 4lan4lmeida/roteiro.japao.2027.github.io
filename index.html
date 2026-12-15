@@ -2730,6 +2730,12 @@ button.ed-row:hover {
   justify-content: center;
   flex-shrink: 0;
 }
+.ed-ico-tile svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.75 !important;
+  flex-shrink: 0;
+}
 
 /* Soft Tinted Sage Card (Gastos Summary & Checklist Progress) */
 .ed-soft-card {
@@ -2918,7 +2924,7 @@ button.ed-row:hover {
 #s-hoje .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg {
   width: 40px !important;
   height: 40px !important;
-  padding: 10px !important;
+  padding: 11px !important;
   border-radius: 12px !important;
   background: var(--surface-2) !important;
   border: 1px solid var(--line) !important;
@@ -3417,13 +3423,1748 @@ button.ed-row:hover {
 }
 /* === END ACERVO DE IMAGENS LOCAIS === */
 
+/* === POLIMENTO EDITORIAL V57 === */
+/* 1. Espaçamento Úteis & Visibilidade Monte Fuji / Card do Dia */
+#info-guias > .ed-banner {
+  margin: 12px 0 14px;
+}
+#info-guias > .ed-search-bar {
+  margin: 0 0 4px;
+}
+#s-roteiro .rt-hero-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+}
+#s-roteiro .rt-hero-wrap .rt-photo-card {
+  border-radius: 20px !important;
+}
+#s-roteiro .fuji-vis-strip {
+  margin: 10px 0 0 !important;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#s-roteiro .fuji-vis-strip.good {
+  border-color: var(--ok-border);
+}
+#s-roteiro .fuji-vis-strip.mid {
+  border-color: color-mix(in srgb, var(--info-ink) 32%, var(--line));
+}
+#s-roteiro .fuji-vis-strip.bad {
+  border-color: var(--warn-border);
+}
+.fuji-vis-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.fuji-vis-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#s-roteiro .fuji-vis-strip.good .fuji-vis-ico {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+#s-roteiro .fuji-vis-strip.mid .fuji-vis-ico {
+  color: var(--info-ink);
+  background: var(--info-bg);
+  border-color: var(--info-border);
+}
+#s-roteiro .fuji-vis-strip.bad .fuji-vis-ico {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+.fuji-vis-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.fuji-vis-copy b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.fuji-vis-copy small {
+  font-size: 11.5px;
+  color: var(--text3);
+  line-height: 1.25;
+}
+.fuji-vis-pct {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#s-roteiro .rt-day-shell {
+  margin: 10px 0 12px !important;
+}
+#s-roteiro .rt-day {
+  border-radius: 18px !important;
+  border: 1px solid var(--line) !important;
+  padding: 16px !important;
+}
+#s-roteiro .rt-day .rt-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 12px !important;
+  grid-template-columns: none !important;
+}
+#s-roteiro .rt-day .rt-chips > * {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 5px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#s-roteiro .rt-day .rt-chips > :nth-child(n+4) {
+  display: inline-flex !important;
+}
+.rt-day-koyo {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--warn) 26%, var(--line));
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--text2);
+}
+.rt-day-koyo svg {
+  width: 15px;
+  height: 15px;
+  color: var(--warn);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.rt-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rt-res-pill {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+.rt-res-pill:active {
+  transform: scale(0.985);
+}
+.rt-res-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rt-res-left svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.rt-res-left span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rt-res-st {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.rt-res-pill.ok {
+  border-color: var(--ok-border);
+  background: color-mix(in srgb, var(--ok) 9%, var(--surface-2));
+}
+.rt-res-pill.ok .rt-res-left svg { color: var(--ok); }
+.rt-res-pill.ok .rt-res-st { background: var(--ok-bg); color: var(--ok); }
+.rt-res-pill.warn {
+  border-color: var(--warn-border);
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface-2));
+}
+.rt-res-pill.warn .rt-res-left svg { color: var(--warn); }
+.rt-res-pill.warn .rt-res-st { background: var(--warn-bg); color: var(--warn); }
+.rt-res-pill.muted {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+.rt-res-pill.muted .rt-res-left svg { color: var(--text3); }
+.rt-res-pill.muted .rt-res-st { background: var(--surface); color: var(--text3); }
+
+/* 2. Redesign Dados da Viagem (#dados-modal) */
+#dm-hdr,
+#dm-hdr[data-city-strip] {
+  background: var(--bg) !important;
+  background-image: none !important;
+  padding: calc(var(--safe-top) + 12px) 16px 12px;
+  border-bottom: 1px solid var(--line);
+  gap: 11px;
+}
+#dm-hdr .back,
+#dm-hdr .hdr-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text) !important;
+}
+.dm-crest {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.dm-hdr-copy {
+  flex: 1;
+  min-width: 0;
+}
+.dm-hdr-copy h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.dm-hdr-copy p {
+  font-size: 11.5px;
+  color: var(--text3);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dm-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 16px 4px;
+}
+.dm-quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 58px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.12s ease, background-color 0.14s ease;
+}
+.dm-quick-btn:hover {
+  background: var(--surface-2);
+}
+.dm-quick-btn:active {
+  transform: scale(0.985);
+}
+.dm-quick-btn .ed-ico-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.dm-quick-copy {
+  min-width: 0;
+}
+.dm-quick-copy b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dm-quick-copy small {
+  font-size: 11.5px;
+  color: var(--text3);
+  display: block;
+  margin-top: 2px;
+}
+#dm-body {
+  padding: 12px 16px 28px;
+}
+#dm-body .dados-tabs {
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+}
+#dm-body .dados-tab {
+  padding: 14px 8px 12px !important;
+  min-height: 94px !important;
+  border-radius: 16px !important;
+  gap: 9px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+html[data-theme="washi"] #dm-body .dados-tab {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="washi"] #dm-body .dados-tab[data-dados-tab="reservas"] { --dt-c: #B87A14; }
+html[data-theme="washi"] #dm-body .dados-tab[data-dados-tab="orcamento"] { --dt-c: #16875D; }
+html[data-theme="washi"] #dm-body .dados-tab[data-dados-tab="hoteis"] { --dt-c: #465CC2; }
+html[data-theme="washi"] #dm-body .dados-tab[data-dados-tab="emerg"] { --dt-c: #C54B42; }
+html[data-theme="washi"] #dm-body .dados-tab[data-dados-tab="backup"] { --dt-c: #1E7AA8; }
+html[data-theme="washi"] #dm-body #btn-export-ics-top { --dt-c: #C54B42; }
+.dados-tab-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--dt-c, var(--accent)) 13%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--dt-c, var(--accent)) 28%, var(--line));
+  color: var(--dt-c, var(--text2));
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+#dm-body .dados-tab svg {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: currentColor !important;
+  stroke-width: 1.75 !important;
+}
+#dm-body .dados-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface)) !important;
+  border-color: var(--accent-border) !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 14%, transparent) !important;
+}
+#dm-body .dados-tab[aria-selected="true"] .dados-tab-ico {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+#dm-body .dados-tab[aria-selected="true"] span:last-child {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+.dm-prog-card {
+  margin-bottom: 16px;
+}
+.dm-prog-head {
+  padding: 15px 16px 14px;
+}
+.dm-prog-head .res-prog-top {
+  margin-bottom: 0;
+  align-items: center;
+}
+.dm-prog-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.dm-prog-frac {
+  display: block;
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+.dm-prog-pct {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.dm-prog-head .ck-prog-wrap {
+  margin-top: 11px;
+  height: 7px;
+}
+.dm-res-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 14px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  font-size: 12px;
+  color: var(--text3);
+}
+.dm-leg-it {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  line-height: 1.35;
+}
+.dm-leg-it b {
+  color: var(--text2);
+  font-weight: 700;
+}
+.dm-leg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transform: translateY(-1px);
+}
+.dm-leg-dot.ok { background: var(--ok); }
+.dm-leg-dot.pend { background: var(--accent); }
+.dm-leg-dot.warn { background: var(--warn); }
+.dm-leg-dot.muted { background: var(--text3); }
+
+/* Lista inferior padronizada em #dm-body */
+#dm-body .ed-drawer-stack > details.hoje-extras-acc {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc:last-child {
+  border-bottom: none !important;
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc > summary {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  padding: 13px 16px !important;
+  min-height: 62px !important;
+  gap: 12px !important;
+  cursor: pointer;
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc > summary .hoje-sum-ico {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  flex: 1;
+  min-width: 0;
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc > summary .hoje-sum-ico > svg {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 11px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc > summary .hoje-sum-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc > summary .sub-tag {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-acc-chev {
+  display: inline-flex !important;
+  transform: rotate(90deg);
+}
+#dm-body .ed-drawer-stack > details.hoje-extras-acc[open] > .hoje-acc-body {
+  padding: 12px 16px 16px !important;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 38%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 3. Passo a passo numerado refinado */
+.step-by-step {
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.step-by-step li::before {
+  width: 21px;
+  height: 21px;
+  line-height: 19px;
+}
+/* === END POLIMENTO EDITORIAL V57 === */
+
+/* === REDESIGN EDITORIAL ABA REFEICOES V58 === */
+#hoje-meals-acc[open] > summary,
+#hoje-cron-acc[open] > summary,
+#hoje-planb-acc[open] > summary {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+#hoje-meals-acc[open] > summary .hoje-sum-ico,
+#hoje-cron-acc[open] > summary .hoje-sum-ico,
+#hoje-planb-acc[open] > summary .hoje-sum-ico,
+#info-guias .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-sum-ico,
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-sum-ico,
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-sum-ico {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+}
+#hoje-meals-acc[open] > summary .hoje-sum-ico > svg,
+#hoje-cron-acc[open] > summary .hoje-sum-ico > svg,
+#hoje-planb-acc[open] > summary .hoje-sum-ico > svg,
+#info-guias .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-sum-ico > svg,
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-sum-ico > svg,
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc[open] > summary .hoje-sum-ico > svg {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 11px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+#hoje-meals-acc[open] > summary .hoje-sum-right,
+#hoje-cron-acc[open] > summary .hoje-sum-right,
+#hoje-planb-acc[open] > summary .hoje-sum-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+}
+#hoje-meals-acc[open] > .hoje-acc-body {
+  padding: 12px 14px calc(124px + var(--safe-bot)) !important;
+  gap: 0 !important;
+}
+#smart-meals-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 1. Segmented Turn Switcher */
+#hoje-meals-acc .sm-turn-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+#hoje-meals-acc .sm-turn-btn {
+  position: relative;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text2);
+  font: 700 12.5px/1.15 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+#hoje-meals-acc .sm-turn-btn:active {
+  transform: scale(0.97);
+}
+#hoje-meals-acc .sm-turn-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+#hoje-meals-acc .sm-turn-btn.active {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+#hoje-meals-acc .sm-turn-btn.active .sm-turn-ico {
+  color: var(--accent);
+  opacity: 1;
+}
+#hoje-meals-acc .sm-turn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex-shrink: 0;
+}
+html[data-theme="washi"] #hoje-meals-acc .sm-turn-btn.active {
+  background: #FFFFFF;
+  border-color: rgba(26, 25, 23, 0.12);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.08);
+}
+
+/* 2. Spotlight Sugestão do Roteiro */
+#hoje-meals-acc .sm-plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  gap: 0;
+}
+#hoje-meals-acc .sm-plan-card.picked {
+  border-color: var(--ok-border);
+  box-shadow: 0 0 0 1px var(--ok-border);
+}
+#hoje-meals-acc .sm-plan-hero {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+  height: 136px;
+  overflow: hidden;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px 11px;
+}
+#hoje-meals-acc .sm-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#hoje-meals-acc .sm-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 16, 22, 0.34) 0%, rgba(11, 16, 22, 0.22) 38%, rgba(11, 16, 22, 0.88) 100%);
+  pointer-events: none;
+}
+#hoje-meals-acc .sm-hero-top,
+#hoje-meals-acc .sm-hero-bot,
+#hoje-meals-acc .sm-plan-title {
+  position: relative;
+  z-index: 2;
+}
+#hoje-meals-acc .sm-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#hoje-meals-acc .sm-hero-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#hoje-meals-acc .sm-plan-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 700 11px/1.1 var(--font-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#hoje-meals-acc .sm-picked-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--ok);
+  color: #0B120E;
+  font: 700 11px/1.1 var(--font-sans);
+  flex-shrink: 0;
+}
+html[data-theme="washi"] #hoje-meals-acc .sm-picked-badge {
+  color: #FFFFFF;
+}
+#hoje-meals-acc .sm-plan-title {
+  font: 800 15.5px/1.25 var(--font-sans);
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+  margin: 0;
+}
+#hoje-meals-acc .sm-plan-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#hoje-meals-acc .sm-plan-desc {
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--text2);
+  margin: 0;
+}
+#hoje-meals-acc .sm-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#hoje-meals-acc .sm-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font: 600 11.5px/1.2 var(--font-sans);
+}
+#hoje-meals-acc .sm-meta-ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--text3);
+}
+#hoje-meals-acc .sm-ctx-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font: 600 12.5px/1.35 var(--font-sans);
+}
+#hoje-meals-acc .sm-ctx-strip svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* 3. Outras opções Header & GPS */
+#hoje-meals-acc .sm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+#hoje-meals-acc .sm-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+#hoje-meals-acc .sm-head-lbl {
+  font: 800 14px/1.2 var(--font-sans);
+  color: var(--text);
+}
+#hoje-meals-acc .sm-head-sub {
+  font: 500 12px/1.25 var(--font-sans);
+  color: var(--text3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#hoje-meals-acc .sm-gps-btn {
+  width: auto;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font: 700 12px/1 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+#hoje-meals-acc .sm-gps-btn.active {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok);
+}
+
+/* 4. Price Filter Chips */
+#hoje-meals-acc .sm-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 0 0 12px;
+  scrollbar-width: none;
+}
+#hoje-meals-acc .sm-chip {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font: 700 12px/1 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#hoje-meals-acc .sm-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* 5. Editorial Restaurant Cards */
+#hoje-meals-acc .sm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#hoje-meals-acc .sm-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+#hoje-meals-acc .sm-card.picked {
+  border-color: var(--ok-border);
+  box-shadow: 0 0 0 1px var(--ok-border);
+}
+#hoje-meals-acc .sm-card-media {
+  position: relative;
+  height: 152px;
+  overflow: hidden;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+#hoje-meals-acc .sm-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 16, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F8FAFC;
+  font: 700 11px/1.1 var(--font-sans);
+  letter-spacing: 0.01em;
+}
+#hoje-meals-acc .sm-price-badge,
+#hoje-meals-acc .sm-dist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 16, 22, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F8FAFC;
+  font: 700 11.5px/1.1 var(--font-mono);
+  white-space: nowrap;
+}
+#hoje-meals-acc .sm-price-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #94A3B8;
+}
+#hoje-meals-acc .sm-price-badge.p1 .sm-price-dot { background: #34D399; }
+#hoje-meals-acc .sm-price-badge.p2 .sm-price-dot { background: #FBBF24; }
+#hoje-meals-acc .sm-price-badge.p3 .sm-price-dot { background: #FB7185; }
+#hoje-meals-acc .sm-dist-badge.near {
+  background: rgba(16, 65, 45, 0.88);
+  border-color: rgba(52, 211, 153, 0.48);
+  color: #A7F3D0;
+}
+#hoje-meals-acc .sm-brg-ico {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+#hoje-meals-acc .sm-card-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#hoje-meals-acc .sm-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#hoje-meals-acc .sm-name {
+  font: 700 15px/1.28 var(--font-sans);
+  color: var(--text);
+  margin: 0;
+}
+#hoje-meals-acc .sm-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px/1.2 var(--font-sans);
+  color: var(--text3);
+}
+#hoje-meals-acc .sm-area-ico {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+#hoje-meals-acc .sm-desc {
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--text2);
+  margin: 0;
+}
+#hoje-meals-acc .sm-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 2px;
+  align-items: center;
+}
+#hoje-meals-acc .sm-actions:not(:has(.sm-map-btn)) {
+  grid-template-columns: 1fr;
+}
+#hoje-meals-acc .sm-pick-btn {
+  width: 100%;
+  min-height: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font: 700 12.5px/1 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+#hoje-meals-acc .sm-pick-btn.picked {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #0B120E;
+}
+#hoje-meals-acc .sm-map-btn {
+  width: auto;
+  min-height: 38px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font: 700 12.5px/1 var(--font-sans);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#hoje-meals-acc .sm-empty {
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font: 500 13px/1.4 var(--font-sans);
+  text-align: center;
+}
+#hoje-meals-acc .sm-more-btn {
+  width: 100%;
+  min-height: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font: 700 13px/1 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+/* Washi Light Mode Elevation & AA Contrast */
+html[data-theme="washi"] #hoje-meals-acc .sm-plan-card,
+html[data-theme="washi"] #hoje-meals-acc .sm-card,
+html[data-theme="washi"] #hoje-meals-acc .sm-empty {
+  background: #FFFFFF;
+  border-color: rgba(26, 25, 23, 0.12);
+  box-shadow: 0 2px 10px rgba(26, 25, 23, 0.05);
+}
+html[data-theme="washi"] #hoje-meals-acc .sm-plan-card.picked,
+html[data-theme="washi"] #hoje-meals-acc .sm-card.picked {
+  border-color: var(--ok-border);
+  box-shadow: 0 0 0 1px var(--ok-border), 0 4px 14px rgba(21, 128, 86, 0.10);
+}
+html[data-theme="washi"] #hoje-meals-acc .sm-pick-btn.picked {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+html[data-theme="washi"] #hoje-meals-acc .sm-map-btn,
+html[data-theme="washi"] #hoje-meals-acc .sm-gps-btn,
+html[data-theme="washi"] #hoje-meals-acc .sm-more-btn {
+  background: #FFFFFF;
+  border-color: rgba(26, 25, 23, 0.18);
+  color: var(--washi-ink);
+}
+html[data-theme="washi"] #hoje-meals-acc .sm-gps-btn.active {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok);
+}
+/* === END REDESIGN EDITORIAL ABA REFEICOES V58 === */
+
+/* === REDESIGN EDITORIAL HEADER V59 === */
+#hdr {
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: calc(var(--safe-top) + 8px) 12px 10px !important;
+  background: var(--hdr-bg) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+#hdr > #btn-dados {
+  justify-self: start;
+}
+#hdr .hdr-actions-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  justify-self: end;
+}
+#hdr .hdr-ico {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+#hdr .hdr-ico svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+}
+#hdr .hdr-ico:hover,
+#hdr .hdr-ico:active {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+html[data-theme="washi"] #hdr .hdr-ico:hover,
+html[data-theme="washi"] #hdr .hdr-ico:active {
+  background: rgba(26, 25, 23, 0.06) !important;
+  color: var(--washi-ink) !important;
+}
+#hdr #hdr-day,
+#hdr .hdr-pill {
+  width: 100%;
+  max-width: 264px;
+  justify-self: center;
+  min-height: 42px !important;
+  height: 42px;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  gap: 0 !important;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  background: color-mix(in srgb, var(--surface-2) 72%, var(--surface)) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html[data-theme="washi"] #hdr #hdr-day,
+html[data-theme="washi"] #hdr .hdr-pill {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(26, 25, 23, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(26, 25, 23, 0.05) !important;
+}
+#hdr .hdr-step {
+  position: relative;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text2) !important;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+#hdr .hdr-step svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+#hdr .hdr-step:hover:not(:disabled),
+#hdr .hdr-step:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--text) !important;
+}
+html[data-theme="washi"] #hdr .hdr-step:hover:not(:disabled),
+html[data-theme="washi"] #hdr .hdr-step:active:not(:disabled) {
+  background: rgba(26, 25, 23, 0.05) !important;
+  color: var(--washi-ink) !important;
+}
+#hdr .hdr-step:disabled {
+  opacity: 0.28;
+}
+#hdr .hdr-step[hidden] {
+  display: none !important;
+}
+#hdr #hdr-prev::after,
+#hdr #hdr-next::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  pointer-events: none;
+}
+#hdr #hdr-prev::after {
+  right: 0;
+}
+#hdr #hdr-next::before {
+  left: 0;
+}
+#hdr .hdr-txt {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 0 !important;
+  padding: 2px 10px !important;
+  border-radius: 0 !important;
+  gap: 1px;
+}
+#hdr .hdr-txt:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+html[data-theme="washi"] #hdr .hdr-txt:hover {
+  background: rgba(26, 25, 23, 0.03);
+}
+#hdr .hdr-main {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  gap: 4px;
+}
+#hdr .hdr-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  opacity: 0.72;
+  margin-top: 1px;
+}
+#hdr .hdr-caret svg {
+  width: 12px !important;
+  height: 12px !important;
+  stroke-width: 2;
+}
+#hdr .hdr-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+#hdr #notif-badge {
+  top: 3px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4.5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 2px solid var(--bg);
+  box-shadow: none;
+}
+#hdr #notif-badge.is-dot {
+  top: 7px;
+  right: 7px;
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-width: 1.5px;
+}
+#hdr .hdr-trip-bar {
+  height: 2px;
+  opacity: 0.9;
+}
+#hdr .hdr-trip-fill {
+  border-radius: 0 2px 2px 0;
+}
+@media (min-width: 450px) {
+  #hdr {
+    grid-template-columns: 82px minmax(0, 1fr) 82px !important;
+    padding: calc(var(--safe-top) + 8px) 16px 10px !important;
+  }
+}
+/* === END REDESIGN EDITORIAL HEADER V59 === */
+
+/* === REDESIGN EDITORIAL EIXO FERROVIARIO V60 === */
+#hoje-rail-acc[open] > summary {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+#hoje-rail-acc[open] > summary .hoje-sum-ico {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+}
+#hoje-rail-acc[open] > summary .hoje-sum-ico > svg {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 11px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+#hoje-rail-acc[open] > summary .hoje-sum-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+}
+#hoje-rail-acc[open] > .hoje-acc-body {
+  padding: 14px 16px calc(124px + var(--safe-bot)) !important;
+  gap: 0 !important;
+}
+
+#hoje-rail-acc .rail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 1. Station Signboard + Vertical Diagram Card */
+#hoje-rail-acc .rail-diagram-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  padding: 0;
+}
+#hoje-rail-acc .rail-diagram-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--line-c, var(--info));
+}
+#hoje-rail-acc .rail-line-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+#hoje-rail-acc .rail-line-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+#hoje-rail-acc .rail-ring-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3.5px solid var(--line-c, var(--info));
+  background: var(--bg);
+  color: var(--text);
+  font: 800 13px/1 var(--font-mono);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#hoje-rail-acc .rail-line-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+#hoje-rail-acc .rail-line-title {
+  margin: 0;
+  font: 800 15.5px/1.2 var(--font-sans);
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+#hoje-rail-acc .rail-line-sub {
+  margin: 0;
+  font: 500 12px/1.35 var(--font-sans);
+  color: var(--text3);
+}
+#hoje-rail-acc .rail-line-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+#hoje-rail-acc .rail-meta-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font: 700 11px/1.1 var(--font-mono);
+  white-space: nowrap;
+}
+#hoje-rail-acc .rail-meta-time {
+  font: 600 11px/1.1 var(--font-mono);
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Seamless Connected Route Diagram */
+#hoje-rail-acc .rail-axis-list {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 14px 10px;
+  margin: 0;
+}
+#hoje-rail-acc .rail-node {
+  display: grid;
+  grid-template-columns: 44px 20px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: stretch;
+  margin: 0;
+}
+#hoje-rail-acc .rail-node-time {
+  text-align: right;
+  padding-top: 12px;
+  font: 700 12px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text3);
+}
+#hoje-rail-acc .rail-track-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+#hoje-rail-acc .rail-track-col::before,
+#hoje-rail-acc .rail-track-col::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  background: color-mix(in srgb, var(--line-c, var(--info)) 52%, transparent);
+  pointer-events: none;
+}
+#hoje-rail-acc .rail-track-col::before {
+  top: 0;
+  height: 20px;
+}
+#hoje-rail-acc .rail-track-col::after {
+  top: 20px;
+  bottom: 0;
+}
+#hoje-rail-acc .rail-node:first-child .rail-track-col::before {
+  display: none;
+}
+#hoje-rail-acc .rail-node:last-child .rail-track-col::after {
+  display: none;
+}
+#hoje-rail-acc .rail-dot {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--line-c, var(--info));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#hoje-rail-acc .rail-dot-ck {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.5;
+  color: #FFFFFF;
+}
+#hoje-rail-acc .rail-node.done .rail-dot {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+#hoje-rail-acc .rail-node.current .rail-dot {
+  width: 17px;
+  height: 17px;
+  margin-top: 11px;
+  background: #FFFFFF;
+  border: 4px solid var(--line-c, var(--info));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--line-c, var(--info)) 22%, transparent);
+}
+#hoje-rail-acc .rail-node-body {
+  margin: 0 0 8px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+#hoje-rail-acc .rail-node:last-child .rail-node-body {
+  margin-bottom: 0;
+}
+#hoje-rail-acc .rail-node.current .rail-node-body {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--line-c, var(--info)) 48%, var(--line));
+}
+#hoje-rail-acc .rail-node.current .rail-node-time {
+  color: var(--text);
+}
+#hoje-rail-acc .rail-node-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+#hoje-rail-acc .rail-node-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+#hoje-rail-acc .rail-node-name {
+  font: 700 14px/1.28 var(--font-sans);
+  color: var(--text);
+}
+#hoje-rail-acc .rail-node-sub {
+  margin-top: 3px;
+  font: 400 12.5px/1.4 var(--font-sans);
+  color: var(--text2);
+}
+#hoje-rail-acc .rail-node.done .rail-node-name,
+#hoje-rail-acc .rail-node.done .rail-node-sub,
+#hoje-rail-acc .rail-node.done .rail-node-time {
+  opacity: 0.65;
+}
+#hoje-rail-acc .rail-now-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#hoje-rail-acc .rail-done-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
+  font: 700 11px/1 var(--font-sans);
+}
+#hoje-rail-acc .rail-stop-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+#hoje-rail-acc .rail-stop-pin svg {
+  width: 14px;
+  height: 14px;
+}
+#hoje-rail-acc .rail-node.current .rail-stop-pin {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+#hoje-rail-acc .rail-expand-btn {
+  width: 100%;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--surface-2) 64%, var(--surface));
+  color: var(--text2);
+  font: 700 12.5px/1 var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* 3. Editorial Guia da Estação */
+#hoje-rail-acc .rail-guide-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#hoje-rail-acc .rail-sec-eyebrow {
+  padding-left: 2px;
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+#hoje-rail-acc .rail-tactical-3 {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+#hoje-rail-acc .rail-tactical-box {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding: 13px 14px;
+}
+#hoje-rail-acc .rail-tactical-box + .rail-tactical-box {
+  border-top: 1px solid var(--line);
+}
+#hoje-rail-acc .tac-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-ink);
+  flex-shrink: 0;
+}
+#hoje-rail-acc .tac-ic.tac-route {
+  background: color-mix(in srgb, var(--line-c, var(--info)) 14%, var(--surface-2));
+  border-color: color-mix(in srgb, var(--line-c, var(--info)) 36%, var(--line));
+  color: var(--text);
+}
+#hoje-rail-acc .tac-lock .tac-ic {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+#hoje-rail-acc .tac-ic svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+#hoje-rail-acc .rail-tactical-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#hoje-rail-acc .rail-tactical-lbl {
+  font: 700 13.5px/1.25 var(--font-sans);
+  color: var(--text);
+}
+#hoje-rail-acc .rail-tactical-txt {
+  font: 400 13px/1.46 var(--font-sans);
+  color: var(--text2);
+}
+
+/* 4. Primary Maps CTA */
+#hoje-rail-acc .rail-maps-cta {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+  border: none;
+  color: #FFFFFF;
+  font: 700 13.5px/1.2 var(--font-sans);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(196, 73, 65, 0.28);
+  cursor: pointer;
+}
+#hoje-rail-acc .rail-maps-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Washi Light Theme */
+html[data-theme="washi"] #hoje-rail-acc .rail-diagram-card,
+html[data-theme="washi"] #hoje-rail-acc .rail-tactical-3 {
+  background: #FFFFFF;
+  border-color: rgba(26, 25, 23, 0.12);
+  box-shadow: 0 2px 10px rgba(26, 25, 23, 0.05);
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-ring-emblem,
+html[data-theme="washi"] #hoje-rail-acc .rail-dot {
+  background: #FFFFFF;
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-node.done .rail-dot {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-node.current .rail-dot {
+  background: #FFFFFF;
+  border-color: var(--line-c, var(--info));
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-node.current .rail-node-body {
+  background: color-mix(in srgb, var(--line-c, var(--info)) 8%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--line-c, var(--info)) 34%, rgba(26, 25, 23, 0.14));
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-stop-pin,
+html[data-theme="washi"] #hoje-rail-acc .rail-expand-btn {
+  background: var(--surface-2);
+  color: var(--washi-ink);
+}
+/* === END REDESIGN EDITORIAL EIXO FERROVIARIO V60 === */
+
 </style>
 </head>
 <body>
 
 <header id="hdr">
   <button type="button" class="hdr-ico" id="btn-dados" aria-label="Abrir dados da viagem">
-    <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
   </button>
   <div class="hdr-pill" id="hdr-day">
     <button type="button" class="hdr-step" id="hdr-prev" aria-label="Dia anterior" hidden><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -3433,13 +5174,15 @@ button.ed-row:hover {
     </button>
     <button type="button" class="hdr-step" id="hdr-next" aria-label="Próximo dia" hidden><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
   </div>
-  <button type="button" class="hdr-ico" id="btn-global-search" aria-label="Busca global no roteiro, frases, hotéis e guias" title="Busca global">
-    <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-  </button>
-  <button type="button" class="hdr-ico" id="btn-notif" aria-label="Abrir central de avisos">
-    <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-    <span id="notif-badge"></span>
-  </button>
+  <div class="hdr-actions-right">
+    <button type="button" class="hdr-ico" id="btn-global-search" aria-label="Busca global no roteiro, frases, hotéis e guias" title="Busca global">
+      <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button type="button" class="hdr-ico" id="btn-notif" aria-label="Abrir central de avisos">
+      <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span id="notif-badge"></span>
+    </button>
+  </div>
   <div class="hdr-trip-bar" aria-hidden="true"><i class="hdr-trip-fill" id="hdr-trip-fill"></i></div>
 </header>
 
@@ -3721,15 +5464,21 @@ button.ed-row:hover {
     <div id="dm-hdr">
       <button type="button" class="back" id="btn-close-dados" aria-label="Fechar dados da viagem"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
       <img id="dm-crest-img" alt="Emblema Japão 2027" class="dm-crest">
-      <div><h3 id="dm-title" tabindex="-1">Dados da Viagem</h3><p>Reservas, orçamento, hotéis e backup</p></div>
+      <div class="dm-hdr-copy"><h3 id="dm-title" tabindex="-1">Dados da Viagem</h3><p>Reservas, orçamento, hotéis e backup</p></div>
       <button type="button" class="hdr-ico" id="btn-theme-toggle" style="margin-left:auto" aria-label="Alternar tema Sumi escuro e Washi claro" title="Alternar tema Sumi / Washi">
         <span class="theme-kanji" id="theme-kanji-lbl" aria-hidden="true">和</span>
       </button>
     </div>
-    <div style="padding:10px 14px 0">
-      <button type="button" class="backup-btn" id="btn-open-full-route" style="width:100%;justify-content:center" onclick="routeViewMode='list';setModalOpen('dados-modal',false);goTo('roteiro');">Ver Roteiro Completo (21 dias)</button>
-    
-      <button type="button" class="backup-btn" id="btn-share-trip" style="width:100%;justify-content:center;margin-top:8px">Compartilhar Progresso / WhatsApp</button></div>
+    <div class="dm-quick-actions">
+      <button type="button" class="dm-quick-btn" id="btn-open-full-route" onclick="routeViewMode='list';setModalOpen('dados-modal',false);goTo('roteiro');">
+        <span class="ed-ico-tile"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span>
+        <span class="dm-quick-copy"><b>Ver roteiro</b><small>21 dias</small></span>
+      </button>
+      <button type="button" class="dm-quick-btn" id="btn-share-trip">
+        <span class="ed-ico-tile"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+        <span class="dm-quick-copy"><b>Compartilhar</b><small>WhatsApp</small></span>
+      </button>
+    </div>
     <div id="dm-body"></div>
   </div>
 </div>
@@ -7516,7 +9265,9 @@ function svgIcon(name, cls = 'ui-ico') {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
   undo: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
   globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-  mapPin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'
+  mapPin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>'
  };
  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.box}</svg>`;
 }
@@ -7841,26 +9592,27 @@ function getTargetLogastoDia() { return E.diaV || getDia(); }
 
 function getTransitLineMeta(txt) {
  const s = norm(txt || '');
- if (s.includes('yamanote')) return {name: 'JR Yamanote', color: '#00AA44'};
- if (s.includes('chuo')) return {name: 'JR Chuo', color: '#F15A22'};
- if (s.includes('sobu')) return {name: 'JR Sobu', color: '#FFD400'};
- if (s.includes('keiyo')) return {name: 'JR Keiyo', color: '#C9252D'};
- if (s.includes('shonan')) return {name: 'Shonan-Shinjuku', color: '#F15A22'};
- if (s.includes('ginza line') || s.includes('linha ginza')) return {name: 'Ginza Line', color: '#FF9500'};
- if (s.includes('marunouchi')) return {name: 'Marunouchi Line', color: '#E60012'};
- if (s.includes('yokosuka')) return {name: 'JR Yokosuka', color: '#0068B7'};
- if (s.includes('karasuma')) return {name: 'Karasuma Line', color: '#1AA179'};
- if (s.includes('midosuji')) return {name: 'Midosuji Line', color: '#E5171F'};
- if (s.includes('sagano') || s.includes('san-in')) return {name: 'JR Sagano', color: '#6A5ACD'};
- if (s.includes('kintetsu')) return {name: 'Kintetsu Nara', color: '#DC2626'};
- if (s.includes('nara')) return {name: 'JR Nara', color: '#009E73'};
- if (s.includes('shinkansen')) return {name: 'Shinkansen', color: '#2563EB'};
- if (s.includes("n'ex") || s.includes('narita express')) return {name: "JR N'EX", color: '#E11D48'};
- if (s.includes('skyaccess') || s.includes('access express') || s.includes('skyliner')) return {name: 'Keisei / Access', color: '#1D4ED8'};
- if (s.includes('odakyu')) return {name: 'Odakyu Line', color: '#2563EB'};
- if (s.includes('nankai')) return {name: 'Nankai Line', color: '#0284C7'};
- if (s.includes('balsa') || s.includes('ferry')) return {name: 'JR Ferry', color: '#0EA5E9'};
- if (s.includes('onibus') || s.includes('bus')) return {name: 'Ônibus / Bus', color: '#F59E0B'};
+ if (s.includes('shinkansen')) return {name: 'Shinkansen', color: '#2563EB', code: 'JR'};
+ if (s.includes("n'ex") || s.includes('narita express')) return {name: "JR N'EX", color: '#E11D48', code: 'NE'};
+ if (s.includes('skyaccess') || s.includes('access express') || s.includes('skyliner')) return {name: 'Keisei / Access', color: '#1D4ED8', code: 'KS'};
+ if (s.includes('special rapid') || s.includes('shin-kaisoku')) return {name: 'JR Special Rapid', color: '#2563EB', code: 'JR'};
+ if (s.includes('yamanote')) return {name: 'JR Yamanote', color: '#00AA44', code: 'JY'};
+ if (s.includes('chuo')) return {name: 'JR Chuo', color: '#F15A22', code: 'JC'};
+ if (s.includes('sobu')) return {name: 'JR Sobu', color: '#EAB308', code: 'JB'};
+ if (s.includes('keiyo')) return {name: 'JR Keiyo', color: '#C9252D', code: 'JE'};
+ if (s.includes('shonan')) return {name: 'Shonan-Shinjuku', color: '#F15A22', code: 'JS'};
+ if (s.includes('ginza line') || s.includes('linha ginza')) return {name: 'Ginza Line', color: '#FF9500', code: 'G'};
+ if (s.includes('marunouchi')) return {name: 'Marunouchi Line', color: '#E60012', code: 'M'};
+ if (s.includes('yokosuka')) return {name: 'JR Yokosuka', color: '#0068B7', code: 'JO'};
+ if (s.includes('karasuma')) return {name: 'Karasuma Line', color: '#1AA179', code: 'K'};
+ if (s.includes('midosuji')) return {name: 'Midosuji Line', color: '#E5171F', code: 'M'};
+ if (s.includes('sagano') || s.includes('san-in')) return {name: 'JR Sagano', color: '#6A5ACD', code: 'E'};
+ if (s.includes('kintetsu')) return {name: 'Kintetsu Nara', color: '#DC2626', code: 'A'};
+ if (s.includes('nara')) return {name: 'JR Nara', color: '#009E73', code: 'D'};
+ if (s.includes('odakyu')) return {name: 'Odakyu Line', color: '#2563EB', code: 'OH'};
+ if (s.includes('nankai')) return {name: 'Nankai Line', color: '#0284C7', code: 'NK'};
+ if (s.includes('balsa') || s.includes('ferry')) return {name: 'JR Ferry', color: '#0EA5E9', code: 'JR'};
+ if (s.includes('onibus') || s.includes('bus')) return {name: 'Ônibus / Bus', color: '#F59E0B', code: 'BUS'};
  return null;
 }
 
@@ -8056,14 +9808,32 @@ function updateNotifBadge() {
  const m = computeSmartMetrics();
  const badge = $('notif-badge');
  if (!badge) return;
- const count = m.reservasOrdenadas.filter(r => !r.concluida).length + (m.phase === 'before' ? m.essenciaisFaltando.length : 0);
+ const pendingRes = m.reservasOrdenadas.filter(r => !r.concluida);
+ const urgentCount = m.phase === 'during'
+  ? (pendingRes.filter(r => r.dia >= m.diaAtual && r.dia <= m.diaAtual + 3).length || m.criticasCount)
+  : m.criticasCount;
+ const totalPending = pendingRes.length + (m.phase === 'before' ? m.essenciaisFaltando.length : 0);
  const nb = $('btn-notif');
- if (count > 0) {
+ if (urgentCount > 0) {
   badge.style.display = 'flex';
-  badge.textContent = count > 99 ? '99+' : String(count);
-  if (nb) { nb.setAttribute('aria-label', `Avisos: ${count} pendência(s)`); nb.title = `${count} pendência(s)`; }
+  badge.classList.remove('is-dot');
+  badge.textContent = urgentCount > 99 ? '99+' : String(urgentCount);
+  if (nb) {
+   nb.setAttribute('aria-label', `Avisos: ${urgentCount} crítico(s), ${totalPending} pendência(s)`);
+   nb.title = `${urgentCount} crítico(s) · ${totalPending} pendência(s)`;
+  }
+ } else if (totalPending > 0) {
+  badge.style.display = 'flex';
+  badge.classList.add('is-dot');
+  badge.textContent = '';
+  if (nb) {
+   nb.setAttribute('aria-label', `Avisos: ${totalPending} pendência(s)`);
+   nb.title = `${totalPending} pendência(s)`;
+  }
  } else {
   badge.style.display = 'none';
+  badge.classList.remove('is-dot');
+  badge.textContent = '';
   if (nb) { nb.setAttribute('aria-label', 'Central de avisos'); nb.title = 'Tudo em dia'; }
  }
 }
@@ -10417,41 +12187,107 @@ function renderHoje() {
   doneBox.innerHTML = '';
  }
 
- // Rail schematic (auto-open on transit days, full route & step details preserved)
+ // Rail schematic (Japanese station signboard + seamless vertical route diagram)
  const sb = d.stationBanner || {saida: d.saidaEstacao || d.transporte, lockers: 'Coin lockers nas estações principais (aceitam Suica)', trem: d.transporte};
- const stops = d.cron.slice(0, 4);
  const lmCard = getTransitLineMeta(d.transporte + ' ' + (sb.trem || ''));
  const railAcc = $('hoje-rail-acc');
  if (railAcc) railAcc.open = false;
+ if (window.__railLastDia !== d.dia) {
+  window.__railLastDia = d.dia;
+  window.__railShowAll = false;
+ }
+ const lineColor = lmCard ? lmCard.color : (d.base === 'Quioto' ? '#D99B38' : d.base === 'Osaka' ? '#5C73D6' : d.base === 'Voo' ? '#34D399' : '#C44941');
+ const lineName = lmCard ? lmCard.name : platLabel;
+ const lineCode = lmCard ? lmCard.code : code;
  if ($('hoje-rail-tag')) $('hoje-rail-tag').textContent = lmCard ? lmCard.name : code;
- $('station-top-banner').innerHTML = `<div class="rail-schematic-card" style="--line-c:${lmCard ? lmCard.color : '#6677F6'};margin:0;border:none;padding:0;background:transparent" role="region" aria-label="Eixo ferroviário do dia">
-  <div class="rail-sch-head" style="margin-bottom:8px">
-   <span class="rail-line-swatch" style="--line-c:${lmCard ? lmCard.color : '#34D399'}"><i></i>${esc(lmCard ? lmCard.name : code)} · ${esc(platLabel)}</span>
-   <div class="rail-sch-meta">${stops.length} paradas principais · ${esc(stops[0]?.h || '')} a ${esc(stops[stops.length - 1]?.h || '')}</div>
-  </div>
-  <div class="rail-axis-list" style="margin-top:0">
-   <div class="rail-axis-line" aria-hidden="true"></div>
-   ${stops.map((st, idx) => {
-    const isCur = (nextIdx >= 0 && idx === nextIdx) || (nextIdx < 0 && idx === 0);
-    const done = !!E.cronCheck[`${E.diaV}-${idx}`];
-    const placeTitle = st.mapNome ? st.mapNome.split('(')[0].trim() : st.a;
-    return `<div class="rail-node ${isCur ? 'current' : ''} ${done ? 'done' : ''}">
-     <span class="rail-node-time">${esc(st.h)}</span>
-     <span class="rail-dot" aria-hidden="true"></span>
-     <div class="rail-node-body">
-      <div class="rail-node-top"><strong class="rail-node-name">${esc(placeTitle)}</strong>${isCur ? '<span class="hanko-stamp">AGORA</span>' : done ? '<span class="rail-done-tag">Feito</span>' : ''}</div>
-      <div class="rail-node-sub">${esc(st.a)}</div>
+
+ const paintRailPanel = () => {
+  const host = $('station-top-banner');
+  if (!host) return;
+  const allCron = d.cron || [];
+  const showAll = !!window.__railShowAll;
+  const stops = showAll ? allCron : allCron.slice(0, 4);
+  const fullRouteUrl = buildDayFullRouteUrl(d);
+  const timeRange = stops.length ? `${esc(stops[0]?.h || '')}–${esc(stops[stops.length - 1]?.h || '')}` : '';
+  const lineSub = `${platLabel && platLabel !== lineName ? platLabel + ' · ' : ''}D${d.dia} · ${d.base}`;
+
+  host.innerHTML = `<div class="rail-panel" style="--line-c:${lineColor}" role="region" aria-label="Eixo ferroviário do dia">
+   <section class="rail-diagram-card">
+    <div class="rail-line-banner">
+     <div class="rail-line-left">
+      <span class="rail-ring-emblem" aria-hidden="true">${esc(lineCode)}</span>
+      <div class="rail-line-copy">
+       <h4 class="rail-line-title">${esc(lineName)}</h4>
+       <p class="rail-line-sub">${esc(lineSub)}</p>
+      </div>
      </div>
-    </div>`;
-   }).join('')}
-  </div>
-  <div class="rail-tactical-3">
-   <div class="rail-tactical-box"><span class="tac-ic">${svgIcon('arrowRight', 'ui-ico-sm')}</span><div><div class="rail-tactical-lbl">Saída da Estação</div><div class="rail-tactical-txt">${esc(sb.saida)}</div></div></div>
-   <div class="rail-tactical-box"><span class="tac-ic">${svgIcon('train', 'ui-ico-sm')}</span><div><div class="rail-tactical-lbl">Rota</div><div class="rail-tactical-txt">${esc(sb.trem)}</div></div></div>
-   <div class="rail-tactical-box tac-lock"><span class="tac-ic">${svgIcon('bag', 'ui-ico-sm')}</span><div><div class="rail-tactical-lbl warn">Coin Lockers</div><div class="rail-tactical-txt">${esc(sb.lockers)}</div></div></div>
-  </div>
-  ${(() => { const ru = buildDayFullRouteUrl(d); return ru ? `<a class="route-chain-btn" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota completa do Dia ${d.dia} no Google Maps</span></a>` : ''; })()}
- </div>`;
+     <div class="rail-line-meta">
+      <span class="rail-meta-pill">${stops.length} ${stops.length === 1 ? 'parada' : 'paradas'}</span>
+      ${timeRange ? `<small class="rail-meta-time">${timeRange}</small>` : ''}
+     </div>
+    </div>
+
+    <div class="rail-axis-list">
+     ${stops.map((st, idx) => {
+      const isCur = (nextIdx >= 0 && idx === nextIdx) || (nextIdx < 0 && idx === 0);
+      const done = !!E.cronCheck[`${E.diaV}-${idx}`];
+      const placeTitle = st.mapNome ? st.mapNome.split('(')[0].trim() : st.a;
+      const fallbackMap = matchMapForStep(d, st.a);
+      const mapHref = st.mapUrl || (fallbackMap ? fallbackMap.url : '');
+      return `<div class="rail-node${isCur ? ' current' : ''}${done ? ' done' : ''}">
+       <span class="rail-node-time">${esc(st.h)}</span>
+       <div class="rail-track-col" aria-hidden="true"><span class="rail-dot">${done ? svgIcon('check', 'rail-dot-ck') : ''}</span></div>
+       <div class="rail-node-body">
+        <div class="rail-node-top">
+         <div class="rail-node-title-wrap">
+          <strong class="rail-node-name">${esc(placeTitle)}</strong>
+          ${isCur ? '<span class="rail-now-pill">AGORA</span>' : done ? '<span class="rail-done-tag">Feito</span>' : ''}
+         </div>
+         ${mapHref ? `<a class="rail-stop-pin" href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(placeTitle)} no Google Maps" title="Abrir no Maps">${PIN_SVG}</a>` : ''}
+        </div>
+        <div class="rail-node-sub">${esc(st.a)}</div>
+       </div>
+      </div>`;
+     }).join('')}
+    </div>
+
+    ${allCron.length > 4 ? `<button type="button" class="rail-expand-btn" id="btn-rail-expand"><span>${showAll ? 'Mostrar 4 principais' : `Ver todas as ${allCron.length} paradas`}</span>${svgIcon(showAll ? 'chevronLeft' : 'chevronRight', 'ui-ico-sm')}</button>` : ''}
+   </section>
+
+   <div class="rail-guide-sec">
+    <div class="rail-sec-eyebrow">Guia da estação</div>
+    <div class="rail-tactical-3">
+     <div class="rail-tactical-box">
+      <span class="tac-ic tac-exit">${svgIcon('arrowRight', 'ui-ico')}</span>
+      <div class="rail-tactical-copy">
+       <div class="rail-tactical-lbl">Saída da Estação</div>
+       <div class="rail-tactical-txt">${esc(sb.saida)}</div>
+      </div>
+     </div>
+     <div class="rail-tactical-box">
+      <span class="tac-ic tac-route">${svgIcon('train', 'ui-ico')}</span>
+      <div class="rail-tactical-copy">
+       <div class="rail-tactical-lbl">Rota &amp; Baldeação</div>
+       <div class="rail-tactical-txt">${esc(sb.trem)}</div>
+      </div>
+     </div>
+     <div class="rail-tactical-box tac-lock">
+      <span class="tac-ic">${svgIcon('bag', 'ui-ico')}</span>
+      <div class="rail-tactical-copy">
+       <div class="rail-tactical-lbl warn">Coin Lockers</div>
+       <div class="rail-tactical-txt">${esc(sb.lockers)}</div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   ${fullRouteUrl ? `<a class="rail-maps-cta" href="${esc(fullRouteUrl)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota completa do Dia ${d.dia} no Google Maps</span></a>` : ''}
+  </div>`;
+
+  const expBtn = $('btn-rail-expand');
+  if (expBtn) expBtn.onclick = () => { window.__railShowAll = !window.__railShowAll; paintRailPanel(); };
+ };
+ paintRailPanel();
 
  // Plan B & alerts (all consolidated inside Ajustes e Alerta, collapsed by default)
  const alertCount = [d.alertaTaxFree, d.transicaoVoo, fatigue.heavyStreak].filter(Boolean).length;
@@ -10465,47 +12301,89 @@ function renderHoje() {
 
  // Meals (collapsed by default)
  const mealsArr = d.mealsRich || [];
- $('meal-list').innerHTML = mealsArr.map(ml => `<div class="meal-rich">
-  <div class="meal-rich-top">
-   <div class="meal-rich-left">
-    <div class="meal-ico">${svgIcon('meal', 'ui-ico')}</div>
-    <div><div class="meal-rich-turno">${esc(ml.turno)}</div><div class="meal-rich-title">${esc(ml.local)}</div></div>
-   </div>
-   ${ml.url ? `<a class="aff-pill" href="${esc(ml.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Maps</span></a>` : ''}
-  </div>
-  ${ml.detalhe ? `<div class="meal-rich-desc">${esc(ml.detalhe)}</div>` : ''}
-  ${(ml.horario || ml.pagamento) ? `<div class="meal-rich-meta">${ml.horario ? `<span class="meal-meta-tag">${esc(ml.horario)}</span>` : ''}${ml.pagamento ? `<span class="meal-meta-tag">${esc(ml.pagamento)}</span>` : ''}</div>` : ''}
- </div>`).join('');
- $('hoje-meals-count').textContent = `${mealsArr.length} sugestões`;
+ $('hoje-meals-count').textContent = `${mealsArr.length} ${mealsArr.length === 1 ? 'sugestão' : 'sugestões'}`;
  {
-  const SPOT_META = {
-   'Yakiniku Like': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.691, lng:139.701},
-   'Yakiniku Jumbo': {c:'Tóquio', p:3, t:['jantar'], lat:35.708, lng:139.760},
-   'Yakiniku M': {c:'Osaka', p:3, t:['jantar'], lat:34.668, lng:135.502},
-   'Maisen': {c:'Tóquio', p:2, t:['almoco','jantar'], lat:35.667, lng:139.712},
-   'Katsukura': {c:'Quioto', p:2, t:['almoco','jantar'], lat:35.009, lng:135.768},
-   'Kushikatsu Daruma': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.652, lng:135.506},
-   'Kaneko Hannosuke': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.685, lng:139.774},
-   'Shin Udon': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.686, lng:139.698},
-   'CoCo Ichibanya': {c:'Todos', p:1, t:['almoco','jantar'], lat:35.693, lng:139.701},
-   'Fuunji': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.686, lng:139.698},
-   'Ramen Sen no Kaze': {c:'Quioto', p:1, t:['almoco','jantar'], lat:35.005, lng:135.767},
-   'Uobei': {c:'Tóquio', p:1, t:['almoco','jantar'], lat:35.659, lng:139.699},
-   'Sushiro': {c:'Todos', p:1, t:['almoco','jantar'], lat:35.693, lng:139.703},
-   'Takoyaki Wanaka': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.665, lng:135.504},
-   'Kukuru': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.669, lng:135.502},
-   'Mizuno': {c:'Osaka', p:2, t:['almoco','jantar'], lat:34.668, lng:135.502},
-   'Chibo': {c:'Osaka', p:2, t:['almoco','jantar'], lat:34.669, lng:135.503},
-   'Mitchan': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.394, lng:132.463},
-   'Ichiran': {c:'Tóquio', p:1, t:['manha','almoco','jantar'], lat:35.691, lng:139.703},
-   'Omoide Yokocho': {c:'Tóquio', p:2, t:['jantar'], lat:35.693, lng:139.699},
-   'Tsukiji': {c:'Tóquio', p:2, t:['manha','almoco'], lat:35.665, lng:139.770},
-   'Gyukatsu Motomura': {c:'Tóquio', p:2, t:['almoco','jantar'], lat:35.691, lng:139.702},
-   'Nishiki': {c:'Quioto', p:1, t:['manha','almoco'], lat:35.005, lng:135.765},
-   'Pontocho': {c:'Quioto', p:3, t:['jantar'], lat:35.006, lng:135.771},
-   'Dotonbori': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.669, lng:135.501},
-   'Kuromon': {c:'Osaka', p:2, t:['manha','almoco'], lat:34.665, lng:135.507},
-   'Okonomimura': {c:'Osaka', p:1, t:['almoco','jantar'], lat:34.391, lng:132.462}
+  const HOTEL_COORD = {
+   'Tóquio': { lat: 35.6722, lng: 139.7689, label: 'hotel em Ginza' },
+   'Quioto': { lat: 35.0037, lng: 135.7595, label: 'hotel em Shijo-Karasuma' },
+   'Osaka': { lat: 34.6659, lng: 135.5015, label: 'hotel em Namba' },
+   'Voo': { lat: 34.6659, lng: 135.5015, label: 'hotel em Namba' }
+  };
+  const SPOT_META = [
+   ['Yakiniku Like', { key: 'yakiniku-like', c: 'Tóquio', p: 1, t: ['almoco', 'jantar'], lat: 35.6914, lng: 139.7005, area: 'Shinjuku / Shibuya', cat: 'Yakiniku', img: 'yakiniku' }],
+   ['Yakiniku Jumbo', { key: 'yakiniku-jumbo', c: 'Tóquio', p: 3, t: ['jantar'], lat: 35.7082, lng: 139.7604, area: 'Hongo · Tóquio', cat: 'Wagyu A5', img: 'wagyu' }],
+   ['Yakiniku M', { key: 'yakiniku-m', c: 'Osaka', p: 3, t: ['jantar'], lat: 34.6681, lng: 135.5026, area: 'Hozenji · Namba', cat: 'Matsusaka Beef', img: 'wagyu' }],
+   ['Maisen', { key: 'maisen', c: 'Tóquio', p: 2, t: ['almoco', 'jantar'], lat: 35.6673, lng: 139.7115, area: 'Aoyama', cat: 'Tonkatsu', img: 'tonkatsu' }],
+   ['Katsukura', { key: 'katsukura', c: 'Quioto', p: 2, t: ['almoco', 'jantar'], lat: 35.0089, lng: 135.7679, area: 'Sanjo / Station', cat: 'Tonkatsu', img: 'tonkatsu' }],
+   ['Kushikatsu Daruma', { key: 'kushikatsu-daruma', c: 'Osaka', p: 1, t: ['almoco', 'jantar'], lat: 34.6686, lng: 135.5021, area: 'Namba / Shinsekai', cat: 'Kushikatsu', img: 'kushikatsu' }],
+   ['Kaneko Hannosuke', { key: 'kaneko-hannosuke', c: 'Tóquio', p: 1, t: ['almoco', 'jantar'], lat: 35.6855, lng: 139.7745, area: 'Nihonbashi', cat: 'Tendon', img: 'tempura' }],
+   ['Shin Udon', { key: 'shin-udon', c: 'Tóquio', p: 1, t: ['almoco', 'jantar'], lat: 35.6868, lng: 139.6968, area: 'Shinjuku', cat: 'Udon', img: 'udon' }],
+   ['CoCo Ichibanya', { key: 'coco-ichi', c: 'Todos', p: 1, t: ['almoco', 'jantar'], lat: 35.6736, lng: 139.7668, coordsByCity: { 'Tóquio': [35.6736, 139.7668], 'Quioto': [35.0045, 135.7632], 'Osaka': [34.6672, 135.5020] }, area: 'Rede · Curry', cat: 'Katsu Curry', img: 'curry' }],
+   ['Fuunji', { key: 'fuunji', c: 'Tóquio', p: 1, t: ['almoco', 'jantar'], lat: 35.6865, lng: 139.6974, area: 'Shinjuku', cat: 'Tsukemen', img: 'tsukemen' }],
+   ['Ramen Sen no Kaze', { key: 'sen-no-kaze', c: 'Quioto', p: 1, t: ['almoco', 'jantar'], lat: 35.0052, lng: 135.7676, area: 'Kawaramachi', cat: 'Ramen', img: 'ramen-kyoto' }],
+   ['Uobei', { key: 'uobei', c: 'Tóquio', p: 1, t: ['almoco', 'jantar'], lat: 35.6596, lng: 139.6987, area: 'Shibuya', cat: 'Sushi Express', img: 'sushi' }],
+   ['Sushiro', { key: 'sushiro', c: 'Todos', p: 1, t: ['almoco', 'jantar'], lat: 35.6602, lng: 139.6992, coordsByCity: { 'Tóquio': [35.6602, 139.6992], 'Quioto': [35.0056, 135.7688], 'Osaka': [34.6658, 135.5030] }, area: 'Kaiten-zushi', cat: 'Sushi', img: 'sushi' }],
+   ['Takoyaki Wanaka', { key: 'takoyaki-wanaka', c: 'Osaka', p: 1, t: ['manha', 'almoco', 'jantar'], lat: 34.6650, lng: 135.5042, area: 'Namba', cat: 'Takoyaki', img: 'osaka-street', enhance: 'takoyaki' }],
+   ['Kukuru', { key: 'kukuru', c: 'Osaka', p: 1, t: ['almoco', 'jantar'], lat: 34.6688, lng: 135.5023, area: 'Dotonbori', cat: 'Takoyaki', img: 'osaka-street', enhance: 'takoyaki' }],
+   ['Mizuno', { key: 'mizuno', c: 'Osaka', p: 2, t: ['almoco', 'jantar'], lat: 34.6685, lng: 135.5026, area: 'Dotonbori', cat: 'Okonomiyaki', img: 'okonomiyaki' }],
+   ['Chibo', { key: 'chibo', c: 'Osaka', p: 2, t: ['almoco', 'jantar'], lat: 34.6687, lng: 135.5034, area: 'Dotonbori', cat: 'Okonomiyaki', img: 'okonomiyaki' }],
+   ['Mitchan', { key: 'mitchan', c: 'Hiroshima', p: 1, t: ['almoco', 'jantar'], lat: 34.3941, lng: 132.4631, area: 'Hiroshima', cat: 'Okonomiyaki', img: 'okonomiyaki' }],
+   ['Sukiya', { key: 'sukiya', c: 'Todos', p: 1, t: ['manha', 'almoco', 'jantar'], lat: 35.6730, lng: 139.7705, coordsByCity: { 'Tóquio': [35.6730, 139.7705], 'Quioto': [35.0042, 135.7601], 'Osaka': [34.6665, 135.5008] }, area: '24h · Rede', cat: 'Gyudon', img: 'gyudon' }],
+   ['Ichiran', { key: 'ichiran', c: 'Todos', p: 1, t: ['manha', 'almoco', 'jantar'], lat: 35.6608, lng: 139.7001, coordsByCity: { 'Tóquio': [35.6608, 139.7001], 'Quioto': [35.0055, 135.7668], 'Osaka': [34.6691, 135.5025] }, area: 'Cabines · 24h', cat: 'Tonkotsu Ramen', img: 'ramen' }],
+   ['Nishiki', { key: 'nishiki-market', c: 'Quioto', p: 1, t: ['manha', 'almoco'], lat: 35.0050, lng: 135.7649, area: 'Centro · Quioto', cat: 'Mercado', img: 'market' }],
+   ['Okonomimura', { key: 'okonomimura', c: 'Hiroshima', p: 1, t: ['almoco', 'jantar'], lat: 34.3910, lng: 132.4619, area: 'Hiroshima', cat: 'Okonomiyaki', img: 'okonomiyaki' }],
+   ['Tobiushi', { key: 'tobiushi', c: 'Tóquio', p: 3, t: ['almoco', 'jantar'], lat: 35.7021, lng: 139.7448, area: 'Iidabashi', cat: 'Wagyu', img: 'wagyu' }],
+   ['Mirai Suisan', { key: 'mirai-suisan', c: 'Tóquio', p: 2, t: ['almoco', 'jantar'], lat: 35.6762, lng: 139.7640, area: 'Centro · Tóquio', cat: 'Atum Maturado', img: 'maguro-don' }],
+   ['Age.3', { key: 'age3-harajuku', c: 'Tóquio', p: 1, t: ['manha', 'almoco'], lat: 35.6702, lng: 139.7057, area: 'Harajuku', cat: 'Sando Doce', img: 'harajuku-sweets', enhance: 'sando' }],
+   ['American Diner Andra', { key: 'andra', c: 'Tóquio', p: 2, t: ['almoco', 'jantar'], lat: 35.7131, lng: 139.7798, area: 'Ueno / Inaricho', cat: 'Teppan Burger', img: 'ginza-dining', enhance: 'burger' }],
+   ['Ramen Sakurai', { key: 'ramen-sakurai', c: 'Tóquio', p: 2, t: ['almoco', 'jantar'], lat: 35.7036, lng: 139.5612, area: 'Mitaka · JR Chuo', cat: 'Shoyu Ramen', img: 'shoyu-ramen' }],
+   ['Midori Sushi', { key: 'midori-sushi', c: 'Tóquio', p: 2, t: ['almoco', 'jantar'], lat: 35.6852, lng: 139.7740, area: 'Nihonbashi', cat: 'Sushi', img: 'sushi' }],
+   ['Saint Sawai', { key: 'saint-sawai', c: 'Tóquio', p: 2, t: ['manha', 'almoco'], lat: 35.6620, lng: 139.7010, area: 'Tóquio', cat: 'Parfait', img: 'harajuku-sweets', enhance: 'parfait' }],
+   ['Tsukiji Sushi Yamaharu', { key: 'tsukiji-yamaharu', c: 'Tóquio', p: 2, t: ['manha', 'almoco'], lat: 35.6654, lng: 139.7707, area: 'Tsukiji', cat: 'Sushi Fresco', img: 'sushi' }],
+   ['Wagyu Idaten', { key: 'wagyu-idaten', c: 'Tóquio', p: 3, t: ['almoco', 'jantar'], lat: 35.6596, lng: 139.7016, area: 'Shibuya', cat: 'Wagyu', img: 'yakiniku' }],
+   ['Men-ya Inoichi', { key: 'men-ya-inoichi', c: 'Quioto', p: 2, t: ['almoco', 'jantar'], lat: 35.0024, lng: 135.7669, area: 'Shijo / Kawaramachi', cat: 'Dashi Ramen', img: 'shoyu-ramen' }],
+   ['Tsujiri', { key: 'tsujiri', c: 'Quioto', p: 2, t: ['manha', 'almoco'], lat: 35.0038, lng: 135.7745, area: 'Gion / Station', cat: 'Matcha Parfait', img: 'market', enhance: 'matcha' }],
+   ['Cremia', { key: 'cremia', c: 'Osaka', p: 1, t: ['manha', 'almoco', 'jantar'], lat: 34.6689, lng: 135.5015, area: 'Dotonbori', cat: 'Soft Serve', img: 'dotonbori-night', enhance: 'softserve' }],
+   ['Rikuro', { key: 'rikuro', c: 'Osaka', p: 1, t: ['manha', 'almoco', 'jantar'], lat: 34.6659, lng: 135.5017, area: 'Namba', cat: 'Cheesecake', img: 'dotonbori-night', enhance: 'cheesecake' }]
+  ];
+  const REMOTE_FOOD_ENHANCE = {
+   takoyaki: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Takoyaki_by_yomi955.jpg/640px-Takoyaki_by_yomi955.jpg',
+   cheesecake: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Souffl%C3%A9-style_cheesecake_001.jpg/640px-Souffl%C3%A9-style_cheesecake_001.jpg',
+   softserve: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Soft_Ice_cream.jpg/640px-Soft_Ice_cream.jpg',
+   konbini: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Japanese_rice_balls_%28onigiri%29.jpg/640px-Japanese_rice_balls_%28onigiri%29.jpg',
+   parfait: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Parfait_samples_by_pinguino_in_Osaka%2C_Japan.jpg/640px-Parfait_samples_by_pinguino_in_Osaka%2C_Japan.jpg',
+   matcha: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Gr%C3%BCner_Tee%2C_Matcha.jpg/640px-Gr%C3%BCner_Tee%2C_Matcha.jpg',
+   burger: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cheeseburger.jpg/640px-Cheeseburger.jpg',
+   sando: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_%28cropped%29.jpg/640px-2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_%28cropped%29.jpg'
+  };
+  const getMealPhoto = ml => {
+   const n = norm([ml?.local, ml?.detalhe, ml?.turno].filter(Boolean).join(' '));
+   const p = (slug, enhance) => ({ src: './assets/food/' + slug + '.webp', enhance: enhance || '' });
+   if (n.includes('age.3') || n.includes('brulee') || n.includes('cream brulee')) return p('harajuku-sweets', 'sando');
+   if (n.includes('cremia') || n.includes('soft-serve') || n.includes('soft serve')) return p('dotonbori-night', 'softserve');
+   if (n.includes('rikuro') || n.includes('cheesecake')) return p('dotonbori-night', 'cheesecake');
+   if (n.includes('saint sawai') || n.includes('manga')) return p('harajuku-sweets', 'parfait');
+   if (n.includes('tsujiri') || n.includes('nakamura') || n.includes('matcha') || n.includes('nakatanidou') || n.includes('mochi')) return p('market', 'matcha');
+   if (n.includes('wagyu') || n.includes('tobiushi') || n.includes('jumbo') || n.includes('matsusaka')) return p('wagyu');
+   if (n.includes('yakiniku')) return p('yakiniku');
+   if (n.includes('tonkatsu') || n.includes('maisen') || n.includes('katsukura')) return p('tonkatsu');
+   if (n.includes('kushikatsu') || n.includes('daruma')) return p('kushikatsu');
+   if (n.includes('tempura') || n.includes('tendon') || n.includes('kaneko')) return p('tempura');
+   if (n.includes('tsukemen') || n.includes('fuunji')) return p('tsukemen');
+   if (n.includes('inoichi') || n.includes('sakurai') || n.includes('shoyu') || n.includes('dashi')) return p('shoyu-ramen');
+   if (n.includes('ramen') || n.includes('ichiran') || n.includes('sen no kaze') || n.includes('ramen koji')) return p('ramen');
+   if (n.includes('udon') || n.includes('houtou') || n.includes('soba') || n.includes('omen')) return p('udon');
+   if (n.includes('curry') || n.includes('hungry bear') || n.includes('owakudani') || n.includes('coco')) return p('curry');
+   if (n.includes('mirai') || n.includes('atum') || n.includes('maguro') || n.includes('shirasu')) return p('maguro-don');
+   if (n.includes('sushi') || n.includes('sushiro') || n.includes('uobei') || n.includes('midori') || n.includes('yamaharu') || n.includes('tsukiji')) return p('sushi');
+   if (n.includes('sukiya') || n.includes('matsuya') || n.includes('gyudon') || n.includes('donburi')) return p('gyudon');
+   if (n.includes('takoyaki') || n.includes('wanaka') || n.includes('kukuru')) return p('osaka-street', 'takoyaki');
+   if (n.includes('okonomiyaki') || n.includes('okonomimura') || n.includes('mizuno') || n.includes('chibo') || n.includes('mitchan')) return p('okonomiyaki');
+   if (n.includes('burger') || n.includes('andra') || n.includes('snuggly') || n.includes('kinopio')) return p('ginza-dining', 'burger');
+   if (n.includes('konbini') || n.includes('sotetsu') || n.includes('hotel') || n.includes('padaria') || n.includes('voo') || n.includes('onigiri') || n.includes('cafe')) return p('ginza-dining', 'konbini');
+   if (n.includes('nishiki') || n.includes('depachika') || n.includes('anago') || n.includes('aeroporto') || n.includes('kix')) return p('market');
+   if (n.includes('dotonbori') || n.includes('namba') || n.includes('citywalk')) return p('dotonbori-night');
+   return p('ginza-dining');
   };
   const haversineKm = (a1, o1, a2, o2) => {
    const R = 6371, dLat = (a2 - a1) * Math.PI / 180, dLon = (o2 - o1) * Math.PI / 180;
@@ -10513,17 +12391,26 @@ function renderHoje() {
    return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
   };
   const getMeta = g => {
-   for (const [k, v] of Object.entries(SPOT_META)) {
-    if (g.nome.includes(k)) return v;
+   const nome = String(g?.nome || '');
+   for (const [k, v] of SPOT_META) {
+    if (nome.includes(k)) return v;
    }
-   return {c: d.base, p: 2, t: ['almoco', 'jantar'], lat: (RT_COORD[d.base] || [35.69, 139.70])[0], lng: (RT_COORD[d.base] || [35.69, 139.70])[1]};
+   const hk = HOTEL_COORD[d.base] || HOTEL_COORD['Tóquio'];
+   return { key: norm(nome), c: d.base, p: 2, t: ['almoco', 'jantar'], lat: hk.lat, lng: hk.lng, area: d.base, cat: 'Gastronomia', img: 'ginza-dining' };
   };
+  if (window.__mealsLastDia !== d.dia) {
+   window.__mealsLastDia = d.dia;
+   window.__mealsShowAll = false;
+  }
   window.__mealPriceF = window.__mealPriceF || 0;
   const paintSmartMeals = () => {
    const ml = $('meal-list');
    if (!ml) return;
    let box = $('smart-meals-box');
-   if (!box) { box = document.createElement('div'); box.id = 'smart-meals-box'; ml.appendChild(box); }
+   if (!box) {
+    ml.innerHTML = '<div id="smart-meals-box"></div>';
+    box = $('smart-meals-box');
+   }
    const jstH = getTokyoNow().hour;
    const defaultTurn = jstH < 11 ? 'manha' : jstH < 16 ? 'almoco' : 'jantar';
    if (!window.__mealTurn) window.__mealTurn = defaultTurn;
@@ -10532,90 +12419,237 @@ function renderHoje() {
    const nearStep = (d.cron || []).reduce((best, c) => {
     const ch = parseInt(String(c.h || '12').split(':')[0], 10) || 12;
     const diff = Math.abs(ch - targetH);
-    return (!best || diff < best.diff) ? {c, diff} : best;
+    return (!best || diff < best.diff) ? { c, diff } : best;
    }, null)?.c;
    const pickKey = d.dia + '-' + curTurn;
    if (!E.mealPick) E.mealPick = {};
    const pickedName = E.mealPick[pickKey] || '';
-   const turnLbl = curTurn === 'manha' ? 'Manhã' : curTurn === 'almoco' ? 'Almoço' : 'Jantar';
-   const refGeo = window.__userGeo || {lat: (RT_COORD[d.base] || [35.69, 139.70])[0], lng: (RT_COORD[d.base] || [35.69, 139.70])[1], isGps: false};
-   const pf = window.__mealPriceF || 0;
-   const items = (GUIAS.gastronomia || []).map(g => {
-    const mt = getMeta(g);
-    const sameCity = mt.c === d.base || mt.c === 'Todos';
-    const dist = haversineKm(refGeo.lat, refGeo.lng, mt.lat, mt.lng);
-    const turnMatch = mt.t.includes(curTurn);
-    return {g, mt, sameCity, dist, turnMatch};
-   }).filter(x => (x.sameCity || refGeo.isGps) && (pf === 0 || x.mt.p === pf))
-    .sort((a, b) => (b.turnMatch - a.turnMatch) || (a.dist - b.dist))
-    .slice(0, 6);
-   const pLbl = p => p === 1 ? '¥ Barato' : p === 2 ? '¥¥ Médio' : '¥¥¥ Especial';
-   const calcBearing = (a1,o1,a2,o2) => { const r=Math.PI/180, y=Math.sin((o2-o1)*r)*Math.cos(a2*r), x=Math.cos(a1*r)*Math.sin(a2*r)-Math.sin(a1*r)*Math.cos(a2*r)*Math.cos((o2-o1)*r); return (Math.atan2(y,x)*180/Math.PI+360)%360; }; const dLbl = (km, mt) => { const walk = Math.max(1, Math.round(km * 12)); const brg = refGeo.isGps && mt ? Math.round(calcBearing(refGeo.lat, refGeo.lng, mt.lat, mt.lng)) : null; const arr = brg !== null ? '<span data-bearing="'+brg+'" style="display:inline-block;margin-right:3px">➤</span>' : ''; return km < 1 ? (arr + Math.round(km * 1000) + 'm · ' + walk + 'min') : km < 3 ? (arr + km.toFixed(1) + ' km · ' + walk + 'min') : (km < 25 ? (arr + km.toFixed(1) + ' km') : 'Outra área'); };
-   const FOOD_WIKI = {
-    ramen: 'Ramen', tsukemen: 'Tsukemen', sushi: 'Sushi', uobei: 'Conveyor_belt_sushi', sushiro: 'Conveyor_belt_sushi',
-    yakiniku: 'Yakiniku', wagyu: 'Wagyu', tonkatsu: 'Tonkatsu', maisen: 'Tonkatsu', katsukura: 'Tonkatsu',
-    gyukatsu: 'Beef_katsu', takoyaki: 'Takoyaki', okonomiyaki: 'Okonomiyaki', okonomimura: 'Okonomiyaki',
-    kushikatsu: 'Kushikatsu', tempura: 'Tempura', tendon: 'Tempura', udon: 'Udon', curry: 'Japanese_curry',
-    yakitori: 'Yakitori', omoide: 'Yakitori', gyudon: 'Gy%C5%ABdon', sukiya: 'Gy%C5%ABdon',
-    tsukiji: 'Sushi', nishiki: 'Japanese_cuisine', kuromon: 'Japanese_cuisine', dotonbori: 'Takoyaki', pontocho: 'Kaiseki'
-   };
-   const getFoodSlug = txt => {
-    const n = norm(txt || '');
-    for (const [k, slug] of Object.entries(FOOD_WIKI)) { if (n.includes(k)) return slug; }
-    return 'Japanese_cuisine';
-   };
-   window.__foodPhotoCache = window.__foodPhotoCache || {};
-   const turnPlan = (d.mealsRich || []).find(m => {
-    const tn = norm(m.turno || '');
-    if (curTurn === 'manha') return tn.includes('cafe') || tn.includes('manha');
-    if (curTurn === 'almoco') return tn.includes('almoco') || tn.includes('lanche');
-    return tn.includes('jantar');
-   });
-   const planHtml = turnPlan
-    ? '<div class="sm-plan-card"><div class="sm-plan-txt"><small>Sugestão do roteiro · ' + esc(turnPlan.horario || turnLbl) + '</small><b>' + esc(turnPlan.local) + '</b><p>' + esc(turnPlan.detalhe) + '</p></div>' + (turnPlan.url ? '<a class="ext-link-btn" style="flex-shrink:0;margin:0" href="' + esc(turnPlan.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a>' : '') + '</div>'
-    : (nearStep ? '<div class="sm-ctx-strip">Perto da etapa (' + esc(nearStep.h) + '): ' + esc(nearStep.mapNome || nearStep.a.split('(')[0].trim()) + ' · ' + esc(d.base) + '</div>' : '');
+   const cityKey = d.base === 'Voo' ? 'Osaka' : d.base;
+   const hotelAnchor = HOTEL_COORD[cityKey] || HOTEL_COORD['Tóquio'];
 
-   box.innerHTML = '<div class="sm-turn-bar">'
-    + [['manha','Manhã'],['almoco','Almoço'],['jantar','Jantar']].map(([k,l]) => '<button type="button" class="sm-turn-btn ' + (curTurn === k ? 'active' : '') + '" data-sm-turn="' + k + '">' + l + (E.mealPick[d.dia + '-' + k] ? ' ✓' : '') + '</button>').join('')
+   // Deduplicate GUIAS.gastronomia by canonical spot key (preserving richest description)
+   const dedupMap = new Map();
+   for (const g of (GUIAS.gastronomia || [])) {
+    const mt = getMeta(g);
+    const prev = dedupMap.get(mt.key);
+    if (!prev || (g.desc || '').length > (prev.g.desc || '').length) {
+     dedupMap.set(mt.key, { g, mt });
+    }
+   }
+   const cityPool = [...dedupMap.values()].filter(({ mt }) =>
+    mt.c === cityKey || mt.c === 'Todos' || (d.dia === 19 && mt.c === 'Hiroshima')
+   ).map(({ g, mt }) => {
+    const cityCoords = mt.coordsByCity && mt.coordsByCity[cityKey];
+    return { g, mt, lat: cityCoords ? cityCoords[0] : mt.lat, lng: cityCoords ? cityCoords[1] : mt.lng };
+   });
+
+   let refGeo = window.__userGeo ? { lat: window.__userGeo.lat, lng: window.__userGeo.lng, isGps: true } : null;
+   let refLabel = refGeo ? 'da sua localização (GPS)' : '';
+   if (!refGeo) {
+    const sc = nearStep && Array.isArray(nearStep.coords) && nearStep.coords.length === 2 ? nearStep.coords : null;
+    const stepHasNearbySpot = sc && cityPool.some(s => haversineKm(sc[0], sc[1], s.lat, s.lng) < 25);
+    if (stepHasNearbySpot) {
+     refGeo = { lat: sc[0], lng: sc[1], isGps: false };
+     const rawStepName = String(nearStep.mapNome || nearStep.a || '').split('(')[0].trim();
+     const shortStep = rawStepName.length > 34 ? rawStepName.slice(0, 32).trim() + '…' : rawStepName;
+     refLabel = 'de ' + (shortStep || 'etapa do dia');
+    } else {
+     refGeo = { lat: hotelAnchor.lat, lng: hotelAnchor.lng, isGps: false };
+     refLabel = 'do ' + hotelAnchor.label;
+    }
+   }
+
+   const pf = window.__mealPriceF || 0;
+   const allBasePool = refGeo.isGps
+    ? [...dedupMap.values()].map(({ g, mt }) => {
+       const cityCoords = mt.coordsByCity && mt.coordsByCity[cityKey];
+       return { g, mt, lat: cityCoords ? cityCoords[0] : mt.lat, lng: cityCoords ? cityCoords[1] : mt.lng };
+      })
+    : cityPool;
+
+   const scored = allBasePool.map(x => {
+    const dist = haversineKm(refGeo.lat, refGeo.lng, x.lat, x.lng);
+    const turnMatch = x.mt.t.includes(curTurn);
+    return { g: x.g, mt: x.mt, lat: x.lat, lng: x.lng, dist, turnMatch };
+   });
+
+   const countsByPrice = {
+    0: scored.length,
+    1: scored.filter(x => x.mt.p === 1).length,
+    2: scored.filter(x => x.mt.p === 2).length,
+    3: scored.filter(x => x.mt.p === 3).length
+   };
+
+   const filteredAll = scored
+    .filter(x => pf === 0 || x.mt.p === pf)
+    .sort((a, b) => (b.turnMatch - a.turnMatch) || (a.dist - b.dist));
+
+   const showAll = !!window.__mealsShowAll;
+   const items = showAll ? filteredAll : filteredAll.slice(0, 6);
+   const hiddenCount = Math.max(0, filteredAll.length - items.length);
+
+   const pLbl = p => p === 1 ? '¥ Barato' : p === 2 ? '¥¥ Médio' : '¥¥¥ Especial';
+   const calcBearing = (a1, o1, a2, o2) => {
+    const r = Math.PI / 180, y = Math.sin((o2 - o1) * r) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos((o2 - o1) * r);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+   };
+   const dLbl = (km, sp) => {
+    const walk = Math.max(1, Math.round(km * 12));
+    const brg = refGeo.isGps && sp ? Math.round(calcBearing(refGeo.lat, refGeo.lng, sp.lat, sp.lng)) : null;
+    const arr = brg !== null ? '<svg class="sm-brg-ico" data-bearing="' + brg + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>' : '';
+    if (km < 0.08) return arr + 'A poucos passos';
+    if (km < 1) return arr + '~' + Math.round(km * 1000) + 'm · ' + walk + ' min';
+    if (km < 2.5) return arr + '~' + km.toFixed(1).replace('.', ',') + ' km · ' + walk + ' min';
+    if (km < 25) return arr + '~' + km.toFixed(1).replace('.', ',') + ' km';
+    return sp?.mt?.area || 'Outra área';
+   };
+
+   const TURN_ICONS = {
+    manha: '<svg class="sm-turn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>',
+    almoco: '<svg class="sm-turn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+    jantar: '<svg class="sm-turn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+   };
+   const CLOCK_SVG = '<svg class="sm-meta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
+   const isManhaPlan = m => { const tn = norm(m.turno || ''); return tn.includes('cafe') || tn.includes('manha'); };
+   const isAlmocoPlan = m => { const tn = norm(m.turno || ''); return tn.includes('almoco') || (tn.includes('lanche') && !tn.includes('manha')) || tn.includes('sobremesa') || tn.includes('tarde') || tn.includes('matcha'); };
+   const turnPlans = mealsArr.filter(m => {
+    if (curTurn === 'manha') return isManhaPlan(m);
+    if (curTurn === 'almoco') return isAlmocoPlan(m);
+    const tn = norm(m.turno || '');
+    return tn.includes('jantar') || (!isManhaPlan(m) && !isAlmocoPlan(m));
+   });
+
+   const planHtml = turnPlans.length
+    ? turnPlans.map(tp => {
+       const ph = getMealPhoto(tp);
+       const isPicked = pickedName === tp.local;
+       const enhAttr = ph.enhance ? ' data-food-enhance="' + esc(ph.enhance) + '"' : '';
+       return '<article class="sm-plan-card' + (isPicked ? ' picked' : '') + '">'
+        + '<div class="sm-plan-hero">'
+        + '<img class="sm-hero-img" src="' + esc(ph.src) + '"' + enhAttr + ' alt="' + esc(tp.local) + '" loading="eager" decoding="async">'
+        + '<div class="sm-hero-scrim"></div>'
+        + '<div class="sm-hero-top">'
+        + '<span class="sm-plan-tag">Sugestão do roteiro · ' + esc(tp.turno) + '</span>'
+        + (isPicked ? '<span class="sm-picked-badge">' + svgIcon('check', 'ui-ico-sm') + '<span>Escolhido</span></span>' : '')
+        + '</div>'
+        + '<h4 class="sm-plan-title">' + esc(tp.local) + '</h4>'
+        + '</div>'
+        + '<div class="sm-plan-body">'
+        + (tp.detalhe ? '<p class="sm-plan-desc">' + esc(tp.detalhe) + '</p>' : '')
+        + ((tp.horario || tp.pagamento)
+           ? '<div class="sm-plan-meta">'
+             + (tp.horario ? '<span class="sm-meta-pill">' + CLOCK_SVG + '<span>' + esc(tp.horario) + '</span></span>' : '')
+             + (tp.pagamento ? '<span class="sm-meta-pill">' + svgIcon('card', 'sm-meta-ico') + '<span>' + esc(tp.pagamento) + '</span></span>' : '')
+             + '</div>'
+           : '')
+        + '<div class="sm-actions">'
+        + '<button type="button" class="sm-pick-btn' + (isPicked ? ' picked' : '') + '" data-sm-pick="' + esc(tp.local) + '">' + (isPicked ? svgIcon('check', 'ui-ico-sm') + '<span>Escolhido no roteiro</span>' : '<span>Escolher para este turno</span>') + '</button>'
+        + (tp.url ? '<a class="sm-map-btn" href="' + esc(tp.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + '<span>Maps</span></a>' : '')
+        + '</div>'
+        + '</div>'
+        + '</article>';
+      }).join('')
+    : (nearStep ? '<div class="sm-ctx-strip">' + svgIcon('mapPin', 'ui-ico-sm') + '<span>Perto da etapa (' + esc(nearStep.h) + '): ' + esc(nearStep.mapNome || nearStep.a.split('(')[0].trim()) + ' · ' + esc(cityKey) + '</span></div>' : '');
+
+   box.innerHTML = '<div class="sm-turn-bar" role="tablist" aria-label="Turno da refeição">'
+    + [['manha', 'Manhã'], ['almoco', 'Almoço'], ['jantar', 'Jantar']].map(([k, l]) => {
+       const hasPick = !!E.mealPick[d.dia + '-' + k];
+       return '<button type="button" role="tab" aria-selected="' + (curTurn === k ? 'true' : 'false') + '" class="sm-turn-btn' + (curTurn === k ? ' active' : '') + '" data-sm-turn="' + k + '">'
+        + TURN_ICONS[k]
+        + '<span>' + l + '</span>'
+        + (hasPick ? '<span class="sm-turn-dot" aria-label="Refeição escolhida"></span>' : '')
+        + '</button>';
+      }).join('')
     + '</div>'
     + planHtml
-    + '<div class="sm-head"><span class="sm-head-lbl">Outras opções · ' + esc(d.base) + (refGeo.isGps ? ' (GPS)' : '') + '</span><button type="button" class="sm-gps-btn" id="btn-sm-gps">' + svgIcon('pin', 'ui-ico-sm') + '<span>' + (refGeo.isGps ? 'GPS ativo' : 'Perto de mim') + '</span></button></div>'
-    + '<div class="sm-chips">'
-    + [0, 1, 2, 3].map(v => '<button type="button" class="sm-chip ' + (pf === v ? 'active' : '') + '" data-sm-p="' + v + '">' + (v === 0 ? 'Todos' : pLbl(v)) + '</button>').join('')
-    + '</div><div class="sm-list">'
-    + (items.length ? items.map((x, idx) => {
-     const isPicked = pickedName === x.g.nome;
-     const slug = getFoodSlug(x.g.nome + ' ' + x.g.desc);
-     const initThumb = window.__foodPhotoCache[slug] || getCityFallbackBg(d.base);
-     return '<div class="sm-card ' + (isPicked ? 'picked' : '') + '"><div class="sm-card-vis"><img class="sm-thumb" data-food-slug="' + slug + '" src="' + initThumb + '" alt="" loading="lazy" decoding="async"><div class="sm-card-main"><div class="sm-top"><span class="sm-name">' + esc(x.g.nome) + '</span></div><div class="sm-badges"><span class="sm-pill p' + x.mt.p + '">' + pLbl(x.mt.p) + '</span><span class="sm-pill ' + (x.dist < 3 ? 'near' : '') + '">' + dLbl(x.dist, x.mt) + '</span></div><div class="sm-desc">' + esc(x.g.desc) + '</div><div class="sm-actions"><button type="button" class="sm-pick-btn ' + (isPicked ? 'picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? '✓ Escolhido' : 'Escolher') + '</button><a class="ext-link-btn" style="margin:0" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Maps</a></div></div></div></div>';
-    }).join('') : '<div class="sm-desc">Nenhuma opção nessa faixa de preço nesta cidade.</div>')
-    + '</div>';
-   box.querySelectorAll('img[data-food-slug]').forEach(im => {
-    const sl = im.dataset.foodSlug;
-    if (window.__foodPhotoCache[sl]) { im.src = window.__foodPhotoCache[sl]; return; }
-    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + sl)
-     .then(r => r.ok ? r.json() : null)
-     .then(j => {
-      const u = j?.thumbnail?.source || j?.originalimage?.source;
-      if (u) {
-       window.__foodPhotoCache[sl] = u;
-       const p = new Image(); p.referrerPolicy = 'no-referrer';
-       p.onload = () => { im.src = u; }; p.src = u;
-      }
-     }).catch(() => {});
+    + '<div class="sm-head">'
+    + '<div class="sm-head-copy"><span class="sm-head-lbl">Outras opções · ' + esc(refGeo.isGps ? 'Por perto (GPS)' : cityKey) + '</span><small class="sm-head-sub">Perto ' + esc(refLabel) + '</small></div>'
+    + '<button type="button" class="sm-gps-btn' + (refGeo.isGps ? ' active' : '') + '" id="btn-sm-gps">' + svgIcon('compass', 'ui-ico-sm') + '<span>' + (refGeo.isGps ? 'GPS ativo' : 'Perto de mim') + '</span></button>'
+    + '</div>'
+    + '<div class="sm-chips" role="tablist" aria-label="Filtro por faixa de preço">'
+    + [0, 1, 2, 3].map(v => '<button type="button" role="tab" aria-selected="' + (pf === v ? 'true' : 'false') + '" class="sm-chip' + (pf === v ? ' active' : '') + '" data-sm-p="' + v + '">' + (v === 0 ? ('Todos · ' + countsByPrice[0]) : pLbl(v)) + '</button>').join('')
+    + '</div>'
+    + '<div class="sm-list">'
+    + (items.length ? items.map(x => {
+       const isPicked = pickedName === x.g.nome;
+       const localSrc = './assets/food/' + x.mt.img + '.webp';
+       const enhAttr = x.mt.enhance ? ' data-food-enhance="' + esc(x.mt.enhance) + '"' : '';
+       const isNear = x.dist < 1.5;
+       return '<article class="sm-card' + (isPicked ? ' picked' : '') + '">'
+        + '<div class="sm-card-media">'
+        + '<img class="sm-hero-img" src="' + localSrc + '"' + enhAttr + ' alt="' + esc(x.mt.cat || x.g.nome) + '" loading="lazy" decoding="async">'
+        + '<div class="sm-hero-scrim"></div>'
+        + '<div class="sm-hero-top">'
+        + '<span class="sm-cat-badge">' + esc(x.mt.cat || 'Local') + '</span>'
+        + (isPicked ? '<span class="sm-picked-badge">' + svgIcon('check', 'ui-ico-sm') + '<span>Escolhido</span></span>' : '')
+        + '</div>'
+        + '<div class="sm-hero-bot">'
+        + '<span class="sm-price-badge p' + x.mt.p + '"><i class="sm-price-dot"></i><span>' + pLbl(x.mt.p) + '</span></span>'
+        + '<span class="sm-dist-badge' + (isNear ? ' near' : '') + '">' + dLbl(x.dist, x) + '</span>'
+        + '</div>'
+        + '</div>'
+        + '<div class="sm-card-body">'
+        + '<div class="sm-card-head"><h4 class="sm-name">' + esc(x.g.nome) + '</h4>' + (x.mt.area ? '<span class="sm-area">' + svgIcon('mapPin', 'sm-area-ico') + '<span>' + esc(x.mt.area) + '</span></span>' : '') + '</div>'
+        + '<p class="sm-desc">' + esc(x.g.desc) + '</p>'
+        + '<div class="sm-actions">'
+        + '<button type="button" class="sm-pick-btn' + (isPicked ? ' picked' : '') + '" data-sm-pick="' + esc(x.g.nome) + '">' + (isPicked ? svgIcon('check', 'ui-ico-sm') + '<span>Escolhido</span>' : '<span>Escolher</span>') + '</button>'
+        + '<a class="sm-map-btn" href="' + esc(x.g.url) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + '<span>Maps</span></a>'
+        + '</div>'
+        + '</div>'
+        + '</article>';
+      }).join('') : '<div class="sm-empty">Nenhuma opção nessa faixa de preço em ' + esc(cityKey) + '.</div>')
+    + '</div>'
+    + (hiddenCount > 0
+       ? '<button type="button" class="sm-more-btn" id="btn-sm-more">Ver mais opções (+' + hiddenCount + ')</button>'
+       : (showAll && filteredAll.length > 6 ? '<button type="button" class="sm-more-btn" id="btn-sm-more">Mostrar apenas as 6 principais</button>' : ''));
+
+   if (location.protocol === 'https:' && navigator.onLine !== false) {
+    box.querySelectorAll('img[data-food-enhance]').forEach(im => {
+     const k = im.dataset.foodEnhance;
+     const url = REMOTE_FOOD_ENHANCE[k];
+     if (!url) return;
+     const p = new Image();
+     p.referrerPolicy = 'no-referrer';
+     p.onload = () => { if (p.naturalWidth >= 200 && im.isConnected) im.src = url; };
+     p.src = url;
+    });
+   }
+   box.querySelectorAll('[data-sm-turn]').forEach(b => {
+    b.onclick = () => { window.__mealTurn = b.dataset.smTurn; paintSmartMeals(); };
    });
-   box.querySelectorAll('[data-sm-turn]').forEach(b => { b.onclick = () => { window.__mealTurn = b.dataset.smTurn; paintSmartMeals(); }; });
-   box.querySelectorAll('[data-sm-pick]').forEach(b => { b.onclick = () => { const nm = b.dataset.smPick; E.mealPick[pickKey] = (E.mealPick[pickKey] === nm ? '' : nm); save(); paintSmartMeals(); showToast(E.mealPick[pickKey] ? ('Escolhido: ' + nm) : 'Escolha removida'); }; });
-   box.querySelectorAll('[data-sm-p]').forEach(b => { b.onclick = () => { window.__mealPriceF = Number(b.dataset.smP); paintSmartMeals(); }; });
+   box.querySelectorAll('[data-sm-pick]').forEach(b => {
+    b.onclick = () => {
+     const nm = b.dataset.smPick;
+     E.mealPick[pickKey] = (E.mealPick[pickKey] === nm ? '' : nm);
+     save();
+     paintSmartMeals();
+     showToast(E.mealPick[pickKey] ? ('Escolhido: ' + nm) : 'Escolha removida');
+    };
+   });
+   box.querySelectorAll('[data-sm-p]').forEach(b => {
+    b.onclick = () => { window.__mealPriceF = Number(b.dataset.smP); window.__mealsShowAll = false; paintSmartMeals(); };
+   });
+   const mb = $('btn-sm-more');
+   if (mb) mb.onclick = () => { window.__mealsShowAll = !window.__mealsShowAll; paintSmartMeals(); };
    const gb = $('btn-sm-gps');
    if (gb) gb.onclick = () => {
+    if (window.__userGeo) {
+     window.__userGeo = null;
+     paintSmartMeals();
+     showToast('Ordenação voltou para a etapa do roteiro');
+     return;
+    }
     if (!navigator.geolocation) { showToast('GPS não disponível neste navegador'); return; }
     gb.textContent = 'Buscando GPS…';
     navigator.geolocation.getCurrentPosition(pos => {
-     window.__userGeo = {lat: pos.coords.latitude, lng: pos.coords.longitude, isGps: true};
+     window.__userGeo = { lat: pos.coords.latitude, lng: pos.coords.longitude, isGps: true };
      paintSmartMeals();
      showToast('Restaurantes ordenados pela sua localização!');
-    }, () => { gb.innerHTML = svgIcon('pin', 'ui-ico-sm') + '<span>Perto de mim</span>'; showToast('Permita o GPS para ordenar por distância real'); }, {timeout: 7000});
+    }, () => {
+     gb.innerHTML = svgIcon('compass', 'ui-ico-sm') + '<span>Perto de mim</span>';
+     showToast('Permita o GPS para ordenar por distância real');
+    }, { timeout: 7000 });
    };
   };
   paintSmartMeals();
@@ -10751,12 +12785,72 @@ function rtMin(txt, turno) {
 
 function formatStepByStep(txt) {
  const raw = String(txt || '').trim();
- if (!raw) return '<p>Siga a orientação desta etapa.</p>';
- const parts = raw
-  .split(/(?<=[.!?])\s+|\s*;\s+/)
-  .map(s => s.trim().replace(/^\d+[.)]\s*/, ''))
-  .filter(s => s.length > 2);
- if (parts.length <= 1) return '<p>' + esc(raw) + '</p>';
+ if (!raw) return '<ol class="step-by-step"><li>Siga a orientação desta etapa.</li></ol>';
+ const ABBREV_RE = /(?:^|[\s(\/])(?:ref|est|aprox|min|máx|max|mín|ex|obs|etc|sr|sra|dr|av|jr|st|mt|vs|n|tel|cap|pág|pag|vol|seg|ter|qua|qui|sex|sáb|sab|dom|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\.$/i;
+ const SEQ_VERB_RE = /^(?:caminhe|pegue|siga|suba|desça|desca|volte|retorne|almoce|jante|entre|saia|passe|troque|ative|embarque|deixe|aproveite|visite|compre|faça|faca|envie|confirme|finalize|explore|tome|retire|despache)\b/i;
+
+ const out = [];
+ let cur = '';
+ let depth = 0;
+ for (let i = 0; i < raw.length; i++) {
+  const ch = raw[i];
+  if (ch === '(' || ch === '[') depth++;
+  else if ((ch === ')' || ch === ']') && depth > 0) depth--;
+
+  if (depth === 0 && ch === ';' && i + 1 < raw.length && /\s/.test(raw[i + 1])) {
+   if (cur.trim()) out.push(cur.trim());
+   cur = '';
+   while (i + 1 < raw.length && /\s/.test(raw[i + 1])) i++;
+   continue;
+  }
+  cur += ch;
+  if (depth === 0 && (ch === '.' || ch === '!' || ch === '?') && i + 1 < raw.length && /\s/.test(raw[i + 1])) {
+   if (ch === '.' && (ABBREV_RE.test(cur) || /\b[A-Z]\.$/.test(cur))) continue;
+   let j = i + 1;
+   while (j < raw.length && /\s/.test(raw[j])) j++;
+   if (ch === '.' && /^[a-zà-ú]/.test(raw[j] || '')) continue;
+   if (cur.trim()) out.push(cur.trim());
+   cur = '';
+   i = j - 1;
+  }
+ }
+ if (cur.trim()) out.push(cur.trim());
+
+ let finalParts = out;
+ if (finalParts.length === 1) {
+  const one = finalParts[0];
+  const pieces = [];
+  let buf = '';
+  let d = 0;
+  for (let i = 0; i < one.length; i++) {
+   const ch = one[i];
+   if (ch === '(' || ch === '[') d++;
+   else if ((ch === ')' || ch === ']') && d > 0) d--;
+   if (d === 0 && one.slice(i, i + 3) === ' e ' && buf.trim().length >= 28 && !/\b(?:ou|—\s*ou)\b[^.!?]*$/i.test(buf)) {
+    const rest = one.slice(i + 3).trim();
+    if (rest.length >= 22 && SEQ_VERB_RE.test(rest)) {
+     pieces.push(buf.trim());
+     buf = '';
+     i += 2;
+     continue;
+    }
+   }
+   buf += ch;
+  }
+  if (buf.trim()) pieces.push(buf.trim());
+  if (pieces.length > 1) finalParts = pieces;
+ }
+
+ const parts = finalParts
+  .map(p => p.replace(/^\d+[.)]\s*/, '').replace(/(:\s*)1\)\s*/, '$1').trim())
+  .filter(p => p.length > 2)
+  .map(p => {
+   let t = /^[a-zà-ú]/.test(p) ? p[0].toUpperCase() + p.slice(1) : p;
+   if (!/[.!?]$/.test(t) && !/[.!?][)"'”]$/.test(t)) t += '.';
+   return t;
+  });
+
+ if (!parts.length) return '<ol class="step-by-step"><li>' + esc(raw) + '</li></ol>';
  return '<ol class="step-by-step">' + parts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
 }
 function rtTimeline(d) {
@@ -10794,13 +12888,24 @@ function rtDayPanel(d) {
  const lm = getTransitLineMeta(d.transporte + ' ' + (sb.trem || ''));
  const dayRes = (d.reservas || []).map((r, i) => {
   const st = getResStatus(`${d.dia}-${i}`, r);
-  return `<span class="hanko-stamp ${st === 'confirmado' ? 'ok' : st === 'validar' ? 'warn' : st === 'na' ? 'muted' : ''}">${esc(r.item.split('(')[0].trim())} · ${RES_STATUS_META[st].label}</span>`;
+  const stCls = st === 'confirmado' ? 'ok' : st === 'validar' ? 'warn' : st === 'na' ? 'muted' : 'pend';
+  return `<button type="button" class="rt-res-pill ${stCls}" data-open-dados="reservas">
+   <span class="rt-res-left">${svgIcon('ticket', 'ui-ico-sm')}<span>${esc(r.item.split('(')[0].trim())}</span></span>
+   <span class="rt-res-st">${esc(RES_STATUS_META[st].label)}</span>
+  </button>`;
  }).join('');
  const isFujiDay = d.dia === 6 || d.dia === 9;
  const wxFuji = (E.wx || {})[d.dia];
  const cloudVal = Number.isFinite(wxFuji?.cloud) ? wxFuji.cloud : (wxFuji ? (wxFuji.code <= 1 ? 15 : wxFuji.code <= 3 ? 45 : 85) : null);
+ const fujiStatus = cloudVal === null ? '' : (cloudVal <= 30 ? 'Alta' : (cloudVal >= 65 ? 'Baixa (nublado)' : 'Parcial'));
  const fujiHtml = (isFujiDay && cloudVal !== null)
-  ? `<div class="fuji-vis-strip ${cloudVal <= 30 ? 'good' : (cloudVal >= 65 ? 'bad' : '')}"><span><b>Visibilidade Monte Fuji (ref. nuvens):</b> ${cloudVal <= 30 ? 'Alta' : (cloudVal >= 65 ? 'Baixa (nublado)' : 'Parcial')}</span><span class="mono">${cloudVal}% nuvens</span></div>`
+  ? `<div class="fuji-vis-strip ${cloudVal <= 30 ? 'good' : (cloudVal >= 65 ? 'bad' : 'mid')}">
+      <div class="fuji-vis-left">
+       <span class="fuji-vis-ico">${svgIcon('sun', 'ui-ico-sm')}</span>
+       <span class="fuji-vis-copy"><b>Visibilidade Monte Fuji</b><small>Ref. nuvens · ${fujiStatus}</small></span>
+      </div>
+      <span class="fuji-vis-pct mono">${cloudVal}% nuvens</span>
+     </div>`
   : '';
 
  const transpBody = `<div class="rt-line" style="margin:0;border:none;padding:0;background:transparent">
@@ -10849,10 +12954,9 @@ function rtDayPanel(d) {
     ${riskBadgeHTML(d.risco)}
     <span class="dc-tag mono">${yenOnly(sumDiaTotal(d))} (est.)</span>
     <span class="dc-tag mono rt-steps-chip">~${Math.round(est[0] / 1000)}k passos</span>
-    ${d.koyo ? `<span class="dc-tag koyo-tag">${svgIcon('leaf', 'ui-ico-sm')} Koyo</span>` : ''}
    </div>
-   ${d.koyo ? `<p class="rt-koyo">${esc(d.koyo)}</p>` : ''}
-   ${dayRes ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${dayRes}</div>` : ''}
+   ${d.koyo ? `<div class="rt-day-koyo">${svgIcon('leaf', 'ui-ico-sm')}<span>${esc(d.koyo)}</span></div>` : ''}
+   ${dayRes ? `<div class="rt-res-list">${dayRes}</div>` : ''}
   </div>
  </div>
  <div class="hoje-acc-stack ed-drawer-stack" style="margin:0 0 12px">
@@ -11371,7 +13475,7 @@ const CK_META = {
  'Reservas': {c: '#E0443B', i: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>'}
 };
 const CK_ORD = Object.keys(CK_META);
-const CK_SVG = (p, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const CK_SVG = (p, c) => `<svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 function getAllCK() { return [...CHECKLIST, ...(Array.isArray(E.customCk) ? E.customCk : [])]; }
 function getFilteredCK() {
  const all = getAllCK();
@@ -11438,7 +13542,7 @@ function renderCK() {
    const mt = CK_META[cat] || CK_META.Documentos;
    const catItems = all.filter(c => c.cat === cat);
    const catDone = catItems.filter(c => E.ck[c.item]).length;
-   return `<button type="button" class="ed-row" data-ck-pick-cat="${esc(cat)}"><span class="ed-ico-tile">${CK_SVG(mt.i, mt.c)}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(cat)}</span><span class="ed-row-sub">${esc(catSub[cat] || 'Itens essenciais')}</span></span><span class="ed-row-chev"><span class="mono">${catDone}/${catItems.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`;
+   return `<button type="button" class="ed-row" data-ck-pick-cat="${esc(cat)}"><span class="ed-ico-tile">${CK_SVG(mt.i)}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(cat)}</span><span class="ed-row-sub">${esc(catSub[cat] || 'Itens essenciais')}</span></span><span class="ed-row-chev"><span class="mono">${catDone}/${catItems.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`;
   }).join('');
   html += `<div class="ed-sec-row"><h4 class="ed-sec-title">Categorias</h4></div><div class="ed-group">${catsHtml}</div>`;
  } else {
@@ -11862,8 +13966,7 @@ function renderDados() {
   ['emerg', 'Emergência', 'alert', '#F87171'],
   ['backup', 'Backup & CSV', 'box', '#67D8FF']
  ];
- const calSvg = '<svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
- const nav = `<div class="dados-tabs" role="tablist" aria-label="Seções de Dados da Viagem">${tabs.map(([id, lbl, ico, col]) => `<button type="button" role="tab" aria-selected="${tab === id}" tabindex="${tab === id ? '0' : '-1'}" class="dados-tab" style="--dt-c:${col}" data-dados-tab="${id}">${svgIcon(ico, 'ui-ico-sm')}<span>${lbl}</span></button>`).join('')}<button type="button" class="dados-tab dados-tab-ics" id="btn-export-ics-top" title="Exportar viagem e prazos para a Agenda (.ics)">${calSvg}<span>Agenda (.ics)</span></button></div>`;
+ const nav = `<div class="dados-tabs" role="tablist" aria-label="Seções de Dados da Viagem">${tabs.map(([id, lbl, ico, col]) => `<button type="button" role="tab" aria-selected="${tab === id}" tabindex="${tab === id ? '0' : '-1'}" class="dados-tab" style="--dt-c:${col}" data-dados-tab="${id}"><span class="dados-tab-ico">${svgIcon(ico, 'ui-ico-sm')}</span><span>${lbl}</span></button>`).join('')}<button type="button" class="dados-tab dados-tab-ics" id="btn-export-ics-top" title="Exportar viagem e prazos para a Agenda (.ics)"><span class="dados-tab-ico">${svgIcon('calendar', 'ui-ico-sm')}</span><span>Agenda (.ics)</span></button></div>`;
  let body = '';
  if (tab === 'reservas') {
   const m = computeSmartMetrics();
@@ -11883,17 +13986,27 @@ function renderDados() {
    <div class="drow"><div class="dl">Shinkansen (EX Hayatoku 21)</div><div class="dv">21+ dias antes</div></div>`;
   const linksBody = GUIAS.links.map(lk => `<div class="card"><h4>${esc(lk.nome)}</h4><p style="margin-top:4px">${esc(lk.desc)}</p><a class="ext-link-btn" style="margin-top:8px" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">Abrir site oficial</a></div>`).join('');
 
-  body = `<div class="card"><div class="res-prog-top"><h4>Progresso · <span class="mono">${resDone}/${resTot}</span></h4><span class="label mono">${resPct}%</span></div><div class="ck-prog-wrap"><div class="ck-prog-fill" style="width:${resPct}%"></div></div></div>
-   <div class="res-legend">
-    <div><b>Confirmado:</b> emitido/salvo</div><div><b>A reservar:</b> pendente no prazo</div>
-    <div><b>A validar:</b> clima/janela/regra</div><div><b>Não aplicável:</b> dispensado</div>
+  body = `<div class="ed-group dm-prog-card">
+    <div class="dm-prog-head">
+     <div class="res-prog-top">
+      <div><h4 class="dm-prog-title">Progresso de reservas</h4><span class="dm-prog-frac mono">${resDone}/${resTot} concluídas</span></div>
+      <span class="dm-prog-pct mono">${resPct}%</span>
+     </div>
+     <div class="ck-prog-wrap"><div class="ck-prog-fill" style="width:${resPct}%"></div></div>
+    </div>
+    <div class="dm-res-legend">
+     <div class="dm-leg-it"><i class="dm-leg-dot ok" aria-hidden="true"></i><span><b>Confirmado:</b> emitido/salvo</span></div>
+     <div class="dm-leg-it"><i class="dm-leg-dot pend" aria-hidden="true"></i><span><b>A reservar:</b> pendente no prazo</span></div>
+     <div class="dm-leg-it"><i class="dm-leg-dot warn" aria-hidden="true"></i><span><b>A validar:</b> clima/janela/regra</span></div>
+     <div class="dm-leg-it"><i class="dm-leg-dot muted" aria-hidden="true"></i><span><b>Não aplicável:</b> dispensado</span></div>
+    </div>
    </div>
-   <div class="hoje-acc-stack">
-    ${maAcc('ticket', 'var(--accent)', 'Ação Antecipada', `${preTrip.filter(x => !x.concluida).length} em aberto`, preTrip.map(renderResCard).join(''), false)}
-    ${maAcc('train', '#67D8FF', 'Durante a Viagem', `${inTrip.filter(x => !x.concluida).length} em aberto`, inTrip.map(renderResCard).join(''), false)}
-    ${maAcc('doc', 'var(--ok)', 'Cofre de Vouchers &amp; QR Codes (Offline)', 'Offline', vaultBody, false)}
-    ${maAcc('alert', 'var(--warn)', 'Janela Geral Pré-Viagem', 'Prazos', janelaBody, false)}
-    ${maAcc('arrowRight', 'var(--info-ink)', 'Links Oficiais', `${GUIAS.links.length} sites`, linksBody, false)}
+   <div class="hoje-acc-stack ed-drawer-stack">
+    ${maAcc('ticket', 'var(--accent)', 'Ação Antecipada', `${preTrip.filter(x => !x.concluida).length} em aberto`, preTrip.map(renderResCard).join(''), false, '', 'Voos, hotéis, parques e passes')}
+    ${maAcc('train', '#67D8FF', 'Durante a Viagem', `${inTrip.filter(x => !x.concluida).length} em aberto`, inTrip.map(renderResCard).join(''), false, '', 'Takkyubin, check-in e passes locais')}
+    ${maAcc('doc', 'var(--ok)', 'Cofre de Vouchers &amp; QR Codes', 'Offline', vaultBody, false, '', 'Prints salvos offline no aparelho')}
+    ${maAcc('alert', 'var(--warn)', 'Janela Geral Pré-Viagem', 'Prazos', janelaBody, false, '', 'Datas-chave para reservar sem erro')}
+    ${maAcc('externalLink', 'var(--info-ink)', 'Links Oficiais', `${GUIAS.links.length} sites`, linksBody, false, '', 'Parques, trens, vistos e compras')}
    </div>`;
  } else if (tab === 'orcamento') {
   const sums = DIAS.reduce((a, x) => { a.hotel += x.hotelYen; a.food += x.food; a.transp += x.transp; a.ing += x.ingressos; a.comp += x.compras; return a; }, {hotel: 0, food: 0, transp: 0, ing: 0, comp: 0});
@@ -11920,11 +14033,11 @@ function renderDados() {
   const voosBody = `<div class="drow"><div class="dl">Ida</div><div class="dv">Saída de Sorocaba sex 22/10/2027 à noite → GRU → Japão 24/10/2027 (Dia 1).</div></div>
    <div class="drow"><div class="dl">Estadia</div><div class="dv">21 dias (24/10 a 13/11/2027), entrando por Tóquio e saindo por KIX.</div></div>
    <div class="drow"><div class="dl">Volta</div><div class="dv">Embarque KIX 13/11/2027 → chegada Brasil 14/11/2027.</div></div>`;
-  body = `<div class="hoje-acc-stack">
-   ${maAcc('cash', 'var(--ok)', `Alocação Terrestre (Plan. ${yenOnly(sumDias)} · Teto R$ 20.000)`, 'hotel ÷ 2', alocBody, false)}
-   ${maAcc('bolt', 'var(--warn)', 'Estratégia de Saque (ATM) &amp; Zeragem Suica', 'Menos taxa', atmBody, false)}
-   ${maAcc('train', '#67D8FF', 'Logística Ida e Volta (Sorocaba ↔ Japão)', '22/10–14/11', voosBody, false)}
-   ${maAcc('alert', 'var(--accent)', 'Pontos de Atenção no Orçamento', 'Taxas', atenBody, false)}
+  body = `<div class="hoje-acc-stack ed-drawer-stack">
+   ${maAcc('cash', 'var(--ok)', 'Alocação Terrestre', 'hotel ÷ 2', alocBody, false, '', `Plan. ${yenOnly(sumDias)} · Teto R$ 20.000`)}
+   ${maAcc('bolt', 'var(--warn)', 'Saque (ATM) &amp; Zeragem Suica', 'ATM', atmBody, false, '', 'Estratégia com menos taxas')}
+   ${maAcc('train', '#67D8FF', 'Logística Ida e Volta', 'Voos', voosBody, false, '', 'Sorocaba ↔ Japão (22/10–14/11)')}
+   ${maAcc('alert', 'var(--accent)', 'Pontos de Atenção', 'Taxas', atenBody, false, '', 'Taxas 2027 (Shukuhaku-zei) e extras')}
   </div>`;
  } else if (tab === 'hoteis') {
   const bagsBody = `<div class="drow"><div class="dl">Ida (BR → JP)</div><div class="dv">${esc(MALAS_BIG_TALL.setupIda)}</div></div>
@@ -11951,12 +14064,12 @@ function renderDados() {
 
   const takkyubinBody = BAGAGEM_ESTRATEGIA.map(b => `<div class="card"><h4>${esc(b.etapa)}</h4><p style="margin-top:4px">${esc(b.detalhe)}</p></div>`).join('');
 
-  body = `<div class="hoje-acc-stack">
-   ${maAcc('hotel', 'var(--info-ink)', 'Hotéis Base Selecionados', `${HOTEIS.length} bases · 20n`, baseHotelsBody, false)}
-   ${maAcc('cash', 'var(--ok)', 'Alternativas Econômicas (Akasaka, Ginza, Quioto, Osaka)', `${HOTEIS_ALT.length} opções`, altHotelsBody, false)}
-   ${maAcc('bag', 'var(--ok)', 'Cartões Takkyubin Washi (D8 e D15)', `${TAKKYUBIN_CARDS.length} envios`, renderTakkyubinCardsHtml(), false)}
-   ${maAcc('bag', 'var(--warn)', 'Planejador de Malas &amp; Big &amp; Tall (3L–5L / 29–30 cm)', 'Ida / Volta', bagsBody, false)}
-   ${maAcc('train', '#67D8FF', 'Estratégia de Bagagem &amp; Takkyubin', `${BAGAGEM_ESTRATEGIA.length} etapas`, takkyubinBody, false)}
+  body = `<div class="hoje-acc-stack ed-drawer-stack">
+   ${maAcc('hotel', 'var(--info-ink)', 'Hotéis Base Selecionados', `${HOTEIS.length} bases · 20n`, baseHotelsBody, false, '', 'Tóquio, Quioto e Osaka')}
+   ${maAcc('cash', 'var(--ok)', 'Alternativas Econômicas', `${HOTEIS_ALT.length} opções`, altHotelsBody, false, '', 'Akasaka, Ginza, Quioto e Osaka')}
+   ${maAcc('bag', 'var(--ok)', 'Cartões Takkyubin Washi', `${TAKKYUBIN_CARDS.length} envios`, renderTakkyubinCardsHtml(), false, '', 'Envio de malas nos dias D8 e D15')}
+   ${maAcc('bag', 'var(--warn)', 'Planejador de Malas &amp; Big &amp; Tall', 'Ida / Volta', bagsBody, false, '', 'Setup ida/volta e lojas 3L–5L')}
+   ${maAcc('train', '#67D8FF', 'Estratégia de Bagagem', `${BAGAGEM_ESTRATEGIA.length} etapas`, takkyubinBody, false, '', 'Resumo passo a passo por fase')}
   </div>`;
  } else if (tab === 'emerg') {
   const telOf = t => String(t).replace(/[^+\d]/g, '');
@@ -12368,6 +14481,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (chip) { E.cityF = chip.dataset.city; renderRoteiro(); }
  });
  $('roteiro-body').addEventListener('click', e => {
+  const openDadosBtn = e.target.closest('[data-open-dados]');
+  if (openDadosBtn) { openDados(openDadosBtn.dataset.openDados || 'reservas'); return; }
   const openMapBtn = e.target.closest('[data-rt-open-map]');
   if (openMapBtn) {
    const dn = Number(openMapBtn.dataset.rtOpenMap);
