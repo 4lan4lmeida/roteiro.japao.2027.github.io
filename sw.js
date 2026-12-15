@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v55';
+const CACHE_VERSION = 'japao2027-v56';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const MEDIA_CACHE = 'japao2027-media-v1';
@@ -11,7 +11,13 @@ const APP_SHELL = [
   './manifest.json',
   './icon.svg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/hero-tokyo.jpg',
+  './assets/hero-kyoto.jpg',
+  './assets/hero-osaka.jpg',
+  './assets/hero-gastos.jpg',
+  './assets/hero-checklist.jpg',
+  './assets/hero-uteis.jpg'
 ];
 
 const DAY_IMAGE_ASSETS = [
@@ -143,8 +149,27 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Same-origin navigations & app shell: Cache-first with background refresh (100% offline-ready)
+  // 2. Same-origin navigations & app shell: network-first for HTML, cache-first for static assets
   if (url.origin === self.location.origin) {
+    const isHtmlNav = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+    if (isHtmlNav) {
+      event.respondWith(
+        fetch(req, { cache: 'no-cache' })
+          .then(res => {
+            if (res && res.ok) {
+              const copy1 = res.clone();
+              const copy2 = res.clone();
+              caches.open(STATIC_CACHE).then(cache => {
+                cache.put('./index.html', copy1).catch(() => {});
+                cache.put('./', copy2).catch(() => {});
+              }).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => caches.match(req, { ignoreSearch: true }).then(c => c || caches.match('./index.html') || caches.match('./')))
+      );
+      return;
+    }
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then(cached => {
         const net = fetch(req)
