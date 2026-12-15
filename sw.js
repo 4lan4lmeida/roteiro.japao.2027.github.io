@@ -1,7 +1,8 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v54';
+const CACHE_VERSION = 'japao2027-v55';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+const MEDIA_CACHE = 'japao2027-media-v1';
 
 const APP_SHELL = [
   './',
@@ -11,6 +12,60 @@ const APP_SHELL = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png'
+];
+
+const DAY_IMAGE_ASSETS = [
+  './images/01-Toquio/D01_Toquio_Chegada-Ginza-leve_ACERVO.webp',
+  './images/01-Toquio/D01_Toquio_Access-Express-Higashi-Ginza_ACERVO.webp',
+  './images/01-Toquio/D01_Toquio_Beco-gastronomico-em-Ginza_ACERVO.webp',
+  './images/01-Toquio/D02_Toquio_Shibuya-Harajuku-Pokemon_ACERVO.webp',
+  './images/01-Toquio/D02_Toquio_Santuario-Meiji-Jingu_ACERVO.webp',
+  './images/01-Toquio/D02_Toquio_Harajuku-Takeshita-Street_ACERVO.webp',
+  './images/01-Toquio/D03_Toquio_Tokyo-Disneyland_ACERVO.webp',
+  './images/01-Toquio/D03_Toquio_Parada-eletrica-noturna_ACERVO.webp',
+  './images/01-Toquio/D04_Toquio_Asakusa-Akihabara_ACERVO.webp',
+  './images/01-Toquio/D04_Toquio_Akihabara-Electric-Town_ACERVO.webp',
+  './images/01-Toquio/D04_Toquio_Tonkotsu-Ramen-artesanal_ACERVO.webp',
+  './images/01-Toquio/D05_Toquio_Tokyo-DisneySea_ACERVO.webp',
+  './images/01-Toquio/D05_Toquio_Show-noturno-nas-aguas_ACERVO.webp',
+  './images/01-Toquio/D06_Toquio_Hakone-Bloco-Clima_ACERVO.webp',
+  './images/01-Toquio/D06_Toquio_Teleferico-sobre-Owakudani_ACERVO.webp',
+  './images/01-Toquio/D07_Toquio_Kamakura-Bloco-Clima_ACERVO.webp',
+  './images/01-Toquio/D07_Toquio_Trem-Enoden-na-costa-de-Shonan_ACERVO.webp',
+  './images/01-Toquio/D08_Toquio_Respiro-Shinjuku-Takkyubin_ACERVO.webp',
+  './images/01-Toquio/D08_Toquio_Jardim-Shinjuku-Gyoen_ACERVO.webp',
+  './images/01-Toquio/D09_Toquio_Kawaguchiko-Chureito-Pagoda_ACERVO.webp',
+  './images/01-Toquio/D09_Toquio_Margem-do-Lago-Kawaguchiko_ACERVO.webp',
+  './images/02-Quioto/D10_Quioto_Shinkansen-Quioto-teamLab-Gion_ACERVO.webp',
+  './images/02-Quioto/D10_Quioto_Tokaido-Shinkansen-rumo-a-Quioto_ACERVO.webp',
+  './images/02-Quioto/D10_Quioto_Arte-imersiva-em-Quioto_ACERVO.webp',
+  './images/02-Quioto/D11_Quioto_Fushimi-Inari-Nishiki-To-ji-Noite_ACERVO.webp',
+  './images/02-Quioto/D11_Quioto_Iluminacao-Noturna-Templo-To-ji_ACERVO.webp',
+  './images/02-Quioto/D11_Quioto_Nishiki-Market_ACERVO.webp',
+  './images/02-Quioto/D12_Quioto_Ginkaku-ji-Philosopher-s-Path-Nanzen-ji_ACERVO.webp',
+  './images/02-Quioto/D12_Quioto_Ginkaku-ji-Jardim-de-Areia_ACERVO.webp',
+  './images/02-Quioto/D12_Quioto_Aqueduto-de-tijolos-de-Nanzen-ji_ACERVO.webp',
+  './images/02-Quioto/D13_Quioto_Arashiyama-Kinkaku-ji-Ryoan-ji_ACERVO.webp',
+  './images/02-Quioto/D13_Quioto_Bambuzal-de-Arashiyama_ACERVO.webp',
+  './images/02-Quioto/D13_Quioto_Jardim-Zen-Ryoan-ji_ACERVO.webp',
+  './images/02-Quioto/D14_Quioto_Nara-Bate-volta_ACERVO.webp',
+  './images/02-Quioto/D14_Quioto_Lanternas-de-pedra-de-Kasuga-Taisha_ACERVO.webp',
+  './images/02-Quioto/D15_Quioto_Kiyomizu-dera-Higashiyama-Kodai-ji-Noite_ACERVO.webp',
+  './images/02-Quioto/D15_Quioto_Terraco-de-Kiyomizu-dera-ao-por-do-sol_ACERVO.webp',
+  './images/02-Quioto/D15_Quioto_Ladeiras-de-Sannenzaka-Ninenzaka_ACERVO.webp',
+  './images/03-Osaka/D16_Osaka_Quioto-Osaka-Namba-Dotonbori_ACERVO.webp',
+  './images/03-Osaka/D16_Osaka_Beco-Hozenji-Yokocho_ACERVO.webp',
+  './images/03-Osaka/D17_Osaka_Universal-Studios-Japan-USJ_ACERVO.webp',
+  './images/03-Osaka/D17_Osaka_Mundo-colorido-de-jogos-em-Osaka_ACERVO.webp',
+  './images/03-Osaka/D18_Osaka_Castelo-de-Himeji-Shinsaibashi-Dotonbori_ACERVO.webp',
+  './images/03-Osaka/D18_Osaka_Okonomiyaki-na-chapa-em-Dotonbori_ACERVO.webp',
+  './images/03-Osaka/D19_Osaka_Hiroshima-Miyajima-Momijidani_ACERVO.webp',
+  './images/03-Osaka/D19_Osaka_Vale-de-bordos-em-Momijidani-Park_ACERVO.webp',
+  './images/03-Osaka/D19_Osaka_Memorial-da-Paz-de-Hiroshima_ACERVO.webp',
+  './images/03-Osaka/D20_Osaka_Castelo-de-Osaka-Compras-Finais_ACERVO.webp',
+  './images/03-Osaka/D20_Osaka_Kushikatsu-despedida-em-Osaka_ACERVO.webp',
+  './images/04-Retorno/D21_Voo_Retorno-Osaka-KIX-Brasil_ACERVO.webp',
+  './images/04-Retorno/D21_Voo_Nankai-Rapi-t-cruzando-a-baia_ACERVO.webp'
 ];
 
 const CACHEABLE_EXTERNAL_HOSTS = [
@@ -25,6 +80,26 @@ const CACHEABLE_EXTERNAL_HOSTS = [
   'cdn.jsdelivr.net'
 ];
 
+async function precacheMedia() {
+  try {
+    const cache = await caches.open(MEDIA_CACHE);
+    const pending = [];
+    for (const path of DAY_IMAGE_ASSETS) {
+      const hit = await cache.match(path, { ignoreSearch: true });
+      if (!hit) pending.push(path);
+    }
+    for (let i = 0; i < pending.length; i += 4) {
+      const batch = pending.slice(i, i + 4);
+      await Promise.allSettled(
+        batch.map(async path => {
+          const res = await fetch(path);
+          if (res && res.ok) await cache.put(path, res);
+        })
+      );
+    }
+  } catch (_) {}
+}
+
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(STATIC_CACHE)
@@ -38,10 +113,11 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(k => k !== STATIC_CACHE && k !== RUNTIME_CACHE)
+          .filter(k => k !== STATIC_CACHE && k !== RUNTIME_CACHE && k !== MEDIA_CACHE)
           .map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
+      .then(() => precacheMedia())
   );
 });
 
@@ -51,7 +127,23 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // 1. Same-origin navigations & app shell: Cache-first with background refresh (100% offline-ready)
+  // 1. Same-origin local itinerary images: Cache-first via MEDIA_CACHE (100% offline-ready)
+  if (url.origin === self.location.origin && url.pathname.includes('/images/')) {
+    event.respondWith(
+      caches.open(MEDIA_CACHE).then(cache =>
+        cache.match(req, { ignoreSearch: true }).then(cached => {
+          if (cached) return cached;
+          return fetch(req).then(res => {
+            if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // 2. Same-origin navigations & app shell: Cache-first with background refresh (100% offline-ready)
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then(cached => {
@@ -70,7 +162,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Cacheable static external assets (fonts, Leaflet, Wikimedia photos): Cache-first + background refresh
+  // 3. Cacheable static external assets (fonts, Leaflet, map tiles, restaurant photos): Cache-first + background refresh
   if (CACHEABLE_EXTERNAL_HOSTS.some(h => url.hostname === h || url.hostname.endsWith('.' + h))) {
     event.respondWith(
       caches.match(req).then(cached => {
