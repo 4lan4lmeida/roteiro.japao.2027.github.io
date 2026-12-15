@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D131A">
+<meta name="theme-color" content="#F6F4EF">
 <title>Japão 2027</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1055,15 +1055,6 @@ html[data-theme="washi"] #nav{background:rgba(246,242,234,0.88);border-color:rgb
 .rt-photo-cap b,.rt-photo-cap span{background:rgba(13,19,26,0.78);padding:3px 8px;border-radius:8px;color:#F2EFE9}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(96px + var(--safe-bot));z-index:890;pointer-events:none;background:linear-gradient(180deg,rgba(13,19,26,0) 0%,rgba(13,19,26,0.76) 58%,var(--bg) 100%)}
 html[data-theme="washi"] body::after{background:linear-gradient(180deg,rgba(243,237,224,0) 0%,rgba(243,237,224,0.82) 58%,var(--bg) 100%)}
-#info-guias .hoje-acc-stack{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 14px 16px;background:transparent !important;border:0 !important;box-shadow:none !important}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc{background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;transition:transform 0.16s ease,border-color 0.16s ease,background 0.16s ease}
-html[data-theme="washi"] #info-guias .hoje-acc-stack > details.hoje-extras-acc{background:#FAF6EC;border-color:rgba(26,25,23,0.12)}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]):active{transform:scale(0.95)}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 8px 12px;min-height:112px}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg{width:46px;height:46px;padding:11px;border-radius:14px;background:color-mix(in srgb,var(--sum-c,#A5B4FC) 18%,transparent);border:1px solid color-mix(in srgb,var(--sum-c,#A5B4FC) 38%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--sum-c,#A5B4FC) 20%,transparent);flex-shrink:0}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > span{font:600 11.5px/1.22 var(--font-sans);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;width:100%}
-#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-right,#info-guias .hoje-acc-stack > details.hoje-extras-acc:not([open]) > summary .noren-jp{display:none !important}
 @keyframes appOpen{from{opacity:0;transform:scale(0.86) translateY(24px);border-radius:28px}
 to{opacity:1;transform:scale(1) translateY(0);border-radius:0}
 }
@@ -1128,7 +1119,7 @@ html[data-theme="washi"] .board-dest-block{background:rgba(26,25,23,0.025)}
 .sm-gps-btn{background:var(--info-bg);color:var(--info-ink);border:1px solid var(--info-border);border-radius:999px;padding:4px 10px;font:700 12px/1.1 var(--font-sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
 .sm-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .sm-chip{flex-shrink:0;background:var(--surface-2);border:1px solid var(--line);color:var(--text2);border-radius:999px;padding:4px 10px;font:700 12px/1.2 var(--font-sans);cursor:pointer}
-.sm-chip.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-ink)}
+.sm-chip.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 .sm-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .sm-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
 .sm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -1160,7 +1151,7 @@ html[data-theme="washi"] #s-gastos .gx-u-card,html[data-theme="washi"] #s-gastos
 #s-gastos .gx-u-prog{margin:4px 0}
 .step-by-step{list-style:none;counter-reset:sbs;display:flex;flex-direction:column;gap:6px;margin:6px 0 2px;padding:0}
 .step-by-step li{counter-increment:sbs;display:flex;align-items:flex-start;gap:8px;font:400 13px/1.42 var(--font-sans);color:var(--text2)}
-.step-by-step li::before{content:counter(sbs);flex-shrink:0;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent-ink);font:700 11px/20px var(--font-mono);text-align:center}
+.step-by-step li::before{content:counter(sbs);flex-shrink:0;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);font:700 11px/20px var(--font-mono);text-align:center}
 /* Consolidated .board-time-row */
 .board-time-row{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch;gap:6px;padding:10px 12px 14px;border-bottom:1px dashed var(--line-strong);margin-bottom:12px}
 .board-time-row::before,.board-time-row::after{content:"";position:absolute;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line);z-index:4}
@@ -1181,7 +1172,7 @@ html[data-theme="washi"] .board-time-row .plat-box,html[data-theme="washi"] .boa
 html[data-theme="washi"] .board-time-row .plat-box .jr-capsule{color:var(--washi-ink)}
 .ck-quick-bar{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none}
 .ck-quick-chip{flex-shrink:0;background:var(--surface);border:1px solid var(--line);color:var(--text2);border-radius:999px;padding:6px 12px;font:700 12px/1.1 var(--font-sans);cursor:pointer;width:auto}
-.ck-quick-chip.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-ink)}
+.ck-quick-chip.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 details.ck-bag-group{margin:0 14px 10px;border-radius:16px;overflow:hidden}
 details.ck-bag-group > summary.ckx-gt{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:13px 14px;user-select:none}
 details.ck-bag-group > summary.ckx-gt::-webkit-details-marker{display:none}
@@ -1189,12 +1180,12 @@ details.ck-bag-group > summary.ckx-gt::after{content:"";width:16px;height:16px;f
 details.ck-bag-group[open] > summary.ckx-gt::after{transform:rotate(90deg)}
 details.ck-bag-group > summary.ckx-gt > span:first-child{display:inline-flex;align-items:center}
 #hoje-rail-acc:not([open]),#hoje-cron-acc:not([open]),#hoje-meals-acc:not([open]){display:none !important}
-#s-hoje #ver-mais,#s-hoje #day-detail,#s-hoje .st-hotel,#s-hoje .board-header,#hoje-quick-widgets .hj-bud-sub,#s-gastos .hoje-acc-stack > details.hoje-extras-acc:last-child,#meal-list > :not(#smart-meals-box){display:none !important}
+#s-hoje #ver-mais,#s-hoje #day-detail,#meal-list > :not(#smart-meals-box){display:none !important}
 #hoje-planb-acc .smart-alert-stack{display:flex;flex-direction:column;gap:8px}
 #hoje-planb-acc .smart-alert-card,#hoje-planb-acc .card{padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.4}
 .sm-turn-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .sm-turn-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--text2);border-radius:10px;padding:7px 6px;font:700 12px/1.1 var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.sm-turn-btn.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-ink)}
+.sm-turn-btn.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 .sm-ctx-strip{font:600 12px/1.3 var(--font-sans);color:var(--info-ink);background:var(--info-bg);border:1px solid var(--info-border);border-radius:10px;padding:7px 10px;margin-bottom:8px}
 .sm-card.picked{border-color:var(--ok-border);background:var(--ok-bg)}
 .sm-actions{display:flex;gap:6px;margin-top:4px;align-items:center}
@@ -2326,7 +2317,1002 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
 }
 /* === END MODO MAPA INTERATIVO === */
 
-/* === ACERVO DE IMAGENS LOCAIS (v55) === */
+/* === EDITORIAL SERENE V55 (WASHI & SUMI) === */
+:root,
+html[data-city="Quioto"],
+html[data-city="Osaka"],
+html[data-city="Voo"] {
+  --bg: #0E1319;
+  --surface: #161E27;
+  --surface-2: #1E2832;
+  --surface-3: #263340;
+  --board-bg: #121820;
+  --board-surface: #18212B;
+  --text: #F2EFEA;
+  --text2: #B8C2CC;
+  --text3: #8A96A3;
+  --line: rgba(242, 239, 234, 0.085);
+  --line-strong: rgba(242, 239, 234, 0.15);
+  --accent: #CE534A;
+  --accent-deep: #B03F37;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(206, 83, 74, 0.16);
+  --accent-border: rgba(206, 83, 74, 0.36);
+  --hdr-bg: rgba(14, 19, 25, 0.90);
+  --nav-bg: rgba(22, 30, 39, 0.95);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="washi"],
+html[data-theme="washi"][data-city="Quioto"],
+html[data-theme="washi"][data-city="Osaka"],
+html[data-theme="washi"][data-city="Voo"] {
+  color-scheme: light;
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-2: #EAEDE8;
+  --surface-3: #E1E5DF;
+  --board-bg: #FFFFFF;
+  --board-surface: #EAEDE8;
+  --text: #1B2321;
+  --text2: #525B57;
+  --text3: #757E7A;
+  --line: rgba(27, 35, 33, 0.085);
+  --line-strong: rgba(27, 35, 33, 0.15);
+  --accent: #C54B42;
+  --accent-deep: #A83A32;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(197, 75, 66, 0.12);
+  --accent-border: rgba(197, 75, 66, 0.30);
+  --hdr-bg: rgba(246, 244, 239, 0.92);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --shadow-card: 0 2px 10px rgba(27, 35, 33, 0.045);
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding-bottom: calc(92px + var(--safe-bot)) !important;
+}
+body::before,
+body::after {
+  display: none !important;
+}
+
+/* Top Header */
+#hdr {
+  background: var(--hdr-bg) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: calc(var(--safe-top) + 10px) 16px 10px !important;
+}
+.hdr-ico {
+  width: 42px;
+  height: 42px;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text) !important;
+}
+.hdr-pill,
+#hdr-day {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.hdr-step {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+#hdr-title {
+  font-family: var(--font-sans) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Docked Editorial Bottom Nav */
+#nav {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: 600px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 1px solid var(--line) !important;
+  background: var(--nav-bg) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06) !important;
+  padding: 6px 8px calc(8px + var(--safe-bot)) !important;
+}
+#nav .nb {
+  border-radius: 14px !important;
+  min-height: 52px;
+  color: var(--text3) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+#nav .nb.active {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+#nav .nb.active .ni-wrap {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--accent) !important;
+}
+#nav-spring-pill {
+  top: 6px;
+  bottom: calc(6px + var(--safe-bot));
+  border-radius: 14px !important;
+  background: var(--accent-soft) !important;
+  border: none !important;
+}
+
+/* Typography & Editorial Headers */
+.ed-head {
+  padding: 6px 0 4px;
+}
+.ed-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.ed-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.72rem, 6.2vw, 2.02rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--text);
+}
+.ed-sub {
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: var(--text2);
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+/* Section Headers */
+.ed-sec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+.ed-sec-title {
+  font-family: var(--font-sans) !important;
+  font-size: 1.06rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text) !important;
+}
+.ed-sec-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  min-height: 36px;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+}
+.ed-sec-link:hover {
+  opacity: 0.82;
+}
+
+/* Editorial Hero Photo (Hoje) */
+.ed-hero-card {
+  position: relative;
+  min-height: 238px;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: #14191F;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  isolation: isolate;
+}
+.ed-hero-card .hj-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.ed-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.10) 0%, rgba(12, 16, 22, 0.48) 44%, rgba(12, 16, 22, 0.90) 100%);
+}
+.ed-hero-topline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ed-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(197, 75, 66, 0.90);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ed-hero-city {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.ed-hero-title {
+  font-family: var(--font-sans) !important;
+  font-size: clamp(1.32rem, 5vw, 1.56rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.025em !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.ed-hero-desc {
+  font-size: 0.88rem;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.86);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ed-hero-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.ed-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(20, 25, 30, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.ed-hero-pill .rt-ic,
+.ed-hero-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Compact Atmospheric Banner (Roteiro Lista / Gastos / Checklist / Úteis) */
+.ed-banner {
+  position: relative;
+  height: 138px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 16px;
+  isolation: isolate;
+}
+.ed-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.ed-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.08) 0%, rgba(12, 16, 22, 0.35) 55%, rgba(12, 16, 22, 0.82) 100%);
+}
+.ed-banner-cap {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Unified Grouped Cards & Hairline Lists */
+.ed-group {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-card) !important;
+}
+.ed-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+.ed-row:last-child {
+  border-bottom: none;
+}
+.ed-row:active {
+  background: var(--surface-2);
+}
+button.ed-row:hover {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+.ed-row-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ed-row-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 2px;
+}
+.ed-row-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.28;
+}
+.ed-row-sub {
+  font-size: 0.84rem;
+  color: var(--text2);
+  line-height: 1.38;
+}
+.ed-row-chev {
+  color: var(--text3);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ed-ico-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text2);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Soft Tinted Sage Card (Gastos Summary & Checklist Progress) */
+.ed-soft-card {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  box-shadow: none !important;
+}
+.ed-soft-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+.ed-soft-btn:active {
+  transform: scale(0.985);
+}
+
+/* Primary Vermilion CTA */
+.btn-primary,
+.add-btn,
+#s-gastos .add-btn {
+  background: var(--accent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  color: #FFFFFF !important;
+  min-height: 48px !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 26%, transparent) !important;
+}
+
+/* Hoje Timeline Preview & Operational Strip */
+.ed-tl-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+.ed-tl-row:last-child {
+  border-bottom: none;
+}
+.ed-tl-time {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+}
+.ed-tl-row.is-next .ed-tl-time {
+  color: var(--accent);
+}
+.ed-tl-copy b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.ed-tl-copy small {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ed-ops-strip {
+  padding: 0;
+}
+.ed-ops-strip .board-time-row {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+}
+.ed-ops-strip .board-time-row .plat-box {
+  order: 1 !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  padding: 10px !important;
+}
+.ed-ops-strip .board-time-row .board-clock-col:first-child {
+  order: 2 !important;
+  padding: 10px !important;
+}
+.ed-ops-strip .board-time-row::before,
+.ed-ops-strip .board-time-row::after {
+  display: none !important;
+}
+.ed-ops-strip .board-actions-triple {
+  padding: 10px 12px 12px;
+}
+#s-hoje .hj-bud-inline {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#s-hoje .hj-bud-inline-btn {
+  background: var(--accent) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+}
+
+/* Hoje & Roteiro Grouped Drawers */
+.ed-drawer-stack.hoje-acc-stack {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-card) !important;
+  gap: 0 !important;
+  overflow: hidden;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#s-hoje .ed-drawer-stack > details.hoje-extras-acc:not([open]),
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc:not([open]),
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc:not([open]),
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]) {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+#s-hoje .ed-drawer-stack > details.hoje-extras-acc:not([open]):last-child,
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc:not([open]):last-child,
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc:not([open]):last-child,
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]):last-child {
+  border-bottom: none !important;
+}
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary,
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary,
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary,
+#s-hoje .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  padding: 13px 16px !important;
+  min-height: 60px !important;
+  gap: 12px !important;
+}
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico,
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico,
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico,
+#s-hoje .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+}
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg,
+#s-gastos .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg,
+#s-roteiro .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg,
+#s-hoje .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-ico > svg {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+.ed-sum-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.ed-sum-txt b {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.ed-sum-txt small {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text2);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .noren-jp {
+  display: none;
+}
+#info-guias .ed-drawer-stack > details.hoje-extras-acc:not([open]) > summary .hoje-sum-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Roteiro Clean Calendar Rows & City Pills */
+#s-roteiro #city-chips:not(.is-hidden) {
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  padding: 4px 0 4px !important;
+  grid-template-columns: none !important;
+  scrollbar-width: none;
+}
+#s-roteiro #city-chips.is-hidden {
+  display: none !important;
+}
+#s-roteiro #city-chips .chip,
+#s-roteiro #city-chips .clear-filter-btn {
+  flex: 0 0 auto !important;
+  min-height: 36px !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text2) !important;
+}
+#s-roteiro #city-chips .chip.active {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+#s-roteiro .rt-day,
+#s-roteiro .rt-hero-wrap {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-shadow: var(--shadow-card) !important;
+}
+#s-roteiro .rt-day {
+  border-top: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  border-radius: 0 0 18px 18px !important;
+}
+#s-roteiro .rt-day::before,
+#s-roteiro .rt-day::after {
+  display: none !important;
+}
+.rt-cal-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+.rt-cal-row:last-child {
+  border-bottom: none;
+}
+.rt-cal-row.is-active-day {
+  background: var(--surface-2);
+}
+.rt-cal-date {
+  width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rt-cal-date span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+}
+.rt-cal-date b {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+.rt-cal-row.is-active-day .rt-cal-date b {
+  color: var(--accent);
+}
+.rt-cal-copy {
+  flex: 1;
+  min-width: 0;
+}
+.rt-cal-copy b {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.28;
+}
+.rt-cal-copy small {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin-top: 2px;
+}
+
+/* Gastos Editorial Styling */
+.gx-summary-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#s-gastos #gx-unified-hero {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+#s-gastos #gx-unified-hero::after {
+  display: none !important;
+}
+#s-gastos .gx-cta-wrap {
+  margin: 2px 0 0 !important;
+}
+.gx-conv-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.gx-conv-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gx-conv-tile label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.gx-conv-tile .conv-inp {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 32px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+.gx-conv-swap {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.gx-conv-swap svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+}
+.gx-conv-foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text3);
+}
+
+/* Checklist Editorial Styling */
+#s-checklist #ck-hdr {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  box-shadow: none !important;
+  margin-bottom: 0 !important;
+}
+#s-checklist #ck-hdr[data-city-strip],
+#s-hoje .board-focus,
+#s-roteiro .rt-day[data-city-strip],
+#s-gastos #gx-unified-hero[data-city-strip] {
+  border-top-width: 1px !important;
+  background-image: none !important;
+}
+.ck-bag-stack details.ck-bag-group {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.ck-bag-stack details.ck-bag-group:last-child {
+  border-bottom: none !important;
+}
+.ck-bag-stack details.ck-bag-group:not([open]) > summary.ckx-gt {
+  padding: 13px 16px !important;
+  min-height: 60px;
+}
+.ck-bag-stack details.ck-bag-group:not([open]) > summary.ckx-gt::after {
+  display: none !important;
+}
+#ck-list .ck-quick-bar {
+  padding: 0 0 8px !important;
+}
+
+/* Úteis Editorial Search Bar */
+.ed-search-bar {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text2);
+  font-size: 0.94rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+.ed-search-bar:hover {
+  background: var(--surface-3);
+}
+
+/* Editorial Specificity Polish & High-Contrast Controls */
+#s-hoje #hoje-planb-acc:not([open]) {
+  border-bottom: none !important;
+}
+#s-checklist #ck-list .ck-bag-stack details.ck-bag-group:not([open]) {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+#s-checklist #ck-list .ck-bag-stack details.ck-bag-group:not([open]):last-child {
+  border-bottom: none !important;
+}
+#s-checklist .ed-ck-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+#s-gastos .gx-scope-tabs {
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  border-color: var(--line);
+  border-radius: 10px;
+}
+#s-gastos .gx-scope-btn[aria-pressed="true"] {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10) !important;
+}
+#s-gastos .gx-u-sub {
+  white-space: normal;
+}
+#s-gastos .gx-u-suica {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+#s-hoje .ed-hero-card .eki-stamp-seal {
+  top: 14px;
+  right: 14px;
+  background: rgba(197, 75, 66, 0.88);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+#s-hoje .hj-bud-card,
+#s-hoje #hoje-quick-widgets > * {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  padding: 15px 16px !important;
+}
+#s-roteiro .rt-cal-row:hover {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+#s-roteiro .rt-sheet-title {
+  font-size: 16.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 268px;
+}
+#s-roteiro .rt-sheet-bases {
+  gap: 14px;
+  padding: 4px 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+#s-roteiro .rt-base-pill {
+  min-height: 32px;
+  padding: 4px 2px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text3);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+#s-roteiro .rt-base-pill.active {
+  background: transparent;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+#s-roteiro .rt-sheet-chips {
+  padding: 8px 16px;
+  gap: 6px;
+}
+#s-roteiro .rt-day-chip {
+  min-height: 30px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+/* === END EDITORIAL SERENE V55 === */
+
+/* === ACERVO DE IMAGENS LOCAIS (v56) === */
 .rt-photo-card.has-multi .rt-photo-cap {
   padding-bottom: 28px;
 }
@@ -2372,80 +3358,20 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
 .rt-photo-nav.prev { left: 10px; }
 .rt-photo-nav.next { right: 10px; }
 .rt-photo-nav svg { width: 16px; height: 16px; }
-.dc-cover {
-  position: relative;
-  height: 116px;
-  margin: -15px -15px 12px;
+.rt-cal-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
   overflow: hidden;
-  border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
   background: var(--surface-2);
 }
-.dc-cover img {
+.rt-cal-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-}
-.dc-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 14, 20, 0.06) 0%, rgba(10, 14, 20, 0.62) 100%);
-  pointer-events: none;
-}
-.dc-cover-count {
-  position: absolute;
-  right: 10px;
-  bottom: 8px;
-  z-index: 2;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(13, 19, 26, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #F2EFE9;
-  font: 700 11px/1.1 var(--font-mono);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.rt-next-thumb {
-  position: relative;
-  width: 58px;
-  height: 58px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: var(--surface-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  isolation: isolate;
-}
-.rt-next-thumb img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.rt-next-thumb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(10, 14, 20, 0.45) 0%, rgba(10, 14, 20, 0.84) 100%);
-}
-.rt-next-thumb small {
-  font: 800 11px/1.1 var(--font-mono);
-  color: #FF948D;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-}
-.rt-next-thumb b {
-  font: 800 12px/1.15 var(--font-sans);
-  color: #F2EFE9;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 .dm-gallery-strip {
   display: grid;
@@ -2480,14 +3406,14 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
   padding: 14px 7px 5px;
   background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 20, 0.86) 100%);
   color: #F2EFE9;
-  font: 600 10.5px/1.2 var(--font-sans);
+  font: 600 11px/1.2 var(--font-sans);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
 }
 @media print {
-  .dc-cover, .dm-gallery-strip, .rt-photo-nav { display: none !important; }
+  .dc-cover, .dm-gallery-strip, .rt-photo-nav, .rt-cal-thumb { display: none !important; }
 }
 /* === END ACERVO DE IMAGENS LOCAIS === */
 
@@ -2523,14 +3449,14 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
     <div id="next-action-wrap"></div>
     <div id="hoje-quick-widgets"></div>
 
-    <div class="hoje-acc-stack">
+    <div class="hoje-acc-stack ed-drawer-stack">
       <details class="hoje-extras-acc" id="hoje-cron-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--accent)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Cronograma<span class="noren-jp" aria-hidden="true">予定</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="ed-sum-txt"><b>Cronograma completo</b><small>Marcar etapas e horários JST</small></span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag mono" id="steps-counter">0/0</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><span class="sub-tag mono" id="steps-counter">0/0</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body">
           <div style="display:flex;justify-content:flex-end;margin:6px 0 8px">
@@ -2550,10 +3476,10 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
       <details class="hoje-extras-acc" id="hoje-rail-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:#67D8FF">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8m-4 8-2 3m12 0-2-3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
-            <span>Eixo Ferroviário &amp; Saída da Estação</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8m-4 8-2 3m12 0-2-3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
+            <span class="ed-sum-txt"><b>Eixo Ferroviário &amp; Saída da Estação</b><small>Plataforma, rota e coin lockers</small></span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag" id="hoje-rail-tag">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><span class="sub-tag" id="hoje-rail-tag">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body"><div id="station-top-banner"></div></div>
       </details>
@@ -2561,10 +3487,10 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
       <details class="hoje-extras-acc" id="hoje-planb-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--warn)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Ajustes e Alerta</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Ajustes, Caixa ATM &amp; Plano B</span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag mono" id="hoje-planb-tag">Compacto</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><span class="sub-tag mono" id="hoje-planb-tag">Compacto</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body" style="padding-top:10px">
           <div id="hoje-smart-alerts" class="smart-alert-stack"></div>
@@ -2576,10 +3502,10 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
       <details class="hoje-extras-acc" id="hoje-meals-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-            <span>Refeições do Dia</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            <span class="ed-sum-txt"><b>Refeições do Dia</b><small>Sugestões por turno e GPS</small></span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag" id="hoje-meals-count">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><span class="sub-tag" id="hoje-meals-count">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body" style="padding-top:10px">
           <div id="meal-list"></div>
@@ -2593,82 +3519,87 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
 
   <!-- ROTEIRO -->
   <div id="s-roteiro" class="screen" role="tabpanel" aria-labelledby="tab-roteiro" tabindex="0" aria-hidden="true">
+    <div id="rt-ed-head"></div>
     <div id="rt-mode-bar" class="rt-mode-bar" role="tablist" aria-label="Modo de visualização do roteiro">
       <button type="button" class="rt-mode-btn active" role="tab" aria-selected="true" data-rt-mode="day" id="btn-rt-mode-day"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Dia</span></button>
       <button type="button" class="rt-mode-btn" role="tab" aria-selected="false" data-rt-mode="map" id="btn-rt-mode-map"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg><span>Mapa</span></button>
     </div>
-    <div class="is-hidden" id="city-chips"></div>
+    <div id="city-chips"></div>
     <div id="roteiro-body"></div>
     <div id="rt-map-shell" class="rt-map-shell is-hidden" aria-label="Mapa interativo do roteiro"></div>
   </div>
 
   <!-- GASTOS -->
   <div id="s-gastos" class="screen" role="tabpanel" aria-labelledby="tab-gastos" tabindex="0" aria-hidden="true">
-    <div id="gx-unified-hero" class="gx-unified-panel"></div>
-
-    <div class="gx-cta-wrap">
-      <button type="button" class="add-btn" id="btn-gx-quick-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Registrar Novo Gasto</span></button>
+    <div class="ed-head">
+      <div class="ed-kicker">Seu dinheiro em viagem</div>
+      <h1 class="ed-title">Gastos</h1>
+      <p class="ed-sub">Tudo em ordem, em ienes e reais.</p>
     </div>
 
-    <div class="hist-section">
-      <div class="noren-head">
-        <h3 style="display:flex;align-items:center;gap:6px">Lançamentos<span class="noren-jp" aria-hidden="true">履歴</span></h3>
-        <button type="button" class="hist-toggle-btn" id="btn-toggle-hist">Ver todos</button>
+    <div class="ed-banner">
+      <img src="./assets/hero-gastos.jpg" alt="Cédulas e moedas de iene japonês com carteira" decoding="async">
+      <span class="ed-banner-cap">Viagem sem pressa</span>
+    </div>
+
+    <div class="ed-soft-card gx-summary-shell">
+      <div id="gx-unified-hero" class="gx-unified-panel"></div>
+      <div class="gx-cta-wrap">
+        <button type="button" class="add-btn" id="btn-gx-quick-open"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Registrar gasto</span></button>
       </div>
-      <div class="hist-filters-stack" id="hist-cat-filters"></div>
-      <div class="card"><div id="hist-list"></div></div>
     </div>
 
-    <div class="hoje-acc-stack">
-      <details class="hoje-extras-acc" id="gx-conv-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--info-ink)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></svg>
-            <span>Conversor, Tax-Free &amp; Cota GRU</span>
-          </span>
-          <span class="hoje-sum-right"><span class="sub-tag mono" id="gx-conv-rate-tag">JPY ⇄ BRL</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body" style="padding-top:10px">
-          <div class="conv-row">
-            <div class="conv-field">
-              <label for="cjpy">Ienes <em>JPY (¥)</em></label>
-              <input class="conv-inp" id="cjpy" type="number" inputmode="decimal" min="0" placeholder="1000">
-            </div>
-            <button type="button" class="conv-swap" id="btn-swap-conv" aria-label="Inverter conversão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4 4m-4-4 4-4"/></svg></button>
-            <div class="conv-field">
-              <label for="cbrl">Reais <em>BRL (R$)</em></label>
-              <input class="conv-inp" id="cbrl" type="number" inputmode="decimal" min="0" step="0.01" placeholder="37.00">
-            </div>
-          </div>
-          <div id="conv-jp-read" class="conv-jp-read is-hidden"></div>
-          <div id="conv-taxfree-read" class="conv-taxfree-read is-hidden"></div>
-          <div id="gru-quota-box" class="gru-quota-box"></div>
-          <div class="gx-sc-wrap"><div class="gx-sc-lbl">Atalhos (1 toque)</div><div id="gx-sc" class="gx-sc-3"></div></div>
-          <div class="conv-rate">
-            <span>1 JPY = <span id="taxa-display">0,0370</span> BRL (<span id="taxa-status">atualizando…</span>)</span>
-            <button type="button" class="rate-btn" id="btn-refresh-taxa"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Atualizar</span></button>
-            <button type="button" class="rate-btn" id="btn-edit-taxa" aria-expanded="false" aria-controls="rate-edit-box"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Editar</span></button>
-          </div>
-          <div id="rate-edit-box" class="rate-edit-box is-hidden">
-            <div class="rate-edit-row">
-              <input class="fi" id="inp-manual-taxa" type="number" inputmode="decimal" step="0.0001" min="0.0001" max="1.9999" aria-label="Taxa manual JPY para BRL" aria-describedby="taxa-err" placeholder="Ex: 0.0370">
-              <button type="button" class="rate-save-btn" id="btn-save-taxa">Salvar</button>
-              <button type="button" class="rate-cancel-btn" id="btn-cancel-taxa">Cancelar</button>
-            </div>
-            <div id="taxa-err" class="field-err is-hidden" role="alert"></div>
-          </div>
+    <div class="ed-sec-row">
+      <h3 class="ed-sec-title">Conversor</h3>
+      <button type="button" class="ed-sec-link" id="btn-refresh-taxa">Atualizar cotação</button>
+    </div>
+    <div class="ed-group" style="padding:14px">
+      <div class="gx-conv-grid">
+        <div class="gx-conv-tile">
+          <label for="cjpy">JPY ¥</label>
+          <input class="conv-inp" id="cjpy" type="number" inputmode="decimal" min="0" placeholder="0">
         </div>
-      </details>
+        <button type="button" class="gx-conv-swap" id="btn-swap-conv" aria-label="Inverter conversão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4 4m-4-4 4-4"/></svg></button>
+        <div class="gx-conv-tile">
+          <label for="cbrl">BRL R$</label>
+          <input class="conv-inp" id="cbrl" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
+        </div>
+      </div>
+      <div id="conv-jp-read" class="conv-jp-read is-hidden"></div>
+      <div id="conv-taxfree-read" class="conv-taxfree-read is-hidden"></div>
+      <div class="gx-sc-wrap" style="margin-top:10px"><div class="gx-sc-lbl">Atalhos (1 toque)</div><div id="gx-sc" class="gx-sc-3"></div></div>
+      <div class="gx-conv-foot">
+        <span>Referência: 1 JPY = <span id="taxa-display">0,0370</span> BRL (<span id="taxa-status">atualizando…</span>)</span>
+        <button type="button" class="rate-btn" id="btn-edit-taxa" aria-expanded="false" aria-controls="rate-edit-box"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Editar</span></button>
+      </div>
+      <div id="rate-edit-box" class="rate-edit-box is-hidden">
+        <div class="rate-edit-row">
+          <input class="fi" id="inp-manual-taxa" type="number" inputmode="decimal" step="0.0001" min="0.0001" max="1.9999" aria-label="Taxa manual JPY para BRL" aria-describedby="taxa-err" placeholder="Ex: 0.0370">
+          <button type="button" class="rate-save-btn" id="btn-save-taxa">Salvar</button>
+          <button type="button" class="rate-cancel-btn" id="btn-cancel-taxa">Cancelar</button>
+        </div>
+        <div id="taxa-err" class="field-err is-hidden" role="alert"></div>
+      </div>
+    </div>
 
+    <div class="ed-sec-row">
+      <h3 class="ed-sec-title">Lançamentos</h3>
+      <button type="button" class="ed-sec-link" id="btn-toggle-hist">Ver todos <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="hist-filters-stack" id="hist-cat-filters"></div>
+    <div class="ed-group" style="padding:14px"><div id="hist-list"></div></div>
+
+    <div class="hoje-acc-stack ed-drawer-stack">
       <details class="hoje-extras-acc" id="gx-analytics-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            <span>Distribuição, Projeções &amp; Saldo Livre</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+            <span class="ed-sum-txt"><b>Análise e saldo livre</b><small>Distribuição, projeções e cota GRU</small></span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag">Análise</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body" style="padding-top:10px">
+          <div id="gru-quota-box" class="gru-quota-box" style="margin-bottom:12px"></div>
           <div id="gastos-resumo-simples" style="margin-bottom:14px"></div>
           <div class="gx-dist-pair" style="margin-bottom:14px">
             <section class="gx-dist-block"><div id="gx-dist"></div></section>
@@ -2681,10 +3612,10 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
       <details class="hoje-extras-acc" id="gx-atm-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--warn)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            <span>Estratégia de Saque (ATM) &amp; Zeragem Suica</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span class="ed-sum-txt"><b>Estratégia de Saque (ATM) &amp; Zeragem Suica</b><small>Evite taxas de conversão (DCC) e saldo preso</small></span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag">Menos taxa</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body" id="gx-atm-body" style="padding-top:8px"></div>
       </details>
@@ -2692,10 +3623,10 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
       <details class="hoje-extras-acc" id="gx-form-acc">
         <summary>
           <span class="hoje-sum-ico" style="--sum-c:var(--accent)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Lançamento Completo</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="ed-sum-txt"><b>Lançamento completo</b><small>Definir categoria, dia D1–D21 e meio</small></span>
           </span>
-          <span class="hoje-sum-right"><span class="sub-tag">Detalhado</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
         </summary>
         <div class="hoje-acc-body" style="padding-top:10px">
           <div class="fg">
@@ -2735,22 +3666,36 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
               <button type="button" class="mbtn" data-met="dinheiro" aria-pressed="false">Espécie</button>
             </div>
           </div>
-          <button type="button" class="add-btn" id="btn-add-gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Salvar Lançamento</span></button>
+          <button type="button" class="add-btn" id="btn-add-gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Salvar lançamento</span></button>
         </div>
       </details>
     </div>
-    <div class="rt-consolidated-note" style="margin:12px 14px 4px"><strong>Referência vs. confirmado:</strong> horários JST, tempos de deslocamento e valores em ienes são estimativas de planejamento. Confirme operação, tarifas e regras de passes perto da viagem.</div>
+    <div class="rt-consolidated-note" style="margin:8px 0 4px"><strong>Referência vs. confirmado:</strong> horários JST, tempos de deslocamento e valores em ienes são estimativas de planejamento. Confirme operação, tarifas e regras de passes perto da viagem.</div>
   </div>
 
   <!-- CHECKLIST -->
   <div id="s-checklist" class="screen" role="tabpanel" aria-labelledby="tab-checklist" tabindex="0" aria-hidden="true">
-    <div id="ck-hdr" class="card">
-      <div class="ck-top">
-        <h3 class="ckx-h">Preparativos &amp; Malas<span class="noren-jp" aria-hidden="true">準備</span></h3>
-        <div class="ckx-pbox"><div id="ck-pct">0%</div><div class="ckx-eye">Pronto</div></div>
+    <div class="ed-head">
+      <div class="ed-kicker">Antes de embarcar</div>
+      <h1 class="ed-title">Tudo pronto?</h1>
+      <p class="ed-sub">Organize os preparativos e as malas.</p>
+    </div>
+
+    <div class="ed-banner">
+      <img src="./assets/hero-checklist.jpg" alt="Mala organizada para viagem ao Japão" decoding="async">
+      <span class="ed-banner-cap">Prepare a viagem</span>
+    </div>
+
+    <div id="ck-hdr" class="ed-soft-card">
+      <div class="ck-top" style="align-items:flex-start">
+        <div>
+          <div class="ed-kicker" style="margin-bottom:2px">Preparativos</div>
+          <h3 class="ckx-h" style="font-size:1rem">Acompanhe seu progresso</h3>
+        </div>
+        <div id="ck-pct" style="font-size:1.45rem;font-weight:800;color:var(--text2)">0%</div>
       </div>
-      <div class="ck-prog-wrap"><div class="ck-prog-fill" id="ck-fill"></div></div>
-      <div class="ckx-foot"><span id="ck-rest"></span><button type="button" class="ck-reset-btn" id="btn-ck-reset"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Reiniciar</span></button></div>
+      <div class="ck-prog-wrap" style="margin:12px 0 10px"><div class="ck-prog-fill" id="ck-fill"></div></div>
+      <div class="ckx-foot"><span id="ck-rest" style="font-size:0.84rem;color:var(--text2)">Marque os itens conforme for se preparando.</span><button type="button" class="ck-reset-btn" id="btn-ck-reset"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Reiniciar</span></button></div>
     </div>
     <div id="ck-list"></div>
   </div>
@@ -2763,11 +3708,11 @@ html[data-theme="washi"] .rt-map-canvas .leaflet-tile-pane {
 
 <!-- BOTTOM NAV -->
 <nav id="nav" role="tablist" aria-label="Navegação principal" aria-orientation="horizontal">
-  <button type="button" role="tab" aria-selected="true" class="nb active" id="tab-hoje" data-screen="hoje" aria-controls="s-hoje" tabindex="0" aria-current="page"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Hoje</span></button>
-  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-roteiro" data-screen="roteiro" aria-controls="s-roteiro" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span><span>Roteiro</span></button>
-  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-gastos" data-screen="gastos" aria-controls="s-gastos" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5"/><circle cx="16" cy="12" r="1"/></svg></span><span>Gastos</span></button>
-  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-checklist" data-screen="checklist" aria-controls="s-checklist" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><span>Checklist</span></button>
-  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-info" data-screen="info" aria-controls="s-info" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg></span><span>Úteis</span></button>
+  <button type="button" role="tab" aria-selected="true" class="nb active" id="tab-hoje" data-screen="hoje" aria-controls="s-hoje" tabindex="0" aria-current="page"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Hoje</span></button>
+  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-roteiro" data-screen="roteiro" aria-controls="s-roteiro" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span>Roteiro</span></button>
+  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-gastos" data-screen="gastos" aria-controls="s-gastos" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M16 12h5"/></svg></span><span>Gastos</span></button>
+  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-checklist" data-screen="checklist" aria-controls="s-checklist" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><polyline points="9 11 11 13 15 9"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span><span>Checklist</span></button>
+  <button type="button" role="tab" aria-selected="false" class="nb" id="tab-info" data-screen="info" aria-controls="s-info" tabindex="-1"><span class="ni-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span>Úteis</span></button>
 </nav>
 
 <!-- DADOS MODAL -->
@@ -6561,7 +7506,17 @@ function svgIcon(name, cls = 'ui-ico') {
   map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
   crosshair: '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
   compass: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
-  externalLink: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
+  externalLink: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+  search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  wallet: '<path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M16 12h5"/>',
+  checklist: '<rect x="4" y="3" width="16" height="18" rx="2"/><polyline points="9 11 11 13 15 9"/><line x1="9" y1="17" x2="15" y2="17"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  undo: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  mapPin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'
  };
  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.box}</svg>`;
 }
@@ -7156,6 +8111,11 @@ function openNotifications() {
 
 // Day Picker Modal (Calendário Visual em Quadrados com Fotos)
 function getCityFallbackBg(base) {
+ if (base === 'Quioto') return './assets/hero-kyoto.jpg';
+ if (base === 'Osaka' || base === 'Voo') return './assets/hero-osaka.jpg';
+ return './assets/hero-tokyo.jpg';
+}
+function getCityEmergencyB64(base) {
  if (base === 'Quioto') return B64_IMAGES.kyoto;
  if (base === 'Osaka' || base === 'Voo') return B64_IMAGES.osaka;
  return B64_IMAGES.tokyo;
@@ -7200,16 +8160,23 @@ function updateHeader(screenId = activeScreen) {
  $('hdr-title').textContent = names[screenId] || 'Japão 2027';
  const hp = $('hdr-prev'), hn = $('hdr-next');
  const d = DIAS[E.diaV - 1] || DIAS[0];
- const showDayArrows = screenId === 'hoje' || screenId === 'roteiro' || screenId === 'gastos';
+ const showDayArrows = screenId === 'hoje' || screenId === 'gastos' || (screenId === 'roteiro' && routeViewMode !== 'map');
  if (hp && hn) {
   hp.hidden = !showDayArrows;
   hn.hidden = !showDayArrows;
   hp.disabled = E.diaV <= 1;
   hn.disabled = E.diaV >= 21;
  }
- if (screenId === 'hoje') $('hdr-sub').textContent = `D${d.dia} · ${formatDiaDate(d.dia)} · ${d.base}`;
- else if (screenId === 'roteiro') $('hdr-sub').textContent = `D${d.dia} · ${formatDiaDate(d.dia)} · ${d.base}${E.cityF !== 'Todos' ? ` (${E.cityF})` : ''}`;
- else if (screenId === 'gastos') $('hdr-sub').textContent = `D${d.dia} · Saldo: ${brl(ORCAMENTO - sumGastos())}`;
+ if (screenId === 'hoje') $('hdr-sub').textContent = `Dia ${String(d.dia).padStart(2, '0')} de ${DIAS.length}`;
+ else if (screenId === 'roteiro') {
+  if (routeViewMode === 'map') {
+   $('hdr-sub').textContent = mapFilterDia === 'all'
+    ? `Mapa · ${getFilteredMapDias().length} dias`
+    : `Mapa · Dia ${String(Number(mapFilterDia) || d.dia).padStart(2, '0')}`;
+  } else {
+   $('hdr-sub').textContent = `Dia ${String(d.dia).padStart(2, '0')} de ${DIAS.length}${E.cityF !== 'Todos' ? ` · ${E.cityF}` : ''}`;
+  }
+ } else if (screenId === 'gastos') $('hdr-sub').textContent = `Saldo: ${brl(ORCAMENTO - sumGastos())}`;
  else if (screenId === 'info') $('hdr-sub').textContent = 'SOS, Hotéis Táxi, Frases & Backup';
  else if (screenId === 'checklist') $('hdr-sub').textContent = 'Preparativos & Malas';
  const hf = $('hdr-trip-fill');
@@ -7283,7 +8250,9 @@ function goTo(id, pushHash = true) {
 // Weather & Clock
 const RT_COORD = {'Tóquio': [35.68, 139.69], 'Quioto': [35.01, 135.77], 'Osaka': [34.69, 135.50], 'Voo': [35.68, 139.69]};
 const RT_WD = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+const RT_WD_FULL = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
 const RT_MN = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const RT_MN_SHORT = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 const RT_PASSOS = {1: [16000, 11], 2: [16000, 11], 3: [20000, 14], 4: [15000, 10], 5: [20000, 14], 6: [14000, 10], 7: [17000, 12], 8: [7000, 5], 9: [15000, 10], 10: [8000, 5.5], 11: [19000, 13], 12: [9000, 6.5], 13: [16000, 11], 14: [15000, 10.5], 15: [13000, 9], 16: [7000, 5], 17: [20000, 14], 18: [14000, 9.5], 19: [18000, 12.5], 20: [13000, 9], 21: [7000, 5]};
 const rtDate = dia => new Date(START_DATE.getTime() + (dia - 1) * 86400000);
 const rtIc = (d, c = '') => `<svg class="rt-ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -7297,7 +8266,7 @@ function paintHjWx(dia) {
  if (E.diaV !== dia) return;
  const w = (E.wx || {})[dia], t = $('hj-wx-t'), sb = $('hj-wx-s'), ic = $('hj-wx-ic');
  if (!w || !t) return;
- t.textContent = `${w.max}°C`; sb.textContent = wxDesc(w.code); ic.innerHTML = wxIcon(w.code);
+ t.textContent = `${w.max}°C`; if (sb) sb.textContent = wxDesc(w.code); if (ic) ic.innerHTML = wxIcon(w.code);
 }
 function paintWx(w) {
  const el = $('rt-wx'); if (!el || !w) return;
@@ -7332,7 +8301,7 @@ function applyTheme(theme) {
  if (t === 'washi') document.documentElement.setAttribute('data-theme', 'washi');
  else document.documentElement.removeAttribute('data-theme');
  const meta = document.querySelector('meta[name="theme-color"]');
- if (meta) meta.setAttribute('content', t === 'washi' ? '#F3EDE0' : '#0D131A');
+ if (meta) meta.setAttribute('content', t === 'washi' ? '#F6F4EF' : '#0E1319');
  const lbl = $('theme-kanji-lbl');
  if (lbl) lbl.textContent = t === 'washi' ? '墨' : '和';
  const btn = $('btn-theme-toggle');
@@ -7404,7 +8373,7 @@ function renderGruQuotaBox() {
   <div style="font-size:0.74rem;color:var(--text3);margin-top:4px">Compras registradas: ${yenOnly(compYen)} (${refLbl}).</div>`;
 }
 
-// Acervo local de imagens curadas do roteiro (51 fotos WebP offline-first)
+// Curated local WebP itinerary photos (100% offline-first; cached via SW MEDIA_CACHE)
 const DAY_LOCAL_PHOTOS = {
  1: [
   {"src": "./images/01-Toquio/D01_Toquio_Chegada-Ginza-leve_ACERVO.webp", "label": "Chegada + Ginza leve", "source": "Acervo · 1/3"},
@@ -7526,7 +8495,7 @@ function paintLandmarkCard(diaNum, items, idx = 0) {
  slot.innerHTML = `<div class="rt-photo-card${multi ? ' has-multi' : ''}" id="rt-photo-card">
   <img id="rt-photo-img" src="${esc(cur.src)}" alt="${esc(cur.label)}" decoding="async">
   ${multi ? `<button type="button" class="rt-photo-nav prev" data-photo-nav="-1" aria-label="Foto anterior">${svgIcon('chevronLeft', 'ui-ico-sm')}</button><button type="button" class="rt-photo-nav next" data-photo-nav="1" aria-label="Próxima foto">${svgIcon('chevronRight', 'ui-ico-sm')}</button><div class="rt-photo-dots" role="tablist" aria-label="Fotos do dia">${items.map((_, i) => `<button type="button" class="rt-photo-dot ${i === safeIdx ? 'active' : ''}" data-photo-dot="${i}" aria-label="Foto ${i + 1} de ${items.length}" aria-selected="${i === safeIdx}"></button>`).join('')}</div>` : ''}
-  <div class="rt-photo-cap"><span>${esc(cur.label)}</span><span style="opacity:0.75">${esc(cur.source)}</span></div>
+  <div class="rt-photo-cap"><span>${esc(cur.label)}</span>${cur.source ? `<span style="opacity:0.75">${esc(cur.source)}</span>` : ''}</div>
  </div>`;
  const img = $('rt-photo-img');
  const card = $('rt-photo-card');
@@ -7618,10 +8587,11 @@ const CITY_URBAN_CENTER = {
  'Quioto': [35.0023, 135.7589],
  'Osaka': [34.6687, 135.5013]
 };
-
 let ROUTES_CACHE = null;
 let routesLoadPromise = null;
 let OSRM_HYDRATING = new Set();
+let osrmQueue = [];
+let osrmQueueRunning = false;
 let leafletLoadPromise = null;
 let activeFullMap = null;
 let vecMapCtrl = null;
@@ -7769,80 +8739,95 @@ function getRouteMidpoint(rd, filterBase) {
 async function hydrateOsrmRoutesForDays(diaNums) {
  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
  if (!ROUTES_CACHE) ROUTES_CACHE = {};
- let updatedAny = false;
- const toFetch = diaNums.filter(dn => {
+ const priDia = Number(mapFilterDia !== 'all' ? mapFilterDia : (mapHighlightDia || E.rotDia || 1));
+ const ordered = [...new Set([priDia, ...diaNums])].filter(dn => {
   const cur = ROUTES_CACHE[String(dn)];
-  return (!cur || cur.source !== 'osrm') && !OSRM_HYDRATING.has(dn);
- }).slice(0, 6);
- if (!toFetch.length) return;
-
- for (const dn of toFetch) {
-  OSRM_HYDRATING.add(dn);
-  try {
-   const d = DIAS[dn - 1];
-   if (!d) continue;
-   const pts = [];
-   (d.cron || []).forEach(c => {
-    if (Array.isArray(c.coords) && c.coords.length === 2) {
-     if (!pts.length || haversineKm(pts[pts.length - 1], c.coords) >= 0.025) pts.push(c.coords);
-    }
-   });
-   if (pts.length < 2) continue;
-   const segs = [];
-   let totalKm = 0;
-   let osrmHits = 0;
-   let localAttempted = 0;
-   for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1];
-    const dist = haversineKm(a, b);
-    if (dist > 45) {
-     segs.push({ coords: [a, b], dashed: true });
-     totalKm += dist * 1.15;
-     continue;
-    }
-    localAttempted++;
-    const prof = dist <= 4.5 ? 'foot' : 'driving';
-    let segDone = false;
-    try {
-     const url = `https://router.project-osrm.org/route/v1/${prof}/${a[1]},${a[0]};${b[1]},${b[0]}?overview=simplified&geometries=geojson`;
-     const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
-     if (res.ok) {
-      const j = await res.json();
-      const rt = j && j.routes && j.routes[0];
-      if (rt && rt.geometry && Array.isArray(rt.geometry.coordinates) && rt.geometry.coordinates.length >= 2) {
-       const coords = rt.geometry.coordinates.map(([ln, la]) => [Number(la.toFixed(5)), Number(ln.toFixed(5))]);
-       segs.push({ coords, dashed: false });
-       totalKm += (Number(rt.distance) || dist * 1000) / 1000;
-       osrmHits++;
-       segDone = true;
-      }
+  return dn >= 1 && dn <= DIAS.length && (!cur || cur.source !== 'osrm') && !OSRM_HYDRATING.has(dn);
+ });
+ ordered.forEach(dn => { if (!osrmQueue.includes(dn)) osrmQueue.push(dn); });
+ if (osrmQueueRunning || !osrmQueue.length) return;
+ osrmQueueRunning = true;
+ try {
+  while (osrmQueue.length) {
+   const dn = osrmQueue.shift();
+   const cur = ROUTES_CACHE[String(dn)];
+   if ((cur && cur.source === 'osrm') || OSRM_HYDRATING.has(dn)) continue;
+   OSRM_HYDRATING.add(dn);
+   let dayUpdated = false;
+   try {
+    const d = DIAS[dn - 1];
+    if (!d) continue;
+    const pts = [];
+    (d.cron || []).forEach(c => {
+     if (Array.isArray(c.coords) && c.coords.length === 2) {
+      if (!pts.length || haversineKm(pts[pts.length - 1], c.coords) >= 0.025) pts.push(c.coords);
      }
-    } catch (_) {}
-    if (!segDone) {
-     segs.push({ coords: [a, b], dashed: dist > 25 });
-     totalKm += dist * 1.25;
+    });
+    if (pts.length < 2) continue;
+    const segs = [];
+    let totalKm = 0;
+    let osrmHits = 0;
+    let localAttempted = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+     const a = pts[i], b = pts[i + 1];
+     const dist = haversineKm(a, b);
+     if (dist > 45) {
+      segs.push({ coords: [a, b], dashed: true });
+      totalKm += dist * 1.15;
+      continue;
+     }
+     localAttempted++;
+     const prof = dist <= 4.5 ? 'foot' : 'driving';
+     let segDone = false;
+     try {
+      const url = `https://router.project-osrm.org/route/v1/${prof}/${a[1]},${a[0]};${b[1]},${b[0]}?overview=simplified&geometries=geojson`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
+      if (res.ok) {
+       const j = await res.json();
+       const rt = j && j.routes && j.routes[0];
+       if (rt && rt.geometry && Array.isArray(rt.geometry.coordinates) && rt.geometry.coordinates.length >= 2) {
+        const coords = rt.geometry.coordinates.map(([ln, la]) => [Number(la.toFixed(5)), Number(ln.toFixed(5))]);
+        segs.push({ coords, dashed: false });
+        totalKm += (Number(rt.distance) || dist * 1000) / 1000;
+        osrmHits++;
+        segDone = true;
+       }
+      }
+     } catch (_) {}
+     if (!segDone) {
+      segs.push({ coords: [a, b], dashed: dist > 25 });
+      totalKm += dist * 1.25;
+     }
     }
+    if (osrmHits > 0 && segs.length) {
+     ROUTES_CACHE[String(dn)] = {
+      segments: segs,
+      distanceKm: Number(Math.max(0.1, totalKm).toFixed(1)),
+      source: osrmHits >= localAttempted ? 'osrm' : 'hybrid'
+     };
+     dayUpdated = true;
+     try {
+      const saved = JSON.parse(localStorage.getItem('j27.osrmRoutes.v1') || '{}');
+      saved[String(dn)] = ROUTES_CACHE[String(dn)];
+      localStorage.setItem('j27.osrmRoutes.v1', JSON.stringify(saved));
+     } catch (_) {}
+    }
+   } finally {
+    OSRM_HYDRATING.delete(dn);
    }
-   if (osrmHits > 0 && segs.length) {
-    ROUTES_CACHE[String(dn)] = {
-     segments: segs,
-     distanceKm: Number(Math.max(0.1, totalKm).toFixed(1)),
-     source: osrmHits >= localAttempted ? 'osrm' : 'hybrid'
-    };
-    updatedAny = true;
-    try {
-     const saved = JSON.parse(localStorage.getItem('j27.osrmRoutes.v1') || '{}');
-     saved[String(dn)] = ROUTES_CACHE[String(dn)];
-     localStorage.setItem('j27.osrmRoutes.v1', JSON.stringify(saved));
-    } catch (_) {}
+   if (dayUpdated && activeScreen === 'roteiro' && routeViewMode === 'map') {
+    const ovCard = $('rt-sheet-body')?.querySelector(`.rt-ov-card[data-map-ov-dia="${dn}"] .rt-ov-meta`);
+    if (ovCard) {
+     const dObj = DIAS[dn - 1];
+     const rdUpd = getDayRouteData(dn);
+     ovCard.textContent = `${formatKmPt(rdUpd.distanceKm)} · ${(dObj?.cron || []).length} paradas`;
+    }
+    if (mapFilterDia !== 'all' && Number(mapFilterDia) === dn) renderMapSheetOnly();
+    renderMapCanvas({ skipFit: true });
    }
-  } finally {
-   OSRM_HYDRATING.delete(dn);
   }
- }
- if (updatedAny && activeScreen === 'roteiro' && routeViewMode === 'map') {
-  renderMapSheetOnly();
-  renderMapCanvas({ skipFit: true });
+ } finally {
+  osrmQueueRunning = false;
  }
 }
 
@@ -7914,6 +8899,8 @@ function syncMapScreenState(isMap) {
  const shell = $('rt-map-shell');
  if (rt) rt.classList.toggle('is-map-mode', isMap);
  document.body.classList.toggle('rt-map-active', isMap);
+ if ($('rt-ed-head')) $('rt-ed-head').classList.toggle('is-hidden', isMap);
+ if ($('city-chips')) $('city-chips').classList.toggle('is-hidden', isMap);
  if (bodyEl) bodyEl.classList.toggle('is-hidden', isMap);
  if (shell) shell.classList.toggle('is-hidden', !isMap);
  const dayBtn = $('btn-rt-mode-day');
@@ -7965,7 +8952,7 @@ function applySheetSnap(snap, immediate = false) {
  }, 250);
 }
 
- function buildInteractiveMapShell() {
+function buildInteractiveMapShell() {
  const shell = $('rt-map-shell');
  if (!shell) return;
  if (mapShellBuilt && $('rt-map-canvas') && $('rt-map-sheet')) return;
@@ -7983,7 +8970,7 @@ function applySheetSnap(snap, immediate = false) {
     <div class="rt-sheet-title-row">
      <img id="rt-sheet-hero-thumb" class="rt-sheet-hero-thumb" src="${esc(getDayCoverUrl(initDayObj.dia, initDayObj.base))}" alt="">
      <div>
-      <div class="rt-sheet-title">Japão 2027</div>
+      <div class="rt-sheet-title" id="rt-sheet-title">Japão 2027</div>
       <div class="rt-sheet-sub" id="rt-sheet-sub">21 dias · 127 paradas</div>
      </div>
     </div>
@@ -8732,10 +9719,16 @@ function renderMapSheetOnly() {
   if (heroThumb.getAttribute('src') !== realHero) heroThumb.src = realHero;
  }
 
+ if ($('rt-sheet-title')) {
+  $('rt-sheet-title').textContent = isOverview
+   ? (mapBaseFilter === 'Todas' ? 'Japão 2027' : mapBaseFilter)
+   : `Dia ${activeDayObj.dia} · ${cleanDayTitle(activeDayObj.foco)}`;
+ }
+
  if ($('rt-sheet-sub')) {
   $('rt-sheet-sub').textContent = isOverview
    ? `${vis.length} dias · ${totalStopsAll} paradas`
-   : `D${activeDayObj.dia} · ${formatKmPt(getDayRouteData(activeDayObj.dia).distanceKm)} · ${activeDayObj.cron.length} paradas`;
+   : `${formatKmPt(getDayRouteData(activeDayObj.dia).distanceKm)} · ${activeDayObj.cron.length} paradas`;
  }
 
  const basesEl = $('rt-sheet-bases');
@@ -8752,7 +9745,7 @@ function renderMapSheetOnly() {
    `<button type="button" class="rt-day-chip${isOverview ? ' active' : ''}" role="tab" aria-selected="${isOverview}" data-map-chip="all">Visão Geral</button>` +
    vis.map(d => {
     const act = !isOverview && Number(mapFilterDia) === d.dia;
-    return `<button type="button" class="rt-day-chip${act ? ' active' : ''}" role="tab" aria-selected="${act}" data-map-chip="${d.dia}">Dia ${d.dia}</button>`;
+    return `<button type="button" class="rt-day-chip${act ? ' active' : ''}" role="tab" aria-selected="${act}" data-map-chip="${d.dia}">D${d.dia}</button>`;
    }).join('');
  }
 
@@ -8789,15 +9782,7 @@ function renderMapSheetOnly() {
    const d = activeDayObj;
    const rd = getDayRouteData(d.dia);
    const col = getDayRouteColor(d.dia, false);
-   bodyEl.innerHTML = `
-    <div class="rt-day-sheet-banner">
-     <div style="display:flex;align-items:center;gap:8px;min-width:0">
-      <span class="rt-ov-daypill" style="background:${col}">Dia ${d.dia}</span>
-      <b style="font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.foco)}</b>
-     </div>
-     <span class="rt-ov-meta">${formatKmPt(rd.distanceKm)}</span>
-    </div>` +
-    rd.stops.map((s, idx) => `
+   bodyEl.innerHTML = rd.stops.map((s, idx) => `
      <button type="button" class="rt-stop-row${mapSelectedStop === idx ? ' active' : ''}" style="--stop-c:${col}" data-map-stop="${idx}">
       <span class="rt-stop-num" style="--stop-c:${col}">${s.num}</span>
       <span class="rt-stop-copy">
@@ -8818,6 +9803,7 @@ function renderMapSheetOnly() {
    <a class="rt-sheet-gmaps" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer">${svgIcon('externalLink', 'ui-ico-sm')}<span>Google Maps</span></a>
    <button type="button" class="rt-sheet-daybtn" id="btn-sheet-open-day">${svgIcon('doc', 'ui-ico-sm')}<span>Ficha do dia</span></button>`;
  }
+ if (activeScreen === 'roteiro' && routeViewMode === 'map') updateHeader('roteiro');
 }
 
 async function renderInteractiveMap(opts = {}) {
@@ -9235,118 +10221,139 @@ function renderHoje() {
  const dayType = getDayType(d);
  $('s-hoje').classList.toggle('day-respiro', dayType === 'respiro');
 
- // Departure board (JR Kippu style: compact header + single perforation line)
  const code = CITY_CODE[d.base] || 'JPN';
  const jpCity = CITY_JP[d.base] || '日本';
  const platLabel = (d.plataforma || d.base || 'JR').trim();
  const cleanFoco = cleanDayTitle(d.foco);
- const mFoco = cleanFoco.match(/^(.+?)(?:\s+—\s+|\s+\+\s+)(.+)$/);
- const dayDateShort = formatDiaDate(d.dia).replace(',', '').toUpperCase();
- const focoHTML = `<div class="board-focus"><img class="hj-hero-bg" id="hj-hero-bg" src="${esc(getDayCoverUrl(d.dia, d.base))}" alt="" decoding="async">
-  <div class="hj-hero-row1">
-   <span class="st-code-box">${esc(code)}</span>
-   <div class="board-focus-title">${mFoco ? `${esc(mFoco[1])} · <span>${esc(mFoco[2])}</span>` : esc(cleanFoco)}</div>
-  </div>
-  <div class="hj-hero-row2">
-   <div class="board-focus-meta"><b>D${String(d.dia).padStart(2, '0')} · ${esc(dayDateShort)}</b><span>${esc(CITY_JP[d.base] || '日本')} · ${esc(d.base)}</span></div>
-   <div class="hj-hero-meta-pills"><span class="hj-hero-pill" id="hj-wx-pill">${svgIcon('sun', 'ui-ico-sm')}<b id="hj-wx-t">—</b></span><span class="hj-hero-pill ok">${svgIcon('footprints', 'ui-ico-sm')}${Math.round(((RT_PASSOS[d.dia] || [12000])[0]) / 1000)}K</span></div>
-  </div>
- </div>`;
- const stepsNum = (RT_PASSOS[d.dia] || [0])[0];
- const stepsLbl = (k => (Number.isInteger(k) ? k : k.toFixed(1).replace('.', ',')) + 'K')(stepsNum / 1000);
+ const dtObj = rtDate(d.dia);
+ const edGreeting = d.dia === 1 ? 'Comece por aqui.' : (d.dia === 21 ? 'Hora de voltar.' : `Seu dia em ${d.base}.`);
+ const edSubDate = `${RT_WD_FULL[dtObj.getDay()]}, ${dtObj.getDate()} de ${RT_MN[dtObj.getMonth()].toLowerCase()}${(d.dia === 1 || d.dia === 21) ? ` · ${d.base}` : ''}`;
+ const heroSummary = String(d.manter || d.dica || d.transporte || '').split(/[.;]/)[0].trim();
+ const heroSrc = getDayCoverUrl(d.dia, d.base);
+
  const lmPlat = getTransitLineMeta(platLabel + ' ' + d.transporte + ' ' + (d.stationBanner?.trem || ''));
  const platBg = lmPlat ? lmPlat.color : '#242C34';
  const platFg = (lmPlat && lmPlat.color === '#FFD400') ? '#111315' : '#FFFFFF';
-
  const hObj = HOTEIS.find(h => h.cidade === d.base) || null;
- const boardHeaderHTML = `
-  ${focoHTML}
-  <div class="board-header">
-   <div class="st-meta-row">
-    <div class="st-weather" aria-label="Clima do dia">
-     <span id="hj-wx-ic" class="st-weather-ic">${rtIc('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', 'wx')}</span>
-     <span class="st-txt"><small id="hj-wx-s">Clima</small><b id="hj-wx-t">—</b></span>
-    </div>
-    ${hObj ? `<button type="button" class="st-hotel" id="btn-hoje-hotel-taxi" title="Abrir cartão Washi em japonês para táxi">
-     <svg class="st-hotel-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01"/></svg>
-     <span class="st-txt"><small>Táxi JP · toque</small><b>${esc(d.hotel)}</b></span>
-    </button>` : `<div class="st-hotel">
-     <svg class="st-hotel-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-     <span class="st-txt"><small>Hotel</small><b>${esc(d.hotel)}</b></span>
-    </div>`}
-    <div class="st-effort eff-${esc(d.risco || 'baixo')}">
-     <span class="st-effort-left">
-      <svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg>
-      <span class="st-txt"><small>${esc(RISK_LBL[d.risco] || 'Leve')}</small><b>${stepsLbl}</b></span>
-     </span>
-     <span class="st-daytype-pill">${esc(getDayType(d).label)}</span>
-    </div>
-   </div>
-  </div>`;
-
  const nextIdx = getClockNextIndex(E.diaV, d.cron);
  const nextWrap = $('next-action-wrap');
+
+ const edHeadHTML = `<div class="ed-head">
+  <div class="ed-kicker">Sua viagem</div>
+  <h1 class="ed-title">${esc(edGreeting)}</h1>
+  <p class="ed-sub">${esc(edSubDate)}</p>
+ </div>`;
+
+ const heroCardHTML = `<div class="ed-hero-card">
+  <img class="hj-hero-bg" id="hj-hero-bg" src="${esc(heroSrc)}" alt="${esc(cleanFoco)}" decoding="async">
+  <div class="ed-hero-topline">
+   <span class="ed-hero-badge">DIA ${String(d.dia).padStart(2, '0')}</span>
+   <span class="ed-hero-city">${esc(jpCity)}</span>
+  </div>
+  <h2 class="ed-hero-title">${esc(cleanFoco)}</h2>
+  ${heroSummary ? `<p class="ed-hero-desc">${esc(heroSummary)}.</p>` : ''}
+  <div class="ed-hero-pills">
+   <span class="ed-hero-pill">Ritmo ${esc((RISK_LBL[d.risco] || 'Leve').toLowerCase())}</span>
+   <span class="ed-hero-pill" id="hj-wx-pill"><span id="hj-wx-ic">${rtIc('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', 'wx')}</span><b id="hj-wx-t">—</b><span id="hj-wx-s" class="is-hidden">Clima</span></span>
+  </div>
+ </div>`;
+
+ let opsCardHTML = '';
  if (nextIdx >= 0 && d.cron[nextIdx]) {
   const nc = d.cron[nextIdx];
   const nKey = `${E.diaV}-${nextIdx}`;
-  const firstMap = matchMapForStep(d, nc.a);
-  const mapHref = nc.mapUrl || (firstMap ? firstMap.url : '');
-  const mapTitle = nc.mapNome || (firstMap ? firstMap.nome : d.base);
-  nextWrap.innerHTML = `<div class="departure-board" data-city-strip="${esc(d.base)}" aria-label="Painel de partida do dia">
-   ${boardHeaderHTML}
+  const hasAnyDone = (d.cron || []).some((_, i) => E.cronCheck[`${d.dia}-${i}`]);
+  opsCardHTML = `<div class="ed-group ed-ops-strip" style="margin-top:12px" aria-label="Painel operacional do dia">
    <div class="board-time-row">
-    <div class="board-clock-col"><span class="board-clock-lbl" style="display:inline-flex;align-items:center;gap:4px"><svg style="width:12px;height:12px;color:var(--accent);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>PRÓXIMA</span><div class="board-clock">${esc(nc.h)}</div></div>
-    <div class="board-clock-col"><span class="board-clock-lbl jst-lbl"><i></i>AGORA JST <span class="jst-period-kanji" aria-hidden="true"></span></span><div class="board-clock live-jst">--:--</div></div>
+    <div class="board-clock-col"><span class="board-clock-lbl" style="display:inline-flex;align-items:center;gap:4px"><svg style="width:12px;height:12px;color:var(--accent);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>PRÓXIMA</span><div class="board-clock">${esc(nc.h)}</div></div>
     <div class="plat-box" style="gap:6px">${getMetroRingHTML(lmPlat, platLabel)}<span class="jr-capsule" style="background:${platBg};color:${platFg};border-color:${platBg}">${esc(platLabel)}</span></div>
    </div>
-   <div class="board-dest-block">
-    <h3 class="board-act-title">${esc(splitStepTitleAndDetails(nc.a, nc.como).title)}</h3>
-    ${splitStepTitleAndDetails(nc.a, nc.como).como ? `<div class="board-act-sub">${formatStepByStep(splitStepTitleAndDetails(nc.a, nc.como).como)}</div>` : ''}
-   </div>
-   <div class="board-actions-triple">${(d.cron || []).some((_, i) => E.cronCheck[d.dia + "-" + i]) ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">↺</button>` : ''}
+   <div class="board-actions-triple">${hasAnyDone ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">${svgIcon('undo', 'ui-ico-sm')}</button>` : ''}
     <button type="button" class="btn-board primary" id="btn-complete-next-now" data-nkey="${nKey}" aria-label="Concluir etapa" title="Concluir etapa">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
     </button>
-    <a class="btn-board" href="${esc(nc.mapUrl || buildDayFullRouteUrl(d) || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Maps" title="Abrir no Maps">
-     ${PIN_SVG}
-    </a>
-    <button type="button" class="btn-board" id="btn-hoje-open-meals" aria-label="Refeições do Dia" title="Refeições do Dia">
-     ${svgIcon('meal', 'ui-ico')}
-    </button>
+    <a class="btn-board" href="${esc(nc.mapUrl || buildDayFullRouteUrl(d) || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Maps" title="Abrir no Maps">${PIN_SVG}</a>
+    <button type="button" class="btn-board" id="btn-hoje-open-meals" aria-label="Refeições do Dia" title="Refeições do Dia">${svgIcon('meal', 'ui-ico')}</button>
    </div>
   </div>`;
-  $('btn-complete-next-now').onclick = () => { E.cronCheck[nKey] = true; save(); renderHoje(); showToast('Etapa concluída'); };
  } else {
-  nextWrap.innerHTML = `<div class="departure-board" data-city-strip="${esc(d.base)}" style="border-color:var(--ok-border)">
-   ${boardHeaderHTML}
-   <div class="board-time-row">
+  opsCardHTML = `<div class="ed-group ed-ops-strip" style="margin-top:12px;border-color:var(--ok-border)">
+   <div class="board-time-row" style="border-bottom:0">
     <div class="board-clock-col"><span class="board-clock-lbl">ETAPAS</span><div class="board-clock" style="color:var(--ok)">100%</div></div>
-    <div class="board-clock-col"><span class="board-clock-lbl jst-lbl"><i></i>AGORA JST <span class="jst-period-kanji" aria-hidden="true"></span></span><div class="board-clock live-jst">--:--</div></div>
     <div class="plat-box"><span class="eki-stamp" title="Dia concluído (済)">済</span></div>
-   </div>
-   <div class="board-dest-block" style="border-color:var(--ok-border);margin-bottom:0">
-    <h3 class="board-act-title">Dia ${d.dia} concluído · 完了</h3>
-    <p class="board-act-sub">Avance para o próximo dia no topo ou registre gastos pendentes.</p>
    </div>
   </div>`;
  }
 
+ const startIdx = nextIdx >= 0 ? Math.max(0, Math.min(nextIdx, Math.max(0, (d.cron || []).length - 4))) : 0;
+ const previewSteps = (d.cron || []).slice(startIdx, startIdx + 4);
+ const seuDiaHTML = `<div class="ed-sec-row">
+   <h3 class="ed-sec-title">Seu dia</h3>
+   <button type="button" class="ed-sec-link" id="btn-hoje-seu-dia-roteiro"><span>Ver roteiro</span>${svgIcon('chevronRight', 'ui-ico-sm')}</button>
+  </div>
+  <div class="ed-group">
+   ${previewSteps.map((st, idx) => {
+    const absIdx = startIdx + idx;
+    const parts = splitStepTitleAndDetails(st.a, st.como);
+    const subLine = parts.como || st.mapNome || d.base;
+    const done = !!E.cronCheck[`${E.diaV}-${absIdx}`];
+    const isNx = !done && absIdx === nextIdx;
+    return `<button type="button" class="ed-tl-row${isNx ? ' is-next' : ''}" data-open-hj-cron="1">
+     <span class="ed-tl-time">${esc(st.h || '—')}</span>
+     <span class="ed-tl-copy"><b>${esc(parts.title)}</b><small>${esc(subLine)}</small></span>
+     <span class="ed-row-chev">${done ? svgIcon('check', 'ui-ico-sm') : svgIcon('chevronRight', 'ui-ico-sm')}</span>
+    </button>`;
+   }).join('')}
+  </div>
+  <button type="button" class="ed-soft-btn" id="btn-hoje-ficha-dia" style="margin-top:12px">Ver ficha completa do dia</button>`;
+
+ const baseHotelHTML = hObj ? `<div class="ed-group" style="margin-top:12px">
+  <button type="button" class="ed-row" id="btn-hoje-hotel-taxi" title="Abrir cartão em japonês para táxi">
+   <span class="ed-ico-tile">${svgIcon('mapPin', 'ui-ico-sm')}</span>
+   <span class="ed-row-copy">
+    <span class="ed-row-kicker">Sua base</span>
+    <b class="ed-row-title">${esc(d.hotel)}</b>
+    <small class="ed-row-sub">${esc(d.base)} · ver endereço e cartão táxi</small>
+   </span>
+   <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
+  </button>
+ </div>` : `<div class="ed-group" style="margin-top:12px">
+  <div class="ed-row" style="cursor:default">
+   <span class="ed-ico-tile">${svgIcon('train', 'ui-ico-sm')}</span>
+   <span class="ed-row-copy">
+    <span class="ed-row-kicker">Retorno</span>
+    <b class="ed-row-title">${esc(d.transporte || 'Retorno KIX → Brasil')}</b>
+    <small class="ed-row-sub">${esc(d.horarios || '')}</small>
+   </span>
+  </div>
+ </div>`;
+
+ nextWrap.innerHTML = `${edHeadHTML}${heroCardHTML}${opsCardHTML}${seuDiaHTML}${baseHotelHTML}`;
+ if ($('btn-complete-next-now')) {
+  const nKey = `${E.diaV}-${nextIdx}`;
+  $('btn-complete-next-now').onclick = () => { E.cronCheck[nKey] = true; save(); renderHoje(); showToast('Etapa concluída'); };
+ }
+ if ($('btn-hoje-seu-dia-roteiro')) $('btn-hoje-seu-dia-roteiro').onclick = () => { E.rotDia = E.diaV; goTo('roteiro'); };
+ if ($('btn-hoje-ficha-dia')) $('btn-hoje-ficha-dia').onclick = () => openDayModal(d.dia);
+ nextWrap.querySelectorAll('[data-open-hj-cron]').forEach(b => {
+  b.onclick = () => { const ca = $('hoje-cron-acc'); if (ca) { ca.open = true; $('btn-app-close-fab')?.classList.remove('is-hidden'); } };
+ });
  if ($('btn-hoje-hotel-taxi') && hObj) {
   $('btn-hoje-hotel-taxi').onclick = () => openPhraseModal(`Táxi · ${hObj.nome}`, `${hObj.jpName}\n${hObj.jpAddr}`, hObj.end);
  }
 
- // Compact inline day budget with full breakdown (Variável + Hotel = Previsto)
+ // Compact inline day budget inside soft editorial card
  const gastoDia = sumGastos(E.gastos.filter(g => Number(g.dia) === E.diaV));
  const planDia = sumDiaVar(d);
  const remDia = planDia - gastoDia;
- $('hoje-quick-widgets').innerHTML = `<div class="hj-bud-inline" style="flex-direction:column;align-items:stretch;gap:10px">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-   <div class="hj-bud-inline-meta">
+ $('hoje-quick-widgets').innerHTML = `<div class="hj-bud-inline ed-soft-card" style="flex-direction:column;align-items:stretch;gap:10px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+   <div class="hj-bud-inline-meta" style="flex:1;min-width:0">
     <span class="hj-bud-inline-lbl">D${d.dia} · Variável (${yenOnly(gastoDia)} / ${yenOnly(planDia)})</span>
     <span class="hj-bud-inline-val ${remDia < 0 ? 'over' : ''}">${remDia < 0 ? 'Acima ' + yenOnly(Math.abs(remDia)) : 'Livre ' + yenOnly(remDia)} <small style="font-weight:500;font-size:0.78rem;color:var(--text3)">(${brl(Math.abs(remDia))})</small></span>
-    <div style="margin-top:8px;height:6px;border-radius:999px;background:rgba(255,255,255,0.09);overflow:hidden;width:100%"><i style="display:block;height:100%;width:${Math.min(100, Math.round((gastoDia / Math.max(1, planDia)) * 100))}%;background:${gastoDia > planDia ? '#F87171' : (gastoDia > planDia * 0.75 ? '#D4A359' : '#34D399')};border-radius:999px;transition:width 0.3s ease"></i></div>
+    <div style="margin-top:8px;height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden;width:100%"><i style="display:block;height:100%;width:${Math.min(100, Math.round((gastoDia / Math.max(1, planDia)) * 100))}%;background:${gastoDia > planDia ? '#C54B42' : (gastoDia > planDia * 0.75 ? '#D4A359' : '#2FA974')};border-radius:999px;transition:width 0.3s ease"></i></div>
    </div>
-   <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto"><span style="color:#F87171;display:inline-flex;align-items:center;justify-content:center;gap:4px"><svg style="width:12px;height:12px;display:block" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="6" x2="10" y2="6"/></svg>${svgIcon('cash', 'ui-ico')}</span></button>
+   <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto">${svgIcon('plus', 'ui-ico-sm')}<span>Gasto</span></button>
   </div>
  </div>`;
  $('btn-hoje-top-gasto').onclick = openQuickGastoModal;
@@ -9670,7 +10677,7 @@ $('hoje-planb-tag').textContent = totalAlerts ? `${totalAlerts} alerta(s)` : 'Co
  loadWx(d, false);
  {
   const allDoneToday = d.cron.length > 0 && d.cron.every((_, i) => E.cronCheck[d.dia + '-' + i]);
-  const bf = document.querySelector('#s-hoje .board-focus');
+  const bf = document.querySelector('#s-hoje .ed-hero-card');
   if (bf) {
    bf.querySelector('.eki-stamp-seal')?.remove();
    if (allDoneToday) {
@@ -9767,11 +10774,11 @@ function rtTimeline(d) {
  }).join('');
 }
 
-const CHEV_SVG = '<svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
-function maAcc(icoName, color, titleHtml, tag, body, open = false, extraAttr = '') {
+const CHEV_SVG = '<svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+function maAcc(icoName, color, titleHtml, tag, body, open = false, extraAttr = '', subHtml = '') {
  return `<details class="hoje-extras-acc"${open ? ' open' : ''}${extraAttr ? ' ' + extraAttr : ''}>
   <summary>
-   <span class="hoje-sum-ico" style="--sum-c:${color}">${svgIcon(icoName, 'ui-ico-sm')}<span>${titleHtml}</span></span>
+   <span class="hoje-sum-ico" style="--sum-c:${color}">${svgIcon(icoName, 'ui-ico-sm')}<span class="ed-sum-txt"><b>${titleHtml}</b>${subHtml ? `<small>${subHtml}</small>` : ''}</span></span>
    <span class="hoje-sum-right">${tag ? `<span class="sub-tag mono">${tag}</span>` : ''}${CHEV_SVG}</span>
   </summary>
   <div class="hoje-acc-body" style="padding-top:10px">${body}</div>
@@ -9828,14 +10835,14 @@ function rtDayPanel(d) {
     <button type="button" class="rt-wxb" id="rt-wx" data-rt-wx="1" aria-label="Atualizar clima"><small>Clima…</small></button>
    </div>
    <div id="rt-landmark-photo"></div>
-  </div>${fujiHtml}<div class="rt-day-shell">
+  </div>${fujiHtml}<div class="rt-day-shell" style="margin:0 0 12px">
   <div class="rt-day" data-city-strip="${esc(d.base)}">
    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
      <span class="st-code-box">${esc(CITY_CODE[d.base] || 'JPN')}</span>
      ${d.dia === 11 ? '<span class="hanko-stamp warn">Feriado 3/11</span>' : ''}
     </div>
-    <span class="jp-anchor" aria-hidden="true">${esc(jpCity)} · ${esc(d.base)}</span>
+    <span class="jp-anchor" aria-hidden="true">${esc(jpCity)}</span>
    </div>
    <h2 class="rt-title">${esc(d.foco)}</h2>
    <div class="rt-chips">
@@ -9848,14 +10855,14 @@ function rtDayPanel(d) {
    ${dayRes ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${dayRes}</div>` : ''}
   </div>
  </div>
- <div class="hoje-acc-stack" style="margin:0 14px 12px">
-  ${maAcc('ticket', 'var(--accent)', 'Cronograma<span class="noren-jp" aria-hidden="true">予定</span>', `${d.cron.length} etapas`, `<div class="rt-tl">${rtTimeline(d)}</div>`, false)}
-  ${maAcc('train', '#67D8FF', 'Transporte, Saída &amp; Lockers', esc(lm ? lm.name : (CITY_CODE[d.base] || 'JR')), transpBody, false)}
-  ${maAcc('info', 'var(--info-ink)', 'Horários, Refeições, Passes &amp; Hotel', 'Resumo', infoBody, false)}
-  ${maAcc('alert', 'var(--warn)', 'Decisões do Dia &amp; Plano B', 'Cortes / Chuva', decBody, false)}
-  ${(mapsBody) ? maAcc('arrowRight', 'var(--ok)', 'Google Maps &amp; Rota do Dia', `${(d.mapLinks || []).length} pontos`, mapsBody, false, `data-rt-map-acc="${d.dia}"`) : ''}
+ <div class="hoje-acc-stack ed-drawer-stack" style="margin:0 0 12px">
+  ${maAcc('ticket', 'var(--accent)', 'Cronograma', `${d.cron.length} etapas`, `<div class="rt-tl">${rtTimeline(d)}</div>`, false, '', 'Etapas passo a passo e refeições')}
+  ${maAcc('train', '#67D8FF', 'Transporte, Saída &amp; Lockers', esc(lm ? lm.name : (CITY_CODE[d.base] || 'JR')), transpBody, false, '', esc(d.plataforma || d.transporte || 'Rota e acessos'))}
+  ${maAcc('info', 'var(--info-ink)', 'Horários, Passes &amp; Hotel', 'Resumo', infoBody, false, '', esc(d.hotel && d.hotel !== '—' ? d.hotel : d.horarios))}
+  ${maAcc('alert', 'var(--warn)', 'Decisões &amp; Plano B', 'Cortes / Chuva', decBody, false, '', 'O que manter, cortar e alternativa')}
+  ${(mapsBody) ? maAcc('map', 'var(--ok)', 'Mapa Interativo &amp; Google Maps', `${(d.mapLinks || []).length} pts`, mapsBody, false, `data-rt-map-acc="${d.dia}"`, 'Abrir pins e rota encadeada') : ''}
  </div>
- <button type="button" class="rt-detail" data-rt-detail="1">Ficha completa, fotos &amp; notas do dia</button>`;
+ <button type="button" class="ed-soft-btn" data-rt-detail="1" style="margin-bottom:4px">Ficha completa, fotos &amp; notas do dia</button>`;
 }
 
 function renderRoteiro() {
@@ -9865,10 +10872,17 @@ function renderRoteiro() {
   return;
  }
  syncMapScreenState(false);
+ if ($('rt-ed-head')) {
+  $('rt-ed-head').innerHTML = `<div class="ed-head">
+   <div class="ed-kicker">24 out — 13 nov 2027</div>
+   <h1 class="ed-title">Seu roteiro</h1>
+   <p class="ed-sub">${DIAS.length} dias para descobrir o Japão.</p>
+  </div>`;
+ }
  const countBy = c => c === 'Todos' ? DIAS.length : DIAS.filter(x => x.base === c).length;
  const chips = ['Todos', 'Tóquio', 'Quioto', 'Osaka', 'Voo'];
  const hasRotFilter = E.cityF !== 'Todos' || E.roteiroResF || Boolean(E.search.trim());
- $('city-chips').innerHTML = chips.map(c => `<button type="button" class="chip ${c === E.cityF ? 'active' : ''}" aria-pressed="${c === E.cityF}" data-city="${c}">${c === 'Todos' ? `Todas (${countBy('Todos')})` : `${c} (${countBy(c)})`}</button>`).join('')
+ $('city-chips').innerHTML = chips.map(c => `<button type="button" class="chip ${c === E.cityF ? 'active' : ''}" aria-pressed="${c === E.cityF}" data-city="${c}">${c === 'Todos' ? `Todos (${countBy('Todos')})` : `${c} (${countBy(c)})`}</button>`).join('')
   + `<button type="button" class="chip ${E.roteiroResF ? 'active' : ''}" aria-pressed="${E.roteiroResF}" id="chip-filter-res">Com reservas</button>`
   + (hasRotFilter ? '<button type="button" class="clear-filter-btn" id="btn-clear-rot">Limpar filtros</button>' : '');
 
@@ -9886,88 +10900,92 @@ function renderRoteiro() {
   .map(item => item.d);
 
  if (!list.length) {
-  $('roteiro-body').innerHTML = '<div class="card empty-state-box" style="margin:0 14px"><p>Nenhum dia encontrado para a busca ou filtro atual.</p><button type="button" class="mini-btn" id="btn-empty-rot-reset">Limpar busca e filtros</button></div>';
+  $('roteiro-body').innerHTML = '<div class="ed-group empty-state-box" style="padding:20px"><p>Nenhum dia encontrado para a busca ou filtro atual.</p><button type="button" class="mini-btn" id="btn-empty-rot-reset" style="margin-top:10px">Limpar busca e filtros</button></div>';
   $('btn-empty-rot-reset').onclick = () => { E.cityF = 'Todos'; E.roteiroResF = false; E.search = ''; renderRoteiro(); };
   updateHeader('roteiro');
   return;
  }
 
- const phaseTitle = b => b === 'Tóquio' ? 'Fase 1 · Tóquio & Bate-voltas (24/10 – 01/11)' : b === 'Quioto' ? 'Fase 2 · Quioto & Nara (02/11 – 07/11)' : b === 'Osaka' ? 'Fase 3 · Osaka, USJ & Hiroshima (08/11 – 12/11)' : 'Fase 4 · Retorno KIX → Brasil (13/11)';
- const phaseRange = b => { const a = DIAS.filter(x => x.base === b); return a.length ? `D${a[0].dia}–D${a[a.length - 1].dia} · ${a.length} dia(s)` : ''; };
- const connBadge = d => ({1: "Chegada Skyaccess / N'EX → Ginza", 6: "Odakyu / JR → Hakone", 9: "Highway Bus → Kawaguchiko + Fujikyu", 10: "Tokaido Shinkansen → Quioto", 16: "JR Special Rapid → Osaka (Pass D16–D20)", 18: "Sanyo Shinkansen → Himeji (no Area Pass)", 19: "Sanyo Shinkansen (Nozomi/Mizuho) + Balsa JR → Hiroshima/Miyajima", 21: "Nankai Rapi:t → KIX"}[d.dia] || '');
+ const phaseTitle = b => b === 'Tóquio' ? 'Tóquio & Bate-voltas (24/10 – 01/11)' : b === 'Quioto' ? 'Quioto & Nara (02/11 – 07/11)' : b === 'Osaka' ? 'Osaka, USJ & Hiroshima (08/11 – 12/11)' : 'Retorno KIX → Brasil (13/11)';
+ const calRowHtml = (x, opts = {}) => {
+  const dt = rtDate(x.dia);
+  const mon = RT_MN_SHORT[dt.getMonth()];
+  const dayNum = String(dt.getDate()).padStart(2, '0');
+  const isAct = !!opts.isActive;
+  const attr = opts.modalMode ? `data-modal-dia="${x.dia}"` : `data-rt-dia="${x.dia}"`;
+  const extraSub = opts.modalMode ? ` · ${x.cron.length} paradas · ${yenOnly(sumDiaTotal(x))}` : '';
+  const thumbSrc = getDayCoverUrl(x.dia, x.base);
+  return `<button type="button" class="rt-cal-row${isAct ? ' is-active-day' : ''}" ${attr}>
+   <span class="rt-cal-date"><span>${mon}</span><b>${dayNum}</b></span>
+   <span class="rt-cal-thumb"><img src="${esc(thumbSrc)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>
+   <span class="rt-cal-copy">
+    <b>${esc(cleanDayTitle(x.foco))}</b>
+    <small>${esc(x.base)} · Dia ${String(x.dia).padStart(2, '0')}${extraSub}${x.koyo ? ' · Koyo' : ''}</small>
+   </span>
+   <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
+  </button>`;
+ };
 
  if (routeViewMode === 'list') {
-  const BATCH = 7;
-  let rendered = 0;
-  const renderCard = (d, i) => {
-   const isToday = d.dia === (E.diaV || 1);
-   const conn = connBadge(d);
-   const pills = (d.cron || []).slice(0, 4).map(c => `<span class="rt-atr-pill">${esc(c.mapNome || c.a.split('(')[0].trim())}</span>`).join('');
-   const extraCount = Math.max(0, (d.cron || []).length - 4);
-   const phaseHdr = (!tokens.length && (i === 0 || list[i - 1].base !== d.base)) ? `<div class="grp-head" data-city-strip="${esc(d.base)}"><h3>${phaseTitle(d.base)}</h3><span>${phaseRange(d.base)}</span></div>` : '';
-   const photos = getDayLocalPhotos(d.dia);
-   const coverUrl = getDayCoverUrl(d.dia, d.base);
-   const cityFallback = getCityFallbackBg(d.base);
-   return `${phaseHdr}<button type="button" class="day-card ${isToday ? 'is-today-card' : ''}" data-city-strip="${esc(d.base)}" data-modal-dia="${d.dia}">
-    <div class="dc-cover"><img src="${esc(coverUrl)}" alt="${esc(d.foco)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${cityFallback}'">${photos.length ? `<span class="dc-cover-count">${photos.length} fotos</span>` : ''}</div>
-    <div class="dc-top"><div class="dc-left"><span class="dc-num">D${d.dia} · ${formatDiaDate(d.dia)}</span>${cityBadgeHTML(d.base)}${isToday ? '<span class="rt-today-badge">Dia Ativo</span>' : ''}</div>${riskBadgeHTML(d.risco)}</div>
-    ${conn ? `<div class="rt-conn-strip">${svgIcon('train', 'ui-ico-sm')}<span>${esc(conn)}</span></div>` : ''}
-    <div class="dc-title">${esc(d.foco)}</div>
-    <div class="dc-desc">${esc(d.dica || d.transporte)}</div>
-    ${pills ? `<div class="rt-atr-pills">${pills}${extraCount ? `<span class="rt-atr-pill more">+${extraCount}</span>` : ''}</div>` : ''}
-    <div class="dc-tags">
-     <span class="dc-tag">${d.cron.length} paradas</span>
-     <span class="dc-tag">${esc(d.hotel && d.hotel !== '—' ? d.hotel : 'Voo de retorno')}</span>
-     <span class="dc-tag">${yenOnly(sumDiaTotal(d))}</span>
-     ${d.koyo ? `<span class="dc-tag koyo-tag">${svgIcon('leaf', 'ui-ico-sm')} Koyo</span>` : ''}
+  const bannerCity = E.cityF === 'Todos' ? 'Tóquio' : E.cityF;
+  const bannerJp = CITY_JP[bannerCity] || '日本';
+  const bannerLbl = (bannerCity === 'Voo' ? 'Osaka · KIX' : bannerCity).toUpperCase();
+  const grouped = [];
+  list.forEach(d => {
+   const key = tokens.length ? 'Resultados' : d.base;
+   let grp = grouped.find(g => g.key === key);
+   if (!grp) { grp = {key, title: tokens.length ? 'Dias encontrados' : phaseTitle(d.base), items: []}; grouped.push(grp); }
+   grp.items.push(d);
+  });
+  $('roteiro-body').innerHTML = `
+   <div class="ed-banner">
+    <img src="${esc(getDayCoverUrl(list[0].dia, bannerCity))}" alt="${esc(bannerCity)}" decoding="async" onerror="this.onerror=null;this.src='${getCityFallbackBg(bannerCity)}'">
+    <span class="ed-banner-cap">${esc(bannerLbl)} · ${esc(bannerJp)}</span>
+   </div>
+   <div class="ed-sec-row">
+    <h3 class="ed-sec-title">Roteiro completo</h3>
+    <button type="button" class="ed-sec-link" id="btn-rt-back-day">${svgIcon('chevronLeft', 'ui-ico-sm')}<span>Modo Dia (${list.length}d)</span></button>
+   </div>
+   ${grouped.map(g => `
+    <div class="ed-kicker" style="margin:12px 0 6px">${esc(g.title)}</div>
+    <div class="ed-group" style="margin-bottom:12px">${g.items.map(d => calRowHtml(d, {isActive: d.dia === (E.diaV || 1), modalMode: true})).join('')}</div>
+   `).join('')}
+   <div class="ed-group" style="margin-top:8px">
+    <div class="ed-row" style="cursor:default;align-items:flex-start">
+     <span class="ed-ico-tile">${svgIcon('info', 'ui-ico-sm')}</span>
+     <span class="ed-row-copy"><b class="ed-row-title">Planeje com flexibilidade</b><small class="ed-row-sub">Horários, deslocamentos e valores são estimativas. Confirme perto da viagem.</small></span>
     </div>
-    <div class="day-card-cta"><span>${esc(d.horarios || 'Roteiro completo')}</span><span style="display:inline-flex;align-items:center;gap:3px">Ver Dia${svgIcon('chevronRight', 'ui-ico-sm')}</span></div>
-   </button>`;
-  };
-  $('roteiro-body').innerHTML = `<div class="route-list-intro"><b>Roteiro completo (${list.length} dias)</b><button type="button" class="mini-btn" onclick="routeViewMode='day';renderRoteiro();">${svgIcon('arrowLeft', 'ui-ico-sm')}<span>Modo Dia</span></button></div><div id="rt-list-chunk"></div><div id="rt-list-more"></div>`;
-  const chunkEl = $('rt-list-chunk'), moreEl = $('rt-list-more');
-  let listObs = null;
-  const appendNextBatch = () => {
-   const slice = list.slice(rendered, rendered + BATCH);
-   if (!slice.length) { if (listObs) listObs.disconnect(); moreEl.innerHTML = ''; return; }
-   chunkEl.insertAdjacentHTML('beforeend', slice.map((d, idx) => renderCard(d, rendered + idx)).join(''));
-   rendered += slice.length;
-   if (rendered < list.length) {
-    moreEl.innerHTML = `<div style="padding:12px 14px;text-align:center"><button type="button" class="mini-btn" id="btn-rt-more">Mostrar mais dias (${list.length - rendered} restantes)</button></div>`;
-    const btn = $('btn-rt-more');
-    if (btn) btn.onclick = appendNextBatch;
-   } else {
-    if (listObs) listObs.disconnect();
-    moreEl.innerHTML = '';
-   }
-  };
-  appendNextBatch();
-  if (rendered < list.length && 'IntersectionObserver' in window) {
-   listObs = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) appendNextBatch();
-   }, {rootMargin: '220px'});
-   listObs.observe(moreEl);
-  }
+   </div>`;
+  if ($('btn-rt-back-day')) $('btn-rt-back-day').onclick = () => { routeViewMode = 'day'; renderRoteiro(); };
   updateHeader('roteiro');
   return;
  }
 
- // Dia foco: se o dia atual não pertence ao filtro selecionado, posiciona no primeiro dia filtrado (sem destruir o filtro!)
  const activeRotDia = list.some(x => x.dia === E.rotDia) ? E.rotDia : list[0].dia;
  E.rotDia = activeRotDia;
  const d = DIAS[activeRotDia - 1];
- const idx = DIAS.findIndex(x => x.dia === d.dia);
- const next = DIAS.slice(idx + 1, idx + 4).map(x => {
-  const dt = rtDate(x.dia);
-  const thumb = getDayCoverUrl(x.dia, x.base);
-  return `<button type="button" class="rt-next" data-rt-dia="${x.dia}"><div class="rt-next-thumb"><img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><small>D${String(x.dia).padStart(2, '0')}</small><b>${RT_WD[dt.getDay()]}</b></div><div class="rt-next-b"><h5>${esc(x.foco)}</h5><p>${esc(x.dica || x.transporte)}</p><span>${esc(x.passes || x.plataforma || '')}</span></div><div class="rt-next-n"><b>${x.cron.length}</b><small>Etapas</small></div></button>`;
- }).join('');
+ const curPos = list.findIndex(x => x.dia === d.dia);
+ const calItems = list.slice(curPos, curPos + 4);
 
  $('roteiro-body').innerHTML = `
   ${rtDayPanel(d)}
-  ${next ? `<h3 class="rt-h">Próximos Dias</h3><div class="rt-nexts">${next}</div>` : ''}`;
+  <div class="ed-sec-row">
+   <h3 class="ed-sec-title">Próximos dias</h3>
+   <span style="font-size:0.86rem;font-weight:700;color:var(--accent)">${list.length} dias</span>
+  </div>
+  <div class="ed-group">${calItems.map(x => calRowHtml(x, {isActive: x.dia === d.dia, modalMode: false})).join('')}</div>
+  <button type="button" class="ed-soft-btn" id="btn-rt-full-list" style="margin-top:12px">Ver roteiro completo</button>
+  <div class="ed-group" style="margin-top:12px">
+   <div class="ed-row" style="cursor:default;align-items:flex-start">
+    <span class="ed-ico-tile">${svgIcon('info', 'ui-ico-sm')}</span>
+    <span class="ed-row-copy">
+     <b class="ed-row-title">Planeje com flexibilidade</b>
+     <small class="ed-row-sub">Horários, deslocamentos e valores são estimativas. Confirme perto da viagem.</small>
+    </span>
+   </div>
+  </div>`;
 
-
+ if ($('btn-rt-full-list')) $('btn-rt-full-list').onclick = () => { routeViewMode = 'list'; renderRoteiro(); };
  loadWx(d, false);
  loadDayLandmarkPhoto(d.dia);
  updateHeader('roteiro');
@@ -10105,14 +11123,14 @@ function renderGastos() {
   </div>
   <div class="gx-u-main">
    <div>
-    <div class="gx-u-lbl">${isDay ? `Gasto D${E.diaV} · ${esc(dCur.base)}` : `Total Viagem · Plan. ${yenOnly(ORCAMENTO)}`}</div>
-    <div class="gx-u-val ${isOver ? 'over' : ''}">${yenOnly(activeSpent)}</div>
-    <div class="gx-u-sub">≈ ${brl(activeSpent)} · ${activePct.toLocaleString('pt-BR')}%</div>
+    <div class="gx-u-lbl">${isDay ? `Total registrado · D${E.diaV}` : `Total registrado · 21d`}</div>
+    <div class="gx-u-val ${isOver ? 'over' : ''}" style="font-size:clamp(1.65rem,6vw,2rem)">${yenOnly(activeSpent)}</div>
+    <div class="gx-u-sub">${activeSpent === 0 ? 'Nenhum gasto registrado ainda' : `≈ ${brl(activeSpent)} · ${activePct.toLocaleString('pt-BR')}% do teto`}</div>
    </div>
    <div>
-    <div class="gx-u-lbl">${isOver ? 'Excedente' : 'Saldo Livre'}</div>
-    <div class="gx-u-val ${isOver ? 'over' : ''}" style="font-size:1.18rem">${yenOnly(Math.abs(activeRem))}</div>
-    <div class="gx-u-sub">${isDay ? `Teto var.: ${yenOnly(activeCap)}` : `Teto R$ 20.000 (${yenOnly(getOrcamentoTetoYen())})`}</div>
+    <div class="gx-u-lbl">${isOver ? 'Excedente' : 'Saldo livre'}</div>
+    <div class="gx-u-val ${isOver ? 'over' : ''}" style="font-size:1.22rem">${yenOnly(Math.abs(activeRem))}</div>
+    <div class="gx-u-sub">${isDay ? `Teto var.: ${yenOnly(activeCap)}` : `Plan.: ${yenOnly(ORCAMENTO)}`}</div>
    </div>
   </div>
   <div class="gx-bud-bar"><i class="${isOver ? 'over' : (activePct >= 80 ? 'warn' : '')}" style="width:${Math.min(100, activePct)}%"></i></div>
@@ -10145,7 +11163,6 @@ function renderGastos() {
  const quickPresets = [[500, 'Konbini'], [1000, 'Metrô'], [1500, 'Ramen']];
  $('gx-sc').innerHTML = quickPresets.map(([v, lbl]) => `<button type="button" data-gxv="${v}"><b>¥ ${v.toLocaleString('pt-BR')} · ${lbl}</b><span>${brl(v)}</span></button>`).join('');
  $('gx-sc').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('cjpy').value = b.dataset.gxv; $('cjpy').dispatchEvent(new Event('input')); };
- if ($('gx-conv-rate-tag')) $('gx-conv-rate-tag').textContent = `1¥ = R$ ${Number(TAXA).toFixed(4).replace('.', ',')}`;
 
  // Distributions
  const GXC = {alimentacao: '#E0443B', hospedagem: '#A68265', compras: '#F5B83D', transporte: '#6677F6', ingresso: '#34D399', outro: '#95A0AC'};
@@ -10192,7 +11209,8 @@ function renderGastos() {
 
  const filtered = E.gastos.filter(g => (E.histCatF === 'Todas' || g.cat === E.histCatF) && (E.histMetF === 'Todos' || g.met === E.histMetF) && (!E.histOnlyDay || Number(g.dia) === E.diaV));
  const gs = E.allHist ? filtered : filtered.slice(-5);
- $('btn-toggle-hist').textContent = E.allHist ? 'Recentes' : `Todos (${filtered.length})`; $('btn-toggle-hist').classList.toggle('is-hidden', E.gastos.length === 0);
+ $('btn-toggle-hist').innerHTML = (E.allHist ? 'Recentes ' : `Ver todos (${filtered.length}) `) + svgIcon('chevronRight', 'ui-ico-sm');
+ $('btn-toggle-hist').classList.toggle('is-hidden', E.gastos.length === 0);
  $('hist-list').innerHTML = gs.length ? [...gs].reverse().map(g => {
   const catName = CAT_LABEL[g.cat] || g.cat;
   const metName = g.met === 'suica' ? 'Suica' : (g.met === 'cartao' ? 'Cartão' : 'Espécie');
@@ -10206,14 +11224,31 @@ function renderGastos() {
     <button type="button" class="hi-del" aria-label="Remover gasto" data-del-gasto="${esc(g.id)}">${svgIcon('close', 'ui-ico-sm')}</button>
    </div>
   </div>`;
- }).join('') : `<div class="empty-state-box"><p>Nenhum gasto registrado.</p>${hasHistFilter ? '<button type="button" class="mini-btn" id="btn-empty-clear-filters">Limpar filtros</button>' : ''}</div>`;
+ }).join('') : (hasHistFilter
+  ? `<div class="empty-state-box"><p>Nenhum lançamento para os filtros atuais.</p><button type="button" class="mini-btn" id="btn-empty-clear-filters" style="margin-top:8px">Limpar filtros</button></div>`
+  : `<div style="text-align:left;padding:4px 2px"><b style="display:block;font-size:0.96rem;color:var(--text);margin-bottom:4px">Seus gastos aparecerão aqui</b><p style="font-size:0.86rem;color:var(--text2);line-height:1.45">Registre alimentação, transporte, compras e outros gastos durante a viagem.</p></div>`);
  if ($('btn-empty-clear-filters')) $('btn-empty-clear-filters').onclick = () => { E.histCatF = 'Todas'; E.histMetF = 'Todos'; E.histOnlyDay = false; renderGastos(); };
 
  updateFXLabels();
  renderGruQuotaBox();
-  const gxHost=$('gastos-hero')||$('s-gastos')?.querySelector('.card');if(gxHost){let sw=$('gx-seg-box');if(!sw){sw=document.createElement('div');sw.id='gx-seg-box';sw.className='gx-seg-wrap';gxHost.appendChild(sw);}const sc={alimentacao:'#D4A359',transporte:'#67D8FF',compras:'#A5B4FC',ingresso:'#C44941',hospedagem:'#34D399',outro:'#9AA5B1'};const byC={};let tot=0;for(const g of E.gastos){const v=Number(g.v||0);if(v>0){byC[g.c]=(byC[g.c]||0)+v;tot+=v;}}if(tot>0){const ents=Object.entries(byC).sort((a,b)=>b[1]-a[1]);sw.innerHTML='<div class="gx-seg-bar">'+ents.map(([k,v])=>'<i style="width:'+(v/tot*100).toFixed(1)+'%;background:'+(sc[k]||'#9AA5B1')+'"></i>').join('')+'</div><div class="gx-seg-leg">'+ents.map(([k,v])=>'<span><b style="background:'+(sc[k]||'#9AA5B1')+'"></b>'+esc(CAT_LABEL[k]||k)+' '+Math.round(v/tot*100)+'%</span>').join('')+'</div>';}else{sw.innerHTML='';}}
- const gxFilt = $('s-gastos')?.querySelector('.g-filters, .gx-filters, #g-filters'); if (gxFilt) gxFilt.classList.toggle('is-hidden', E.gastos.length === 0);
-updateHeader('gastos');
+ const gxHost = $('gx-unified-hero');
+ if (gxHost) {
+  let sw = $('gx-seg-box');
+  if (!sw) { sw = document.createElement('div'); sw.id = 'gx-seg-box'; sw.className = 'gx-seg-wrap'; gxHost.appendChild(sw); }
+  const sc = {alimentacao: '#D4A359', transporte: '#67D8FF', compras: '#A5B4FC', ingresso: '#C54B42', hospedagem: '#2FA974', outro: '#9AA5B1'};
+  const byC = {}; let tot = 0;
+  for (const g of E.gastos) {
+   const v = Number(g.v || 0);
+   if (v > 0) { const ck = g.cat || 'outro'; byC[ck] = (byC[ck] || 0) + v; tot += v; }
+  }
+  if (tot > 0) {
+   const ents = Object.entries(byC).sort((a, b) => b[1] - a[1]);
+   sw.innerHTML = '<div class="gx-seg-bar">' + ents.map(([k, v]) => '<i style="width:' + (v / tot * 100).toFixed(1) + '%;background:' + (sc[k] || '#9AA5B1') + '"></i>').join('') + '</div><div class="gx-seg-leg">' + ents.map(([k, v]) => '<span><b style="background:' + (sc[k] || '#9AA5B1') + '"></b>' + esc(CAT_LABEL[k] || k) + ' ' + Math.round(v / tot * 100) + '%</span>').join('') + '</div>';
+  } else {
+   sw.innerHTML = '';
+  }
+ }
+ updateHeader('gastos');
 }
 
 function pushGasto(v, cat, desc, met, diaNum) {
@@ -10363,37 +11398,57 @@ function renderCK() {
  const tot = all.length, done = all.filter(c => E.ck[c.item]).length, pct = tot ? Math.round(done / tot * 100) : 0;
  $('ck-pct').textContent = `${pct}%`;
  $('ck-fill').style.width = `${pct}%`;
- $('ck-rest').innerHTML = `${CK_SVG('<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>', '#34D399')}<b class="mono">${done}/${tot}</b> prontos · <b class="mono">${tot - done}</b> restante(s)`;
+ $('ck-rest').innerHTML = `${CK_SVG('<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>', 'var(--ok)')}<b class="mono">${done}/${tot}</b> prontos · <b class="mono">${tot - done}</b> restante(s)`;
 
  const fil = getFilteredCK();
  const card = (c, idx) => {
   const on = !!E.ck[c.item], mt = CK_META[c.cat] || CK_META.Documentos;
-  return `<div class="ck-item-shell"><button type="button" role="checkbox" aria-checked="${on}" class="ck-item" data-ck-idx="${idx}"><div class="ckx-row1"><span class="ckx-cat" style="color:${mt.c}">${CK_SVG(mt.i)}${esc(c.cat)}</span><span class="hanko-stamp ${on ? 'ok' : 'muted'}">${on ? 'OK' : 'PENDENTE'}</span></div><div class="ckx-row2"><span class="ckx-box ${on ? 'on' : ''}">${on ? CK_SVG('<path d="m5 12 5 5 9-10"/>', '#0B120E') : ''}</span><div class="ckx-body"><h5 class="${on ? 'st' : ''}">${esc(c.item)}</h5><p>${esc(c.desc || `${c.qtd} · ${c.pri}`)}</p></div></div></button>${c.custom ? `<button type="button" class="ck-del-custom" data-del-ck="${esc(c.item)}">Remover</button>` : ''}</div>`;
+  return `<div class="ck-item-shell"><button type="button" role="checkbox" aria-checked="${on}" class="ck-item" data-ck-idx="${idx}"><div class="ckx-row1"><span class="ckx-cat" style="color:${mt.c}">${CK_SVG(mt.i)}${esc(c.cat)}</span><span class="hanko-stamp ${on ? 'ok' : 'muted'}">${on ? 'OK' : 'PENDENTE'}</span></div><div class="ckx-row2"><span class="ckx-box ${on ? 'on' : ''}">${on ? CK_SVG('<path d="m5 12 5 5 9-10"/>', '#FFFFFF') : ''}</span><div class="ckx-body"><h5 class="${on ? 'st' : ''}">${esc(c.item)}</h5><p>${esc(c.desc || `${c.qtd} · ${c.pri}`)}</p></div></div></button>${c.custom ? `<button type="button" class="ck-del-custom" data-del-ck="${esc(c.item)}">Remover</button>` : ''}</div>`;
  };
 
+ const isOverview = ['Todos', 'Pendentes', 'Concluídos', 'Pré-viagem'].includes(E.ckCat);
  let html = '';
+ if (!isOverview) {
+  html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px"><button type="button" class="ed-ck-back" id="btn-ck-back-cats">${svgIcon('arrowLeft', 'ui-ico-sm')} Categorias</button><span class="ed-kicker" style="margin:0">${esc(E.ckCat)} · <span class="mono">${fil.filter(c => E.ck[c.item]).length}/${fil.length}</span></span></div>`;
+ }
  if (!fil.length) {
-  html = `<div class="card empty-state-box"><p>Nenhum item em "${esc(E.ckCat)}".</p><button type="button" class="mini-btn" id="btn-ck-empty-reset">Mostrar todos</button></div>`;
- } else if (['Todos', 'Pendentes', 'Concluídos', 'Pré-viagem'].includes(E.ckCat)) {
+  html += `<div class="card empty-state-box"><p>Nenhum item em "${esc(E.ckCat)}".</p><button type="button" class="mini-btn" id="btn-ck-empty-reset">Mostrar todos</button></div>`;
+ } else if (isOverview) {
   const ix = fil.map((c, idx) => ({c, idx})).sort((a, b) => CK_ORD.indexOf(a.c.cat) - CK_ORD.indexOf(b.c.cat));
   const isRes = x => x.c.cat === 'Reservas';
   const isMao = x => !isRes(x) && String(x.c.momento || '').includes('embarque');
   window.__ckOpenGrp = window.__ckOpenGrp || {};
-   
-   const grp = (t, arr, gi) => arr.length ? `<details class="ck-bag-group${prevGi === gi ? ' no-anim' : ''}" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span>${t}</span><span class="mono" style="margin-left:auto">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
-  const icoMao = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--info-bg);color:var(--info-ink);margin-right:8px;flex-shrink:0">' + svgIcon('bag', 'ui-ico-sm') + '</span>';
-   const icoDesp = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--ok-bg);color:var(--ok);margin-right:8px;flex-shrink:0">' + svgIcon('box', 'ui-ico-sm') + '</span>';
-   const icoRes = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-right:8px;flex-shrink:0">' + svgIcon('ticket', 'ui-ico-sm') + '</span>';
-   const resArr = ix.filter(isRes), maoArr = ix.filter(isMao), despArr = ix.filter(x => !isRes(x) && !isMao(x));
-   html = (resArr.length ? grp(icoRes + 'Etapa 1 · Reservas & Prazos', resArr, 0) : '')
-    + grp(icoMao + (resArr.length ? 'Etapa 2' : 'Etapa 1') + ' · Mala de bordo', maoArr, resArr.length ? 1 : 0)
-    + grp(icoDesp + (resArr.length ? 'Etapa 3' : 'Etapa 2') + ' · Mala despachada', despArr, resArr.length ? 2 : 1);
+  const grp = (ico, title, sub, arr, gi) => arr.length ? `<details class="ck-bag-group${prevGi === gi ? ' no-anim' : ''}" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span class="ed-ico-tile">${ico}</span><span class="ed-sum-txt" style="flex:1;min-width:0"><b>${title}</b><small>${sub}</small></span><span class="ed-row-chev" style="margin-left:auto"><span class="mono">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
+  const resArr = ix.filter(isRes), maoArr = ix.filter(isMao), despArr = ix.filter(x => !isRes(x) && !isMao(x));
+  const bagStackHtml = (resArr.length ? grp(svgIcon('ticket', 'ui-ico-sm'), 'Etapa 1 · Reservas & Prazos', 'Ingressos, passes e confirmações', resArr, 0) : '')
+   + grp(svgIcon('bag', 'ui-ico-sm'), `${resArr.length ? 'Etapa 2' : 'Etapa 1'} · Mala de bordo`, 'Itens essenciais para o voo', maoArr, resArr.length ? 1 : 0)
+   + grp(svgIcon('box', 'ui-ico-sm'), `${resArr.length ? 'Etapa 3' : 'Etapa 2'} · Mala despachada`, 'Vestuário e objetos maiores', despArr, resArr.length ? 2 : 1);
+  if (bagStackHtml) {
+   html += `<div class="ed-sec-row"><h4 class="ed-sec-title">Por bagagem</h4></div><div class="ed-group ck-bag-stack">${bagStackHtml}</div>`;
+  }
+  const catSub = {
+   'Documentos': 'Passaporte, seguro e reservas',
+   'Eletrônicos': 'Adaptadores, carregadores e eSIM',
+   'Roupas': 'Camadas para o clima de outono',
+   'Bolsas': 'Mochila diária e organizadores',
+   'Saúde': 'Prescrições e cuidados básicos',
+   'Farmácia': 'Remédios e primeiros socorros'
+  };
+  const catsHtml = CK_ORD.filter(k => k !== 'Reservas').map(cat => {
+   const mt = CK_META[cat] || CK_META.Documentos;
+   const catItems = all.filter(c => c.cat === cat);
+   const catDone = catItems.filter(c => E.ck[c.item]).length;
+   return `<button type="button" class="ed-row" data-ck-pick-cat="${esc(cat)}"><span class="ed-ico-tile">${CK_SVG(mt.i, mt.c)}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(cat)}</span><span class="ed-row-sub">${esc(catSub[cat] || 'Itens essenciais')}</span></span><span class="ed-row-chev"><span class="mono">${catDone}/${catItems.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`;
+  }).join('');
+  html += `<div class="ed-sec-row"><h4 class="ed-sec-title">Categorias</h4></div><div class="ed-group">${catsHtml}</div>`;
  } else {
-  html = fil.map((c, i) => card(c, i)).join('');
+  html += fil.map((c, i) => card(c, i)).join('');
  }
  const quickBar = '<div class="ck-quick-bar">' + ['Todos', 'Pendentes', 'Concluídos'].map(k => '<button type="button" class="ck-quick-chip ' + (E.ckCat === k ? 'active' : '') + '" data-ck-quick="' + k + '">' + k + '</button>').join('') + '</div>';
  $('ck-list').innerHTML = quickBar + html + '<div class="ckx-add-wrap"><button type="button" class="add-btn" id="btn-open-add-ck">+ Adicionar Item</button></div>';
  $('ck-list').querySelectorAll('[data-ck-quick]').forEach(b => { b.onclick = () => { E.ckCat = b.dataset.ckQuick; renderCK(); }; });
+ $('ck-list').querySelectorAll('[data-ck-pick-cat]').forEach(b => { b.onclick = () => { E.ckCat = b.dataset.ckPickCat; renderCK(); }; });
+ if ($('btn-ck-back-cats')) $('btn-ck-back-cats').onclick = () => { E.ckCat = 'Todos'; renderCK(); };
  if (prevGi >= 0) { const curOpen = $('ck-list')?.querySelector('details.ck-bag-group[open]'); if (curOpen) curOpen.scrollTop = prevScroll; }
  $('ck-list').querySelectorAll('details.ck-bag-group[data-ck-gi]').forEach(d => { d.addEventListener('toggle', () => { window.__ckOpenGrp[Number(d.dataset.ckGi)] = d.open; }); });
  $('btn-open-add-ck').onclick = () => { $('ck-new-item').value = ''; $('ck-new-desc').value = ''; $('ck-new-err').classList.add('is-hidden'); setModalOpen('add-ck-modal', true); };
@@ -10435,7 +11490,9 @@ function renderTakkyubinCardsHtml() {
 function renderGuias() {
  const validTabs = ['todos', 'sos', 'frases', 'reservas', 'transporte', 'guias'];
  const tab = validTabs.includes(E.infoTab) ? E.infoTab : 'todos';
- const show = k => tab === 'todos' || tab === k;
+ const autoOpenSos = tab === 'sos';
+ if (E.infoTab !== 'todos') E.infoTab = 'todos';
+ const show = () => true;
  const ic = n => svgIcon(n, 'ui-ico');
  const card = (i, t, d) => `<div class="inf-card"><div class="inf-ic">${ic(i)}</div><div class="inf-tx"><h5>${esc(t)}</h5><p>${esc(d)}</p></div></div>`;
  const td = (i, arr) => (arr || []).map(x => card(i, x.t, x.d));
@@ -10455,22 +11512,48 @@ function renderGuias() {
  const cont = td('shield', GUIAS.contingencia);
  const frases = GUIAS.frases_jp || [];
  const vals = GUIAS.valores_moeda_jp || [];
+ const gastro = GUIAS.gastronomia || [];
+ const lojas = GUIAS.lembrancinhas_eletronicos || [];
  const tel = c => String(c).replace(/[^+\d]/g, '');
  const cons = (GUIAS.emergencias || []).filter(e => /^\s*\+?\d/.test(String(e.c).trim()));
  const totalSaved = DIAS.length + getAllCK().length + HOTEIS.length + frases.length + E.gastos.length;
-
- const acc = (i, t, body, open = false) => {
-  const c = {alert: 'sos', health: 'sos', shield: 'sos', hotel: 'hoteis', cash: 'frases', phone: 'frases', train: 'transporte', box: 'dados'}[i] || 'guias';
-  return `<div class="acc-card inf-acc-${c}"><button type="button" class="acc-btn" data-acc="1" aria-expanded="${!!open}"><span class="acc-btn-left">${ic(i)}<span>${t}</span></span><span class="acc-chev" aria-hidden="true"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="acc-panel ${open ? 'open' : ''}">${body}</div></div>`;
- };
  const row = arr => arr.map(x => `<div class="acc-row"><b>${esc(x.t)}:</b> ${esc(x.d)}</div>`).join('');
 
  const q = norm(E.infoSearch || '').trim();
- const matchQ = (...parts) => !q || norm(parts.join(' ')).includes(q);
-
- let h = '';
- const blocks = [];
  const autoOpen = false;
+ let frasesBlock = '', emergenciaBlock = '', taxiBlock = '', tradutorBlock = '', ienesBlock = '';
+ let bagagemBlock = '', etiquetaBlock = '', gastroBlock = '', lojasBlock = '', contBlock = '', alfandegaBlock = '';
+
+ if (show('frases')) {
+  const trQuickBox = `<div class="tr-quick-box" style="margin-bottom:0">
+   <input type="text" class="fi" id="tr-quick-inp" placeholder="Digite em português ou japonês (PT ⇄ JP)..." aria-label="Texto para traduzir no Google Tradutor">
+   <div class="tr-quick-btns">
+    <button type="button" class="mini-btn" data-tr-dir="pt-ja">PT → JP</button>
+    <button type="button" class="mini-btn" data-tr-dir="ja-pt">JP → PT</button>
+    <button type="button" class="mini-btn" data-tr-dir="speak">Ouvir JP</button>
+   </div>
+   <p style="font-size:0.74rem;color:var(--text3);margin:0">Abre o Google Tradutor com o texto preenchido (online) ou pronuncia em voz alta em japonês.</p>
+  </div>`;
+  tradutorBlock = maAcc('phone', '#67D8FF', 'Tradutor rápido', 'Google / Voz', trQuickBox, false, '', 'Português ⇄ Japonês com leitura em voz');
+
+  const frasesBody = frases.map((fr, i) => {
+   const urg = /m[eé]dic|socorro|ajuda|alergia/i.test(fr.pt);
+   return `<div class="washi-meishi">
+    <div class="washi-meishi-kicker">${urg ? 'URGÊNCIA · ' : ''}${esc(fr.pt)}</div>
+    <div class="washi-meishi-jp">${esc(fr.jp)}</div>
+    <div class="washi-meishi-romaji">${esc(fr.romaji)}</div>
+    <div class="washi-meishi-actions">
+     <button type="button" class="washi-btn primary" data-show-phrase="${i}">Tela Cheia</button>
+     <button type="button" class="washi-btn" data-speak-phrase="${i}">Ouvir JP</button>
+     <button type="button" class="washi-btn" data-copy-phrase="${esc(fr.jp)}">Copiar JP</button>
+    </div>
+   </div>`;
+  }).join('');
+  frasesBlock = maAcc('globe', 'var(--info-ink)', 'Cartão em japonês · Frases JP<span class="noren-jp" aria-hidden="true">日本語</span>', `${frases.length} offline`, frasesBody, autoOpen, '', 'Frases essenciais com tela cheia e áudio');
+
+  const valsBody = `<div class="inf-list">${vals.map(v => `<div class="inf-card"><div class="inf-ic">${ic('cash')}</div><div class="inf-tx"><h5>${esc(v.kanji)} — <span style="color:var(--warn)">${esc(v.romaji)}</span> (${esc(v.jp)})</h5><p><b>${esc(v.valor)}</b> · ${esc(v.uso)}</p></div></div>`).join('')}</div>`;
+  ienesBlock = maAcc('cash', 'var(--warn)', 'Ienes', `${vals.length} refs`, valsBody, false, '', 'Notas, moedas e valores de referência');
+ }
 
  if (show('sos')) {
   const consJpAddr = '〒107-8633 東京都港区北青山2-11-12';
@@ -10491,7 +11574,7 @@ function renderGuias() {
    <div class="inf-seg-box"><b>Seguro viagem</b><p style="margin-top:4px">Salve apólice e telefone de emergência offline no Cofre de Vouchers.</p></div>
    <div class="inf-hosp"><b>St. Luke's International Hospital</b><p style="margin-top:4px">聖路加国際病院 (Tsukiji, Chuo-ku) — Pronto-socorro internacional.</p><div class="inf-hb"><a href="tel:+81335415151">${ic('phone')}+81 3-3541-5151</a><a href="https://hospital.luke.ac.jp/eng/" target="_blank" rel="noopener noreferrer">Site oficial</a><a href="https://www.google.com/maps/search/?api=1&query=St.+Luke%27s+International+Hospital+Tokyo" target="_blank" rel="noopener noreferrer">${PIN_SVG}Mapa</a></div></div>
   </div>`;
-  blocks.push(maAcc('alert', '#F87171', 'Emergência', 'Emergência', consBody, autoOpen));
+  emergenciaBlock = maAcc('alert', '#E0443B', 'Emergência', 'SOS', consBody, autoOpenSos, '', 'Polícia 110, resgate 119 e Consulado');
 
   const taxiBody = HOTEIS.map((ht, idx) => {
    const fullJp = `${ht.jpName}\n${ht.jpAddr}`;
@@ -10507,81 +11590,69 @@ function renderGuias() {
     </div>
    </div>`;
   }).join('');
-  blocks.push(maAcc('hotel', 'var(--warn)', 'Táxi JP<span class="noren-jp" aria-hidden="true">運転手</span>', `${HOTEIS.length} hotéis`, taxiBody, autoOpen));
-  blocks.push(maAcc('shield', 'var(--text2)', 'Contingência', `${cont.length} dicas`, `<div class="inf-list">${cont.join('')}</div>`, false));
- }
-
- if (show('frases')) {
-  const trQuickBox = `<div class="tr-quick-box" style="margin-bottom:0">
-   <input type="text" class="fi" id="tr-quick-inp" placeholder="Digite em português ou japonês (PT ⇄ JP)..." aria-label="Texto para traduzir no Google Tradutor">
-   <div class="tr-quick-btns">
-    <button type="button" class="mini-btn" data-tr-dir="pt-ja">PT → JP</button>
-    <button type="button" class="mini-btn" data-tr-dir="ja-pt">JP → PT</button>
-    <button type="button" class="mini-btn" data-tr-dir="speak">Ouvir JP</button>
-   </div>
-   <p style="font-size:0.74rem;color:var(--text3);margin:0">Abre o Google Tradutor com o texto preenchido (online) ou pronuncia em voz alta em japonês.</p>
-  </div>`;
-  blocks.push(maAcc('phone', '#67D8FF', 'Tradutor', 'Google / Voz', trQuickBox, false));
-  const frasesBody = frases.map((fr, i) => {
-   const urg = /m[eé]dic|socorro|ajuda|alergia/i.test(fr.pt);
-   return `<div class="washi-meishi">
-    <div class="washi-meishi-kicker">${urg ? 'URGÊNCIA · ' : ''}${esc(fr.pt)}</div>
-    <div class="washi-meishi-jp">${esc(fr.jp)}</div>
-    <div class="washi-meishi-romaji">${esc(fr.romaji)}</div>
-    <div class="washi-meishi-actions">
-     <button type="button" class="washi-btn primary" data-show-phrase="${i}">Tela Cheia</button>
-     <button type="button" class="washi-btn" data-speak-phrase="${i}">Ouvir JP</button>
-     <button type="button" class="washi-btn" data-copy-phrase="${esc(fr.jp)}">Copiar JP</button>
-    </div>
-   </div>`;
-  }).join('');
-  blocks.push(maAcc('phone', 'var(--info-ink)', 'Frases JP<span class="noren-jp" aria-hidden="true">日本語</span>', `${frases.length} offline`, frasesBody, autoOpen));
-  const valsBody = `<div class="inf-list">${vals.map(v => `<div class="inf-card"><div class="inf-ic">${ic('cash')}</div><div class="inf-tx"><h5>${esc(v.kanji)} — <span style="color:var(--warn)">${esc(v.romaji)}</span> (${esc(v.jp)})</h5><p><b>${esc(v.valor)}</b> · ${esc(v.uso)}</p></div></div>`).join('')}</div>`;
-  blocks.push(maAcc('cash', 'var(--warn)', 'Ienes', `${vals.length} refs`, valsBody, false));
- }
-
- if (show('reservas')) {
-  const m = computeSmartMetrics();
-  const pend = m.reservasOrdenadas.filter(r => !r.concluida);
-  const resBody = `<div class="res-legend">
-   <div><b>Confirmado:</b> emitido/salvo</div><div><b>A reservar:</b> pendente no prazo</div>
-   <div><b>A validar:</b> clima/janela/regra</div><div><b>Não aplicável:</b> dispensado</div>
-  </div>` + m.reservasOrdenadas.map(r => `<div class="card${r.concluida ? ' card-done' : ''}">
-   <div class="res-card-head"><h4>${r.dia > 0 ? `D${r.dia} · ` : ''}${esc(r.item)}</h4><button type="button" class="res-status-btn ${r.status}" data-toggle-res="${esc(r.key)}" title="Toque para alternar status">${RES_STATUS_META[r.status].label}</button></div>
-   <p>${esc(r.canal)} · Prazo: ${esc(r.prazo)}</p>
-   ${r.url ? `<div style="margin-top:8px"><a class="ext-link-btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Acessar ${esc(r.canal)}</a></div>` : ''}
-  </div>`).join('');
- }
-
- if (show('transporte')) {
-  const transpCards = [
-   ['card', 'Cartão IC (Suica / PASMO)', '1 cartão por pessoa. Compre na máquina JR East ou adicione na Apple/Google Wallet.'],
-   ['phone', 'eSIM & Mapas Offline', 'Ative o eSIM na chegada com Roaming ligado. Baixe mapas e japonês offline antes do voo.'],
-   ['alert', 'Último Trem (Shuden · 00:30–00:50)', 'Trens param entre 23:30 e 00:50. Perdeu? Use o cartão Washi do hotel para táxi.'],
-   ['train', 'Shinkansen & Passes (D10, D16–D20)', 'D10: SmartEX EX Hayatoku 21 (assentos E/D p/ Fuji). D16–D20: Kansai-Hiroshima Area Pass. Malas >160 cm exigem reserva de bagageiro.']
-  ].map(x => card(...x));
-  const backupBody = `<div class="ut-storage-card" style="margin:0;border:none;padding:0;background:transparent">
-   <h4 style="margin:0 0 4px" class="mono">${totalSaved} itens salvos offline</h4>
-   <p>Gastos, checklist, status de reservas e notas ficam gravados no dispositivo.</p>
-   <div class="ut-st-grid">
-    <button type="button" class="backup-btn primary" data-ut-action="export-json">Exportar JSON</button>
-    <button type="button" class="backup-btn" data-ut-action="export-pdf">Salvar PDF</button>
-    <button type="button" class="backup-btn" data-ut-action="export-csv">Exportar CSV</button>
-    <button type="button" class="backup-btn" data-open-dados="backup">Restaurar Backup</button>
-   </div>
-   <button type="button" class="backup-btn" data-ut-action="factory-reset" style="margin-top:10px;width:100%;border-color:var(--bad-border);background:var(--bad-bg);color:#FF948D">${svgIcon('refresh', 'ui-ico-sm')}<span>Zerar tudo (primeiro acesso)</span></button>
-  </div>`;
+  taxiBlock = maAcc('hotel', 'var(--warn)', 'Táxi JP · Hotéis<span class="noren-jp" aria-hidden="true">運転手</span>', `${HOTEIS.length} hotéis`, taxiBody, autoOpen, '', 'Cartões Washi em japonês para o motorista');
+  contBlock = maAcc('shield', 'var(--text2)', 'Contingência', `${cont.length} dicas`, `<div class="inf-list">${cont.join('')}</div>`, false, '', 'Planos alternativos para chuva ou atrasos');
  }
 
  if (show('guias')) {
-  blocks.push(maAcc('bag', 'var(--ok)', 'Bagagem', `${bagIntl.length} regras`, `<div class="inf-list">${bagIntl.join('')}</div>`, autoOpen));
-  blocks.push(maAcc('info', 'var(--info-ink)', 'Etiqueta', `${restNormas.length} itens`, `<div class="inf-list">${restNormas.join('')}<div class="reference-note"><b>Fonte oficial · Japan Customs</b><p>Reconfirme regras e pontos de atendimento antes de viajar.</p><a class="ext-link-btn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">Regras tax-free</a></div></div>`, false));
-  blocks.push(maAcc('meal', 'var(--ok)', 'Gastronomia', `${GUIAS.gastronomia.length} locais`, GUIAS.gastronomia.map(g => `<div class="acc-row"><b>${esc(g.nome)}</b><p class="acc-item-p">${esc(g.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
-  blocks.push(maAcc('phone', '#67D8FF', 'Lojas', `${GUIAS.lembrancinhas_eletronicos.length} lojas`, GUIAS.lembrancinhas_eletronicos.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false));
-  blocks.push(maAcc('bag', 'var(--text2)', 'Alfândega', 'US$ 1.000', row(GUIAS.alfandega_brasil || []), false));
+  const tkHtml = TAKKYUBIN_CARDS.length ? `<div class="tk-wrap" style="margin-top:12px">${renderTakkyubinCardsHtml()}</div>` : '';
+  bagagemBlock = maAcc('bag', 'var(--ok)', 'Bagagem & Takkyubin', `${bagIntl.length + TAKKYUBIN_CARDS.length} itens`, `<div class="inf-list">${bagIntl.join('')}</div>${tkHtml}`, autoOpen, '', 'Regras de voo e cartões de despacho entre hotéis');
+  etiquetaBlock = maAcc('info', 'var(--info-ink)', 'Etiqueta', `${restNormas.length} itens`, `<div class="inf-list">${restNormas.join('')}<div class="reference-note"><b>Fonte oficial · Japan Customs</b><p>Reconfirme regras e pontos de atendimento antes de viajar.</p><a class="ext-link-btn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">Regras tax-free</a></div></div>`, false, '', 'Trens, onsen, lixo, tax-free e costumes');
+  gastroBlock = maAcc('meal', 'var(--ok)', 'Gastronomia', `${gastro.length} locais`, gastro.map(g => `<div class="acc-row"><b>${esc(g.nome)}</b><p class="acc-item-p">${esc(g.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false, '', 'Restaurantes, mercados e especialidades');
+  lojasBlock = maAcc('bag', '#67D8FF', 'Lojas & Compras', `${lojas.length} lojas`, lojas.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false, '', 'Eletrônicos, farmácias e presentes');
+  alfandegaBlock = maAcc('doc', 'var(--text2)', 'Alfândega Brasil (GRU)', 'US$ 1.000', row(GUIAS.alfandega_brasil || []), false, '', 'Cota de isenção e regras de retorno');
  }
 
- h += `<div class="hoje-acc-stack">${blocks.join('')}</div>`;
+ const blocks = [
+  frasesBlock,
+  emergenciaBlock,
+  taxiBlock,
+  tradutorBlock,
+  ienesBlock,
+  bagagemBlock,
+  etiquetaBlock,
+  gastroBlock,
+  lojasBlock,
+  contBlock,
+  alfandegaBlock
+ ].filter(Boolean);
+
+ const quickRows = [
+  {q: 'Takkyubin', ico: 'hotel', title: 'Saída do hotel', sub: 'Check-out e envio de malas entre cidades'},
+  {q: 'Suica', ico: 'card', title: 'Saque / Suica', sub: 'Recarga IC no celular e caixas 7-Bank'},
+  {q: 'Shinkansen', ico: 'train', title: 'Shinkansen', sub: 'SmartEX, assentos e passes regionais'},
+  {q: 'Tax-Free', ico: 'doc', title: 'Tax-Free', sub: 'Passaporte físico e compras isentas'}
+ ].map(it => `<button type="button" class="ed-row" data-uteis-q="${esc(it.q)}"><span class="ed-ico-tile">${svgIcon(it.ico, 'ui-ico-sm')}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(it.title)}</span><span class="ed-row-sub">${esc(it.sub)}</span></span><span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`).join('');
+
+ let h = `<div class="ed-head">
+  <div class="ed-kicker">Tudo à mão</div>
+  <h1 class="ed-title">Úteis</h1>
+  <p class="ed-sub">Informações práticas para a viagem.</p>
+ </div>
+ <div class="ed-banner">
+  <img src="./assets/hero-uteis.jpg" alt="Guia prático e referências para o Japão" loading="eager">
+  <span class="ed-banner-cap">Tudo à mão</span>
+ </div>
+ <button type="button" class="ed-search-bar" id="btn-uteis-search" aria-label="Buscar no roteiro, guias e checklists">
+  ${svgIcon('search', 'ui-ico-sm')}
+  <span>Busca e perguntas</span>
+ </button>
+ <div class="ed-sec-row"><h4 class="ed-sec-title">Acesso rápido</h4></div>
+ <div class="ed-group">${quickRows}</div>
+ <div class="ed-sec-row"><h4 class="ed-sec-title">Para consultar</h4></div>
+ <div class="hoje-acc-stack ed-drawer-stack" id="uteis-drawers-stack">${blocks.join('')}</div>
+ <div class="ed-sec-row"><h4 class="ed-sec-title">Ajustes e arquivo</h4></div>
+ <div class="ed-group">
+  <button type="button" class="ed-row" data-open-dados="backup">
+   <span class="ed-ico-tile">${svgIcon('grid', 'ui-ico-sm')}</span>
+   <span class="ed-row-copy">
+    <span class="ed-row-title">Dados, Reservas, Tema &amp; Backup</span>
+    <span class="ed-row-sub"><span class="mono">${totalSaved}</span> itens salvos offline · Tema ${E.theme === 'washi' ? 'Washi (claro)' : 'Sumi (escuro)'}</span>
+   </span>
+   <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
+  </button>
+ </div>`;
+
  $('info-guias').innerHTML = h;
  if (q) {
   let hits = 0;
@@ -10590,8 +11661,8 @@ function renderGuias() {
    det.classList.toggle('is-hidden', !ok);
    if (ok) { det.open = true; hits++; }
   });
-  if (!hits) {
-   $('info-guias').innerHTML = `<div class="card empty-state-box"><p>Nenhum resultado para "${esc(E.infoSearch)}".</p><button type="button" class="mini-btn" id="btn-info-empty-clear">Limpar busca</button></div>`;
+  if (!hits && $('uteis-drawers-stack')) {
+   $('uteis-drawers-stack').innerHTML = `<div class="card empty-state-box" style="border:none;box-shadow:none"><p>Nenhum resultado para "${esc(E.infoSearch)}".</p><button type="button" class="mini-btn" id="btn-info-empty-clear">Limpar busca</button></div>`;
    $('btn-info-empty-clear').onclick = () => { E.infoSearch = ''; renderGuias(); };
   }
  }
@@ -10966,7 +12037,7 @@ function openDados(tab) {
 // ===== BOOTSTRAP & EVENTS =====
 document.addEventListener('DOMContentLoaded', () => {
  load();
- applyTheme(E.theme || 'sumi');
+ applyTheme(E.theme || 'washi');
  let hasSavedState = false;
  try { hasSavedState = Boolean(localStorage.getItem('j27')); } catch (_) {}
  if (!hasSavedState) { const d0 = getDia(); E.diaV = d0; E.rotDia = d0; } else { E.rotDia = E.diaV; }
@@ -11077,7 +12148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const qa = answerTabiQuestion(raw);
     if (qa && !qa.isGeneric && qa.html) {
      smartQaBind = qa.bind;
-     scored.push({score: 100, html: '<div class="gs-item" style="border-color:var(--accent-border);background:var(--accent-soft);flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;width:100%;align-items:center"><span class="gs-item-title">Resposta rápida</span><span class="gs-cat-tag" style="color:var(--accent-ink);border-color:var(--accent-border)">Inteligente</span></div><div class="gs-item-sub" style="color:var(--text);font-size:13px">' + qa.html + '</div></div>'});
+     scored.push({score: 100, html: '<div class="gs-item" style="border-color:var(--accent-border);background:var(--accent-soft);flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;width:100%;align-items:center"><span class="gs-item-title">Resposta rápida</span><span class="gs-cat-tag" style="color:var(--accent);border-color:var(--accent-border)">Inteligente</span></div><div class="gs-item-sub" style="color:var(--text);font-size:13px">' + qa.html + '</div></div>'});
     }
    }
   } catch (_) {}
@@ -11146,12 +12217,15 @@ document.addEventListener('DOMContentLoaded', () => {
    : '<div class="gs-item-sub" style="padding:8px 2px">Nenhum resultado encontrado. Tente palavras-chave como "ramen", "Disney", "mala", "Suica" ou "hotel".</div>';
   if (smartQaBind) smartQaBind(resEl);
  };
- const openGlobalSearch = () => {
+ const openGlobalSearch = (q = '') => {
   setModalOpen('global-search-modal', true);
+  if (typeof q === 'string' && q && $('gs-input')) $('gs-input').value = q;
+  else if (typeof q === 'string' && q === '' && $('gs-input') && document.activeElement?.id === 'btn-uteis-search') $('gs-input').value = '';
   ensureGuiasLoaded().then(() => runGlobalSearch($('gs-input')?.value || ''));
   setTimeout(() => $('gs-input')?.focus(), 60);
  };
- $('btn-global-search').onclick = openGlobalSearch;
+ window.openGlobalSearchWithQuery = openGlobalSearch;
+ $('btn-global-search').onclick = () => openGlobalSearch();
  $('btn-close-gs').onclick = () => setModalOpen('global-search-modal', false);
  $('global-search-bg').onclick = () => setModalOpen('global-search-modal', false);
  $('gs-input').addEventListener('input', e => runGlobalSearch(e.target.value));
@@ -11191,6 +12265,7 @@ document.addEventListener('DOMContentLoaded', () => {
  $('btn-theme-toggle').onclick = () => {
   const next = E.theme === 'washi' ? 'sumi' : 'washi';
   applyTheme(next); save();
+  if (activeScreen === 'info') renderGuias();
   if (activeScreen === 'roteiro' && routeViewMode === 'map') {
    renderMapCanvas({ skipFit: true });
   }
@@ -11304,7 +12379,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (sd) { setSelectedDia(Number(sd.dataset.rtDia)); $('roteiro-body').scrollIntoView({block: 'start'}); return; }
   if (e.target.closest('[data-rt-detail]')) { openDayModal(E.rotDia); return; }
   if (e.target.closest('[data-rt-wx]')) { const dd = DIAS[E.rotDia - 1]; if (dd) loadWx(dd, true); return; }
-  const card = e.target.closest('.day-card');
+  const card = e.target.closest('.day-card, [data-modal-dia]');
   if (card) openDayModal(Number(card.dataset.modalDia));
  });
 
@@ -11485,6 +12560,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
  });
  $('info-guias').addEventListener('click', e => {
+  if (e.target.closest('#btn-uteis-search')) {
+   if ($('gs-input')) $('gs-input').value = '';
+   window.openGlobalSearchWithQuery?.('');
+   return;
+  }
+  const uq = e.target.closest('[data-uteis-q]');
+  if (uq) {
+   window.openGlobalSearchWithQuery?.(uq.dataset.uteisQ || '');
+   return;
+  }
   const tb = e.target.closest('[data-info-tab]');
   if (tb) { E.infoTab = tb.dataset.infoTab; save(); renderGuias(); return; }
   const resBtn = e.target.closest('[data-toggle-res]');
