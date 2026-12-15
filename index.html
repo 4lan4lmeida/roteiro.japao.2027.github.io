@@ -4713,6 +4713,451 @@ html[data-theme="washi"] #hdr .hdr-txt:hover {
 }
 /* === END REDESIGN EDITORIAL HEADER V59 === */
 
+/* === REDESIGN EDITORIAL EIXO FERROVIARIO V60 === */
+#hoje-rail-acc[open] > summary {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+#hoje-rail-acc[open] > summary .hoje-sum-ico {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+}
+#hoje-rail-acc[open] > summary .hoje-sum-ico > svg {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 11px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+#hoje-rail-acc[open] > summary .hoje-sum-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+}
+#hoje-rail-acc[open] > .hoje-acc-body {
+  padding: 14px 16px calc(124px + var(--safe-bot)) !important;
+  gap: 0 !important;
+}
+
+#hoje-rail-acc .rail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 1. Station Signboard + Vertical Diagram Card */
+#hoje-rail-acc .rail-diagram-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  padding: 0;
+}
+#hoje-rail-acc .rail-diagram-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--line-c, var(--info));
+}
+#hoje-rail-acc .rail-line-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+#hoje-rail-acc .rail-line-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+#hoje-rail-acc .rail-ring-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3.5px solid var(--line-c, var(--info));
+  background: var(--bg);
+  color: var(--text);
+  font: 800 13px/1 var(--font-mono);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#hoje-rail-acc .rail-line-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+#hoje-rail-acc .rail-line-title {
+  margin: 0;
+  font: 800 15.5px/1.2 var(--font-sans);
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+#hoje-rail-acc .rail-line-sub {
+  margin: 0;
+  font: 500 12px/1.35 var(--font-sans);
+  color: var(--text3);
+}
+#hoje-rail-acc .rail-line-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+#hoje-rail-acc .rail-meta-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  font: 700 11px/1.1 var(--font-mono);
+  white-space: nowrap;
+}
+#hoje-rail-acc .rail-meta-time {
+  font: 600 11px/1.1 var(--font-mono);
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Seamless Connected Route Diagram */
+#hoje-rail-acc .rail-axis-list {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 14px 10px;
+  margin: 0;
+}
+#hoje-rail-acc .rail-node {
+  display: grid;
+  grid-template-columns: 44px 20px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: stretch;
+  margin: 0;
+}
+#hoje-rail-acc .rail-node-time {
+  text-align: right;
+  padding-top: 12px;
+  font: 700 12px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text3);
+}
+#hoje-rail-acc .rail-track-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+#hoje-rail-acc .rail-track-col::before,
+#hoje-rail-acc .rail-track-col::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  background: color-mix(in srgb, var(--line-c, var(--info)) 52%, transparent);
+  pointer-events: none;
+}
+#hoje-rail-acc .rail-track-col::before {
+  top: 0;
+  height: 20px;
+}
+#hoje-rail-acc .rail-track-col::after {
+  top: 20px;
+  bottom: 0;
+}
+#hoje-rail-acc .rail-node:first-child .rail-track-col::before {
+  display: none;
+}
+#hoje-rail-acc .rail-node:last-child .rail-track-col::after {
+  display: none;
+}
+#hoje-rail-acc .rail-dot {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--line-c, var(--info));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#hoje-rail-acc .rail-dot-ck {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.5;
+  color: #FFFFFF;
+}
+#hoje-rail-acc .rail-node.done .rail-dot {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+#hoje-rail-acc .rail-node.current .rail-dot {
+  width: 17px;
+  height: 17px;
+  margin-top: 11px;
+  background: #FFFFFF;
+  border: 4px solid var(--line-c, var(--info));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--line-c, var(--info)) 22%, transparent);
+}
+#hoje-rail-acc .rail-node-body {
+  margin: 0 0 8px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+#hoje-rail-acc .rail-node:last-child .rail-node-body {
+  margin-bottom: 0;
+}
+#hoje-rail-acc .rail-node.current .rail-node-body {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--line-c, var(--info)) 48%, var(--line));
+}
+#hoje-rail-acc .rail-node.current .rail-node-time {
+  color: var(--text);
+}
+#hoje-rail-acc .rail-node-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+#hoje-rail-acc .rail-node-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+#hoje-rail-acc .rail-node-name {
+  font: 700 14px/1.28 var(--font-sans);
+  color: var(--text);
+}
+#hoje-rail-acc .rail-node-sub {
+  margin-top: 3px;
+  font: 400 12.5px/1.4 var(--font-sans);
+  color: var(--text2);
+}
+#hoje-rail-acc .rail-node.done .rail-node-name,
+#hoje-rail-acc .rail-node.done .rail-node-sub,
+#hoje-rail-acc .rail-node.done .rail-node-time {
+  opacity: 0.65;
+}
+#hoje-rail-acc .rail-now-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#hoje-rail-acc .rail-done-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
+  font: 700 11px/1 var(--font-sans);
+}
+#hoje-rail-acc .rail-stop-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+#hoje-rail-acc .rail-stop-pin svg {
+  width: 14px;
+  height: 14px;
+}
+#hoje-rail-acc .rail-node.current .rail-stop-pin {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+#hoje-rail-acc .rail-expand-btn {
+  width: 100%;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--surface-2) 64%, var(--surface));
+  color: var(--text2);
+  font: 700 12.5px/1 var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* 3. Editorial Guia da Estação */
+#hoje-rail-acc .rail-guide-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#hoje-rail-acc .rail-sec-eyebrow {
+  padding-left: 2px;
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+#hoje-rail-acc .rail-tactical-3 {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+#hoje-rail-acc .rail-tactical-box {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding: 13px 14px;
+}
+#hoje-rail-acc .rail-tactical-box + .rail-tactical-box {
+  border-top: 1px solid var(--line);
+}
+#hoje-rail-acc .tac-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-ink);
+  flex-shrink: 0;
+}
+#hoje-rail-acc .tac-ic.tac-route {
+  background: color-mix(in srgb, var(--line-c, var(--info)) 14%, var(--surface-2));
+  border-color: color-mix(in srgb, var(--line-c, var(--info)) 36%, var(--line));
+  color: var(--text);
+}
+#hoje-rail-acc .tac-lock .tac-ic {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+#hoje-rail-acc .tac-ic svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+#hoje-rail-acc .rail-tactical-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#hoje-rail-acc .rail-tactical-lbl {
+  font: 700 13.5px/1.25 var(--font-sans);
+  color: var(--text);
+}
+#hoje-rail-acc .rail-tactical-txt {
+  font: 400 13px/1.46 var(--font-sans);
+  color: var(--text2);
+}
+
+/* 4. Primary Maps CTA */
+#hoje-rail-acc .rail-maps-cta {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+  border: none;
+  color: #FFFFFF;
+  font: 700 13.5px/1.2 var(--font-sans);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(196, 73, 65, 0.28);
+  cursor: pointer;
+}
+#hoje-rail-acc .rail-maps-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Washi Light Theme */
+html[data-theme="washi"] #hoje-rail-acc .rail-diagram-card,
+html[data-theme="washi"] #hoje-rail-acc .rail-tactical-3 {
+  background: #FFFFFF;
+  border-color: rgba(26, 25, 23, 0.12);
+  box-shadow: 0 2px 10px rgba(26, 25, 23, 0.05);
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-ring-emblem,
+html[data-theme="washi"] #hoje-rail-acc .rail-dot {
+  background: #FFFFFF;
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-node.done .rail-dot {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-node.current .rail-dot {
+  background: #FFFFFF;
+  border-color: var(--line-c, var(--info));
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-node.current .rail-node-body {
+  background: color-mix(in srgb, var(--line-c, var(--info)) 8%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--line-c, var(--info)) 34%, rgba(26, 25, 23, 0.14));
+}
+html[data-theme="washi"] #hoje-rail-acc .rail-stop-pin,
+html[data-theme="washi"] #hoje-rail-acc .rail-expand-btn {
+  background: var(--surface-2);
+  color: var(--washi-ink);
+}
+/* === END REDESIGN EDITORIAL EIXO FERROVIARIO V60 === */
+
 </style>
 </head>
 <body>
@@ -9147,26 +9592,27 @@ function getTargetLogastoDia() { return E.diaV || getDia(); }
 
 function getTransitLineMeta(txt) {
  const s = norm(txt || '');
- if (s.includes('yamanote')) return {name: 'JR Yamanote', color: '#00AA44'};
- if (s.includes('chuo')) return {name: 'JR Chuo', color: '#F15A22'};
- if (s.includes('sobu')) return {name: 'JR Sobu', color: '#FFD400'};
- if (s.includes('keiyo')) return {name: 'JR Keiyo', color: '#C9252D'};
- if (s.includes('shonan')) return {name: 'Shonan-Shinjuku', color: '#F15A22'};
- if (s.includes('ginza line') || s.includes('linha ginza')) return {name: 'Ginza Line', color: '#FF9500'};
- if (s.includes('marunouchi')) return {name: 'Marunouchi Line', color: '#E60012'};
- if (s.includes('yokosuka')) return {name: 'JR Yokosuka', color: '#0068B7'};
- if (s.includes('karasuma')) return {name: 'Karasuma Line', color: '#1AA179'};
- if (s.includes('midosuji')) return {name: 'Midosuji Line', color: '#E5171F'};
- if (s.includes('sagano') || s.includes('san-in')) return {name: 'JR Sagano', color: '#6A5ACD'};
- if (s.includes('kintetsu')) return {name: 'Kintetsu Nara', color: '#DC2626'};
- if (s.includes('nara')) return {name: 'JR Nara', color: '#009E73'};
- if (s.includes('shinkansen')) return {name: 'Shinkansen', color: '#2563EB'};
- if (s.includes("n'ex") || s.includes('narita express')) return {name: "JR N'EX", color: '#E11D48'};
- if (s.includes('skyaccess') || s.includes('access express') || s.includes('skyliner')) return {name: 'Keisei / Access', color: '#1D4ED8'};
- if (s.includes('odakyu')) return {name: 'Odakyu Line', color: '#2563EB'};
- if (s.includes('nankai')) return {name: 'Nankai Line', color: '#0284C7'};
- if (s.includes('balsa') || s.includes('ferry')) return {name: 'JR Ferry', color: '#0EA5E9'};
- if (s.includes('onibus') || s.includes('bus')) return {name: 'Ônibus / Bus', color: '#F59E0B'};
+ if (s.includes('shinkansen')) return {name: 'Shinkansen', color: '#2563EB', code: 'JR'};
+ if (s.includes("n'ex") || s.includes('narita express')) return {name: "JR N'EX", color: '#E11D48', code: 'NE'};
+ if (s.includes('skyaccess') || s.includes('access express') || s.includes('skyliner')) return {name: 'Keisei / Access', color: '#1D4ED8', code: 'KS'};
+ if (s.includes('special rapid') || s.includes('shin-kaisoku')) return {name: 'JR Special Rapid', color: '#2563EB', code: 'JR'};
+ if (s.includes('yamanote')) return {name: 'JR Yamanote', color: '#00AA44', code: 'JY'};
+ if (s.includes('chuo')) return {name: 'JR Chuo', color: '#F15A22', code: 'JC'};
+ if (s.includes('sobu')) return {name: 'JR Sobu', color: '#EAB308', code: 'JB'};
+ if (s.includes('keiyo')) return {name: 'JR Keiyo', color: '#C9252D', code: 'JE'};
+ if (s.includes('shonan')) return {name: 'Shonan-Shinjuku', color: '#F15A22', code: 'JS'};
+ if (s.includes('ginza line') || s.includes('linha ginza')) return {name: 'Ginza Line', color: '#FF9500', code: 'G'};
+ if (s.includes('marunouchi')) return {name: 'Marunouchi Line', color: '#E60012', code: 'M'};
+ if (s.includes('yokosuka')) return {name: 'JR Yokosuka', color: '#0068B7', code: 'JO'};
+ if (s.includes('karasuma')) return {name: 'Karasuma Line', color: '#1AA179', code: 'K'};
+ if (s.includes('midosuji')) return {name: 'Midosuji Line', color: '#E5171F', code: 'M'};
+ if (s.includes('sagano') || s.includes('san-in')) return {name: 'JR Sagano', color: '#6A5ACD', code: 'E'};
+ if (s.includes('kintetsu')) return {name: 'Kintetsu Nara', color: '#DC2626', code: 'A'};
+ if (s.includes('nara')) return {name: 'JR Nara', color: '#009E73', code: 'D'};
+ if (s.includes('odakyu')) return {name: 'Odakyu Line', color: '#2563EB', code: 'OH'};
+ if (s.includes('nankai')) return {name: 'Nankai Line', color: '#0284C7', code: 'NK'};
+ if (s.includes('balsa') || s.includes('ferry')) return {name: 'JR Ferry', color: '#0EA5E9', code: 'JR'};
+ if (s.includes('onibus') || s.includes('bus')) return {name: 'Ônibus / Bus', color: '#F59E0B', code: 'BUS'};
  return null;
 }
 
@@ -11741,41 +12187,107 @@ function renderHoje() {
   doneBox.innerHTML = '';
  }
 
- // Rail schematic (auto-open on transit days, full route & step details preserved)
+ // Rail schematic (Japanese station signboard + seamless vertical route diagram)
  const sb = d.stationBanner || {saida: d.saidaEstacao || d.transporte, lockers: 'Coin lockers nas estações principais (aceitam Suica)', trem: d.transporte};
- const stops = d.cron.slice(0, 4);
  const lmCard = getTransitLineMeta(d.transporte + ' ' + (sb.trem || ''));
  const railAcc = $('hoje-rail-acc');
  if (railAcc) railAcc.open = false;
+ if (window.__railLastDia !== d.dia) {
+  window.__railLastDia = d.dia;
+  window.__railShowAll = false;
+ }
+ const lineColor = lmCard ? lmCard.color : (d.base === 'Quioto' ? '#D99B38' : d.base === 'Osaka' ? '#5C73D6' : d.base === 'Voo' ? '#34D399' : '#C44941');
+ const lineName = lmCard ? lmCard.name : platLabel;
+ const lineCode = lmCard ? lmCard.code : code;
  if ($('hoje-rail-tag')) $('hoje-rail-tag').textContent = lmCard ? lmCard.name : code;
- $('station-top-banner').innerHTML = `<div class="rail-schematic-card" style="--line-c:${lmCard ? lmCard.color : '#6677F6'};margin:0;border:none;padding:0;background:transparent" role="region" aria-label="Eixo ferroviário do dia">
-  <div class="rail-sch-head" style="margin-bottom:8px">
-   <span class="rail-line-swatch" style="--line-c:${lmCard ? lmCard.color : '#34D399'}"><i></i>${esc(lmCard ? lmCard.name : code)} · ${esc(platLabel)}</span>
-   <div class="rail-sch-meta">${stops.length} paradas principais · ${esc(stops[0]?.h || '')} a ${esc(stops[stops.length - 1]?.h || '')}</div>
-  </div>
-  <div class="rail-axis-list" style="margin-top:0">
-   <div class="rail-axis-line" aria-hidden="true"></div>
-   ${stops.map((st, idx) => {
-    const isCur = (nextIdx >= 0 && idx === nextIdx) || (nextIdx < 0 && idx === 0);
-    const done = !!E.cronCheck[`${E.diaV}-${idx}`];
-    const placeTitle = st.mapNome ? st.mapNome.split('(')[0].trim() : st.a;
-    return `<div class="rail-node ${isCur ? 'current' : ''} ${done ? 'done' : ''}">
-     <span class="rail-node-time">${esc(st.h)}</span>
-     <span class="rail-dot" aria-hidden="true"></span>
-     <div class="rail-node-body">
-      <div class="rail-node-top"><strong class="rail-node-name">${esc(placeTitle)}</strong>${isCur ? '<span class="hanko-stamp">AGORA</span>' : done ? '<span class="rail-done-tag">Feito</span>' : ''}</div>
-      <div class="rail-node-sub">${esc(st.a)}</div>
+
+ const paintRailPanel = () => {
+  const host = $('station-top-banner');
+  if (!host) return;
+  const allCron = d.cron || [];
+  const showAll = !!window.__railShowAll;
+  const stops = showAll ? allCron : allCron.slice(0, 4);
+  const fullRouteUrl = buildDayFullRouteUrl(d);
+  const timeRange = stops.length ? `${esc(stops[0]?.h || '')}–${esc(stops[stops.length - 1]?.h || '')}` : '';
+  const lineSub = `${platLabel && platLabel !== lineName ? platLabel + ' · ' : ''}D${d.dia} · ${d.base}`;
+
+  host.innerHTML = `<div class="rail-panel" style="--line-c:${lineColor}" role="region" aria-label="Eixo ferroviário do dia">
+   <section class="rail-diagram-card">
+    <div class="rail-line-banner">
+     <div class="rail-line-left">
+      <span class="rail-ring-emblem" aria-hidden="true">${esc(lineCode)}</span>
+      <div class="rail-line-copy">
+       <h4 class="rail-line-title">${esc(lineName)}</h4>
+       <p class="rail-line-sub">${esc(lineSub)}</p>
+      </div>
      </div>
-    </div>`;
-   }).join('')}
-  </div>
-  <div class="rail-tactical-3">
-   <div class="rail-tactical-box"><span class="tac-ic">${svgIcon('arrowRight', 'ui-ico-sm')}</span><div><div class="rail-tactical-lbl">Saída da Estação</div><div class="rail-tactical-txt">${esc(sb.saida)}</div></div></div>
-   <div class="rail-tactical-box"><span class="tac-ic">${svgIcon('train', 'ui-ico-sm')}</span><div><div class="rail-tactical-lbl">Rota</div><div class="rail-tactical-txt">${esc(sb.trem)}</div></div></div>
-   <div class="rail-tactical-box tac-lock"><span class="tac-ic">${svgIcon('bag', 'ui-ico-sm')}</span><div><div class="rail-tactical-lbl warn">Coin Lockers</div><div class="rail-tactical-txt">${esc(sb.lockers)}</div></div></div>
-  </div>
-  ${(() => { const ru = buildDayFullRouteUrl(d); return ru ? `<a class="route-chain-btn" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota completa do Dia ${d.dia} no Google Maps</span></a>` : ''; })()}
- </div>`;
+     <div class="rail-line-meta">
+      <span class="rail-meta-pill">${stops.length} ${stops.length === 1 ? 'parada' : 'paradas'}</span>
+      ${timeRange ? `<small class="rail-meta-time">${timeRange}</small>` : ''}
+     </div>
+    </div>
+
+    <div class="rail-axis-list">
+     ${stops.map((st, idx) => {
+      const isCur = (nextIdx >= 0 && idx === nextIdx) || (nextIdx < 0 && idx === 0);
+      const done = !!E.cronCheck[`${E.diaV}-${idx}`];
+      const placeTitle = st.mapNome ? st.mapNome.split('(')[0].trim() : st.a;
+      const fallbackMap = matchMapForStep(d, st.a);
+      const mapHref = st.mapUrl || (fallbackMap ? fallbackMap.url : '');
+      return `<div class="rail-node${isCur ? ' current' : ''}${done ? ' done' : ''}">
+       <span class="rail-node-time">${esc(st.h)}</span>
+       <div class="rail-track-col" aria-hidden="true"><span class="rail-dot">${done ? svgIcon('check', 'rail-dot-ck') : ''}</span></div>
+       <div class="rail-node-body">
+        <div class="rail-node-top">
+         <div class="rail-node-title-wrap">
+          <strong class="rail-node-name">${esc(placeTitle)}</strong>
+          ${isCur ? '<span class="rail-now-pill">AGORA</span>' : done ? '<span class="rail-done-tag">Feito</span>' : ''}
+         </div>
+         ${mapHref ? `<a class="rail-stop-pin" href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(placeTitle)} no Google Maps" title="Abrir no Maps">${PIN_SVG}</a>` : ''}
+        </div>
+        <div class="rail-node-sub">${esc(st.a)}</div>
+       </div>
+      </div>`;
+     }).join('')}
+    </div>
+
+    ${allCron.length > 4 ? `<button type="button" class="rail-expand-btn" id="btn-rail-expand"><span>${showAll ? 'Mostrar 4 principais' : `Ver todas as ${allCron.length} paradas`}</span>${svgIcon(showAll ? 'chevronLeft' : 'chevronRight', 'ui-ico-sm')}</button>` : ''}
+   </section>
+
+   <div class="rail-guide-sec">
+    <div class="rail-sec-eyebrow">Guia da estação</div>
+    <div class="rail-tactical-3">
+     <div class="rail-tactical-box">
+      <span class="tac-ic tac-exit">${svgIcon('arrowRight', 'ui-ico')}</span>
+      <div class="rail-tactical-copy">
+       <div class="rail-tactical-lbl">Saída da Estação</div>
+       <div class="rail-tactical-txt">${esc(sb.saida)}</div>
+      </div>
+     </div>
+     <div class="rail-tactical-box">
+      <span class="tac-ic tac-route">${svgIcon('train', 'ui-ico')}</span>
+      <div class="rail-tactical-copy">
+       <div class="rail-tactical-lbl">Rota &amp; Baldeação</div>
+       <div class="rail-tactical-txt">${esc(sb.trem)}</div>
+      </div>
+     </div>
+     <div class="rail-tactical-box tac-lock">
+      <span class="tac-ic">${svgIcon('bag', 'ui-ico')}</span>
+      <div class="rail-tactical-copy">
+       <div class="rail-tactical-lbl warn">Coin Lockers</div>
+       <div class="rail-tactical-txt">${esc(sb.lockers)}</div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   ${fullRouteUrl ? `<a class="rail-maps-cta" href="${esc(fullRouteUrl)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota completa do Dia ${d.dia} no Google Maps</span></a>` : ''}
+  </div>`;
+
+  const expBtn = $('btn-rail-expand');
+  if (expBtn) expBtn.onclick = () => { window.__railShowAll = !window.__railShowAll; paintRailPanel(); };
+ };
+ paintRailPanel();
 
  // Plan B & alerts (all consolidated inside Ajustes e Alerta, collapsed by default)
  const alertCount = [d.alertaTaxFree, d.transicaoVoo, fatigue.heavyStreak].filter(Boolean).length;
