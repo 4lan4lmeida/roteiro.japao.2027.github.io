@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v61';
+const CACHE_VERSION = 'japao2027-v62';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const MEDIA_CACHE = 'japao2027-media-v2';
@@ -7,6 +7,10 @@ const MEDIA_CACHE = 'japao2027-media-v2';
 const APP_SHELL = [
   './',
   './index.html',
+  './styles.css',
+  './app.js',
+  './data/trip-data.js',
+  './data/guias.json',
   './routes.json',
   './manifest.json',
   './icon.svg',
@@ -131,11 +135,46 @@ async function precacheMedia() {
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(STATIC_CACHE)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+    caches.open(STATIC_CACHE).then(cache => cache.addAll(APP_SHELL))
   );
 });
+
+self.addEventListener('message', event => {
+  const msg = event.data;
+  if (msg === 'SKIP_WAITING' || (msg && msg.type === 'SKIP_WAITING')) {
+    self.skipWaiting();
+  } else if (msg && msg.type === 'PRECACHE_MEDIA') {
+    event.waitUntil(precacheMedia());
+  }
+});
+
+// Range Request (206 Partial Content) helper for offline .pmtiles / binary slices
+async function respondWithRange(req, cacheName) {
+  const rangeHdr = req.headers.get('range');
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(req.url, { ignoreSearch: false });
+  if (!cached) return fetch(req);
+  if (!rangeHdr) return cached;
+  const buf = await cached.arrayBuffer();
+  const m = /bytes=(\d+)-(\d*)/.exec(rangeHdr);
+  if (!m) return cached;
+  const start = Number(m[1]);
+  const end = m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+  if (start > end || start >= buf.byteLength) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${buf.byteLength}` } });
+  }
+  const slice = buf.slice(start, end + 1);
+  return new Response(slice, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': cached.headers.get('Content-Type') || 'application/octet-stream',
+      'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+      'Content-Length': String(slice.byteLength),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
 
 self.addEventListener('activate', event => {
   event.waitUntil(
@@ -155,6 +194,28 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // 0. Range Requests (206 Partial Content) for .pmtiles or ranged binary assets
+  if (req.headers.has('range') || url.pathname.endsWith('.pmtiles')) {
+    event.respondWith(respondWithRange(req, RUNTIME_CACHE));
+    return;
+  }
+
+  // 0b. Data JSONs (data/*.json & routes.json): Stale-While-Revalidate
+  if (url.origin === self.location.origin && (url.pathname.includes('/data/') || url.pathname.endsWith('/routes.json'))) {
+    event.respondWith(
+      caches.open(STATIC_CACHE).then(cache =>
+        cache.match(req, { ignoreSearch: true }).then(cached => {
+          const net = fetch(req).then(res => {
+            if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+            return res;
+          }).catch(() => cached);
+          return cached || net;
+        })
+      )
+    );
+    return;
+  }
 
   // 1. Same-origin local itinerary & food images: Cache-first via MEDIA_CACHE (100% offline-ready)
   if (url.origin === self.location.origin && (url.pathname.includes('/images/') || url.pathname.includes('/assets/food/'))) {

@@ -63,13 +63,19 @@ function simplifyDP(pts, tol = 0.00012) {
 }
 
 function extractDias() {
-  const html = fs.readFileSync(INDEX_PATH, 'utf8');
-  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-  if (!scriptMatch) throw new Error('Main inline <script> not found in index.html');
-  const js = scriptMatch[1];
+  const dataPath = path.join(ROOT, 'data', 'trip-data.js');
+  let js = '';
+  if (fs.existsSync(dataPath)) {
+    js = fs.readFileSync(dataPath, 'utf8');
+  } else {
+    const html = fs.readFileSync(INDEX_PATH, 'utf8');
+    const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+    if (!scriptMatch) throw new Error('Main inline <script> not found in index.html');
+    js = scriptMatch[1];
+  }
   const start = js.indexOf('const DIAS =');
   const end = js.indexOf('\nconst HOTEIS =', start);
-  if (start < 0 || end < 0) throw new Error('DIAS block not found in index.html');
+  if (start < 0 || end < 0) throw new Error('DIAS block not found');
   const ctx = {};
   vm.createContext(ctx);
   return vm.runInContext(js.slice(start, end) + '; DIAS;', ctx);
