@@ -5408,8 +5408,14 @@ li,
   margin: 18px 0 8px;
 }
 
-.ed-sec-row-first {
+.ed-sec-row {
+  margin: 14px 0 0 !important;
+}
+.ed-sec-row.ed-sec-row-first {
   margin-top: 0 !important;
+}
+#hoje-timeline-slot .ed-sec-row {
+  margin: 0 0 10px !important;
 }
 
 /* Enforce sentence case globally over legacy uppercase rules */
@@ -5644,24 +5650,24 @@ li,
 }
 .ed-ops-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  padding: 12px 18px 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 16px;
   border-top: 1px solid var(--line);
 }
 .ed-ops-cta {
-  width: auto !important;
-  min-height: 44px !important;
+  width: 100% !important;
+  min-height: 46px !important;
   padding: 0 20px !important;
   border-radius: 12px !important;
-  flex: 0 0 auto;
 }
 .ed-ops-links {
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 20px;
   flex-wrap: wrap;
 }
 .ed-ops-link {
@@ -5863,15 +5869,21 @@ li,
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px !important;
   padding: 4px !important;
+  margin: 0 0 22px !important;
   border-radius: 12px;
   background: var(--surface-2);
   border: 1px solid var(--line);
   width: 100%;
   max-width: 340px;
+  overflow: visible !important;
 }
 #ck-list .ck-quick-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 12px !important;
   border: none !important;
   border-radius: 9px !important;
   background: transparent !important;
@@ -6051,7 +6063,7 @@ html[data-theme="washi"] #nav {
 .ut-desktop-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 .hoje-col-main,
 .hoje-col-side,
@@ -6059,20 +6071,32 @@ html[data-theme="washi"] #nav {
 .rt-col-side,
 .gx-col-main,
 .gx-col-side,
-.ut-col-main,
-.ut-col-side,
-.ck-col {
+.ck-col,
+.ut-block-quick,
+.ut-block-guides,
+.ut-block-settings {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
-.hoje-col-main > .ed-drawer-stack,
+#s-hoje .hoje-col-main > .ed-drawer-stack {
+  margin-top: 14px !important;
+}
 .gx-col-side > .ed-drawer-stack {
-  margin-top: 0 !important;
+  margin-top: 14px !important;
 }
 .hoje-col-side .ed-soft-card,
 .gx-col-main .ed-soft-card {
   margin: 0 !important;
+}
+#info-guias > .ed-search-bar {
+  margin: 14px 0 22px !important;
+}
+#s-checklist #ck-list {
+  margin-top: 16px !important;
+}
+#ck-list .ck-quick-bar {
+  margin: 0 0 20px !important;
 }
 
 /* Small mobile check: keep 5 bottom nav tabs crisp single-line at 390px */
@@ -6261,11 +6285,20 @@ html[data-theme="washi"] #nav {
     padding: 18px 24px;
   }
   .ed-ops-actions {
+    flex-direction: row;
+    align-items: center;
     border-top: none;
     border-left: 1px solid var(--line);
     padding: 16px 24px;
+    gap: 16px;
     flex-wrap: nowrap;
     flex-shrink: 0;
+  }
+  .ed-ops-cta {
+    width: auto !important;
+  }
+  .ed-ops-links {
+    width: auto;
   }
 
   /* Desktop 2-column grids */
@@ -6308,12 +6341,21 @@ html[data-theme="washi"] #nav {
   .ut-desktop-grid {
     display: grid;
     grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.38fr);
-    gap: 28px;
+    grid-template-rows: auto 1fr;
+    gap: 24px 28px;
     align-items: start;
   }
-  .ut-col-side {
-    position: sticky;
-    top: 88px;
+  .ut-block-quick {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ut-block-settings {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .ut-block-guides {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
   /* Desktop full-bleed map mode with left-docked sheet */
@@ -6367,8 +6409,12 @@ html[data-theme="washi"] #nav {
     display: inline;
   }
   #hdr #hdr-day {
-    max-width: 196px !important;
-    min-width: 164px !important;
+    max-width: 210px !important;
+    min-width: 186px !important;
+  }
+  #hdr .hdr-step {
+    flex: 0 0 30px !important;
+    width: 30px !important;
   }
   #nav {
     left: 50% !important;
