@@ -6139,7 +6139,7 @@ html[data-theme="washi"] #nav {
   #hdr .hdr-brand {
     order: 1;
     margin-right: auto;
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: baseline;
     gap: 8px;
     background: none;
