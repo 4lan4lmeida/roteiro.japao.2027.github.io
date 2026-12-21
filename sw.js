@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v63';
+const CACHE_VERSION = 'japao2027-v64';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const MEDIA_CACHE = 'japao2027-media-v2';
@@ -135,7 +135,9 @@ async function precacheMedia() {
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then(cache => cache.addAll(APP_SHELL))
+    caches.open(STATIC_CACHE)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -233,7 +235,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Same-origin navigations & app shell: network-first for HTML, cache-first for static assets
+  // 2. Same-origin navigations & app shell: network-first for HTML/CSS/JS, cache-first for static assets
   if (url.origin === self.location.origin) {
     const isHtmlNav = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
     if (isHtmlNav) {
@@ -251,6 +253,26 @@ self.addEventListener('fetch', event => {
             return res;
           })
           .catch(() => caches.match(req, { ignoreSearch: true }).then(c => c || caches.match('./index.html') || caches.match('./')))
+      );
+      return;
+    }
+    const isCodeAsset = url.pathname.endsWith('.css') || url.pathname.endsWith('.js');
+    if (isCodeAsset) {
+      event.respondWith(
+        fetch(req, { cache: 'no-cache' })
+          .then(res => {
+            if (res && res.ok) {
+              const copy1 = res.clone();
+              const copy2 = res.clone();
+              const bareKey = new URL(url.pathname, self.location.origin).href;
+              caches.open(STATIC_CACHE).then(cache => {
+                cache.put(req, copy1).catch(() => {});
+                if (bareKey !== req.url) cache.put(bareKey, copy2).catch(() => {});
+              }).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => caches.match(req, { ignoreSearch: true }))
       );
       return;
     }

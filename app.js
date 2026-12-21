@@ -1,4 +1,5 @@
 // @ts-check
+window['__APP_VERSION'] = 'v64';
 
 // Orçamento terrestre reconciliado dinamicamente via DIAS (Teto R$ 20.000)
 let routeViewMode = 'day';
