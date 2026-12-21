@@ -736,9 +736,9 @@ function getCityEmergencyB64(base) {
 }
 function openDayPicker() {
  const phases = [
-  {title: 'Fase 1 · Tóquio & Bate-voltas (24/10 – 01/11)', dias: DIAS.filter(d => d.dia <= 9)},
-  {title: 'Fase 2 · Quioto & Nara (02/11 – 07/11)', dias: DIAS.filter(d => d.dia >= 10 && d.dia <= 15)},
-  {title: 'Fase 3 · Osaka, USJ & Hiroshima (08/11 – 12/11)', dias: DIAS.filter(d => d.dia >= 16 && d.dia <= 20)},
+  {title: 'Fase 1 · Tóquio e bate-voltas (24/10 a 01/11)', dias: DIAS.filter(d => d.dia <= 9)},
+  {title: 'Fase 2 · Quioto e Nara (02/11 a 07/11)', dias: DIAS.filter(d => d.dia >= 10 && d.dia <= 15)},
+  {title: 'Fase 3 · Osaka, USJ e Hiroshima (08/11 a 12/11)', dias: DIAS.filter(d => d.dia >= 16 && d.dia <= 20)},
   {title: 'Fase 4 · Retorno KIX → Brasil (13/11)', dias: DIAS.filter(d => d.dia === 21)}
  ];
  const body = $('day-picker-body');
@@ -791,8 +791,8 @@ function updateHeader(screenId = activeScreen) {
    $('hdr-sub').textContent = `Dia ${String(d.dia).padStart(2, '0')} de ${DIAS.length}${E.cityF !== 'Todos' ? ` · ${E.cityF}` : ''}`;
   }
  } else if (screenId === 'gastos') $('hdr-sub').textContent = `Saldo: ${brl(ORCAMENTO - sumGastos())}`;
- else if (screenId === 'info') $('hdr-sub').textContent = 'SOS, Hotéis Táxi, Frases & Backup';
- else if (screenId === 'checklist') $('hdr-sub').textContent = 'Preparativos & Malas';
+ else if (screenId === 'info') $('hdr-sub').textContent = 'SOS, frases e hotéis';
+ else if (screenId === 'checklist') $('hdr-sub').textContent = 'Preparativos e malas';
  const hf = $('hdr-trip-fill');
  if (hf) {
   const phaseColor = d.base === 'Tóquio' ? '#C44941' : (d.base === 'Quioto' ? '#D4A359' : (d.base === 'Osaka' ? '#5C73D6' : '#34D399'));
@@ -915,7 +915,7 @@ function applyTheme(theme) {
  if (t === 'washi') document.documentElement.setAttribute('data-theme', 'washi');
  else document.documentElement.removeAttribute('data-theme');
  const meta = document.querySelector('meta[name="theme-color"]');
- if (meta) meta.setAttribute('content', t === 'washi' ? '#F6F4EF' : '#0E1319');
+ if (meta) meta.setAttribute('content', t === 'washi' ? '#FAF9F6' : '#0B1016');
  const lbl = $('theme-kanji-lbl');
  if (lbl) lbl.textContent = t === 'washi' ? '墨' : '和';
  const btn = $('btn-theme-toggle');
@@ -965,7 +965,7 @@ function updateConvJpRead(v) {
   else if (n >= 5000) {
    const ref10 = Math.round(n - n / 1.10);
    tf.className = 'conv-taxfree-read ok';
-   tf.innerHTML = `<b>✓ Elegível ao Tax-Free (mín. ¥ 5.000 sem imposto · ~¥ 5.500 c/ 10%)</b><br>Reembolso est. pós-KIX: <span class="mono">10% ≈ ${yenOnly(ref10)}</span>. <span style="color:var(--text3)">Recibo único, sem saco lacrado — não consuma nenhum item da nota no Japão.</span>`;
+   tf.innerHTML = `<b>✓ Elegível ao Tax-Free (mín. ¥ 5.000 sem imposto · ~¥ 5.500 c/ 10%)</b><br>Reembolso est. pós-KIX: <span class="mono">10% ≈ ${yenOnly(ref10)}</span>. <span style="color:var(--text3)">Recibo único, sem saco lacrado: não consuma nenhum item da nota no Japão.</span>`;
   } else {
    tf.className = 'conv-taxfree-read';
    tf.innerHTML = `Faltam <b class="mono">${yenOnly(5000 - n)}</b> para ¥ 5.000 (mínimo sem imposto por loja/dia; ~¥ 5.500 c/ 10%).`;
@@ -1500,7 +1500,8 @@ function syncMapViewportMetrics() {
  const hdr = $('hdr')?.getBoundingClientRect();
  const nav = $('nav')?.getBoundingClientRect();
  const topPx = Math.max(0, Math.round(hdr ? hdr.bottom : 60));
- const botPx = Math.max(76, Math.round(nav ? (window.innerHeight - nav.top + 8) : 88));
+ const navAtBottom = nav && nav.top > window.innerHeight * 0.5;
+ const botPx = navAtBottom ? Math.max(76, Math.round(window.innerHeight - nav.top + 8)) : 0;
  document.documentElement.style.setProperty('--rt-map-top', `${topPx}px`);
  document.documentElement.style.setProperty('--rt-map-bot', `${botPx}px`);
  const sh = $('rt-map-sheet');
@@ -2757,7 +2758,7 @@ function answerTabiQuestion(rawQ) {
  } else if (/saque|atm|7-bank|7-eleven|suica|taxa|sobrar|zerar/.test(q)) {
   outHtml = `<b>Suica atual:</b> <span class="mono">${yenOnly(E.suicaSaldo || 0)}</span> · <b>ATM:</b> saque em <b>7-Bank (7-Eleven)</b> escolhendo sempre <b>JPY</b> (nunca BRL). Guia total: <b>¥ 65.000</b> (D1 ¥25k, D10 ¥25k, D16 opcional ¥10–15k).<br><b>Saída KIX (D18–D21):</b> Suica JR East não reembolsa em Osaka! Zere moedas e Suica em konbinis/Duty Free KIX (aceitam pagamento misto + cartão).<br><button type="button" class="mini-btn" style="margin-top:8px" id="btn-ask-open-suica">+ Recarregar Suica</button>`;
  } else if (/mala|takkyubin|bagagem|160|karen|don quijote|mochila/.test(q)) {
-  outHtml = `<b>Setup de malas:</b> Ida = 1 mochila (25–30L) + 1 mala despachada (55–60% cheia).<br><b>Mala extra barata:</b> Ginza Karen (¥5.500–8.500), MEGA Don Quijote Dotonbori (¥6.500–12.000 — compre no D18/D20 p/ evitar Takkyubin extra).<br><b>Takkyubin:</b> 2× (D8 c/ entrega 02/11 e D15 · ~¥5.000 total). No D21, leve a mala direto no <b>Nankai Rapi:t</b> até KIX. <b>Shinkansen >160 cm:</b> assento com bagageiro grátis no SmartEX.`;
+  outHtml = `<b>Setup de malas:</b> Ida = 1 mochila (25–30L) + 1 mala despachada (55–60% cheia).<br><b>Mala extra barata:</b> Ginza Karen (¥5.500–8.500), MEGA Don Quijote Dotonbori (¥6.500–12.000, compre no D18/D20 p/ evitar Takkyubin extra).<br><b>Takkyubin:</b> 2× (D8 c/ entrega 02/11 e D15 · ~¥5.000 total). No D21, leve a mala direto no <b>Nankai Rapi:t</b> até KIX. <b>Shinkansen >160 cm:</b> assento com bagageiro grátis no SmartEX.`;
  } else if (/3l|4l|5l|roupa|tenis|29|30|grande|sakazen|uniqlo|abc-mart|big tall/.test(q)) {
   outHtml = `<b>Roupas 3L–5L:</b> Sakazen Shinjuku/Shibuya (D8), Uniqlo Online JP (até 4XL retirada na loja) e Grand-Back/Foel Osaka (D18).<br><b>Tênis 29–30 cm:</b> ABC-MART Grand Stage (Shibuya D2 / Shinsaibashi D18), Atmos e Nike Harajuku (peça em cm: 29 / 29.5 / 30 cm).`;
  } else if (/tax-free|taxfree|imposto|alfandega|gru|cota|1000/.test(q)) {
@@ -2775,7 +2776,7 @@ function answerTabiQuestion(rawQ) {
  } else if (/emergencia|110|119|policia|ambulancia|consulado|hospital|sos/.test(q)) {
   outHtml = `<b>Emergência Japão (grátis):</b> Polícia <b>110</b> · Ambulância/Bombeiros <b>119</b>.<br><b>Consulado Brasil 24h:</b> +81 90-3345-7211 · <b>Hospital Internacional:</b> St. Luke's (Tóquio, +81 3-3541-5151).<br><button type="button" class="mini-btn" style="margin-top:8px" id="btn-ask-open-sos">Abrir aba Emergência</button>`;
  } else if (/lavanderia|lavar|clima|frio|outono/.test(q)) {
-  outHtml = `<b>Lavanderias programadas:</b> D8 (Tóquio), D15 (Quioto) e D18 (Osaka) — ~¥500–800 por ciclo.<br><b>Clima Out/Nov:</b> 10–21 °C (use camadas: camiseta + suéter/fleece + corta-vento impermeável).`;
+  outHtml = `<b>Lavanderias programadas:</b> D8 (Tóquio), D15 (Quioto) e D18 (Osaka): cerca de ¥500 a ¥800 por ciclo.<br><b>Clima Out/Nov:</b> 10–21 °C (use camadas: camiseta + suéter/fleece + corta-vento impermeável).`;
  } else if (/ultimo trem|shuden|meia noite|fechou/.test(q)) {
   outHtml = `<b>Último trem (Shuden):</b> trens e metrôs param entre <b>23:30 e 00:50</b>. Se perder, abra o cartão Washi do hotel em japonês para mostrar ao taxista.`;
  } else if (/visto|vjw|visit japan|esim|imigracao/.test(q)) {
@@ -2846,69 +2847,75 @@ function renderHoje() {
  const platLabel = (d.plataforma || d.base || 'JR').trim();
  const cleanFoco = cleanDayTitle(d.foco);
  const dtObj = rtDate(d.dia);
- const edGreeting = d.dia === 1 ? 'Comece por aqui.' : (d.dia === 21 ? 'Hora de voltar.' : `Seu dia em ${d.base}.`);
- const edSubDate = `${RT_WD_FULL[dtObj.getDay()]}, ${dtObj.getDate()} de ${RT_MN[dtObj.getMonth()].toLowerCase()}${(d.dia === 1 || d.dia === 21) ? ` · ${d.base}` : ''}`;
- const heroSummary = String(d.manter || d.dica || d.transporte || '').split(/[.;]/)[0].trim();
+ const edSubDate = `${RT_WD[dtObj.getDay()]}, ${dtObj.getDate()} ${RT_MN_SHORT[dtObj.getMonth()].toLowerCase()}`;
+ const rawHeroSummary = String(d.manter || d.dica || d.transporte || '').split(/[.;]/)[0].trim();
+ const heroWords = rawHeroSummary ? rawHeroSummary.split(/\s+/) : [];
+ const heroSummary = heroWords.length > 22 ? heroWords.slice(0, 22).join(' ') + '…' : rawHeroSummary;
  const heroSrc = getDayCoverUrl(d.dia, d.base);
 
  const lmPlat = getTransitLineMeta(platLabel + ' ' + d.transporte + ' ' + (d.stationBanner?.trem || ''));
  const platBg = lmPlat ? lmPlat.color : '#242C34';
- const platFg = (lmPlat && lmPlat.color === '#FFD400') ? '#111315' : '#FFFFFF';
  const hObj = HOTEIS.find(h => h.cidade === d.base) || null;
  const nextIdx = getClockNextIndex(E.diaV, d.cron);
  const nextWrap = $('next-action-wrap');
 
- const edHeadHTML = `<div class="ed-head">
-  <div class="ed-kicker">Sua viagem</div>
-  <h1 class="ed-title">${esc(edGreeting)}</h1>
-  <p class="ed-sub">${esc(edSubDate)}</p>
- </div>`;
-
- const heroCardHTML = `<div class="ed-hero-card">
+ const heroCardHTML = `<section class="ed-hero-stage" aria-label="Resumo do dia">
   <img class="hj-hero-bg" id="hj-hero-bg" src="${esc(heroSrc)}" alt="${esc(cleanFoco)}" decoding="async">
-  <div class="ed-hero-topline">
-   <span class="ed-hero-badge">DIA ${String(d.dia).padStart(2, '0')}</span>
-   <span class="ed-hero-city">${esc(jpCity)}</span>
+  <span class="ed-hero-jp" aria-hidden="true">${esc(jpCity)}</span>
+  <div class="ed-hero-content">
+   <h1 class="ed-hero-title">${esc(cleanFoco)}</h1>
+   ${heroSummary ? `<p class="ed-hero-desc">${esc(heroSummary)}${heroSummary.endsWith('…') || heroSummary.endsWith('.') ? '' : '.'}</p>` : ''}
+   <div class="ed-hero-meta">
+    <span>Dia ${String(d.dia).padStart(2, '0')}</span>
+    <span class="ed-meta-dot" aria-hidden="true">·</span>
+    <span>${esc(edSubDate)}</span>
+    <span class="ed-meta-dot" aria-hidden="true">·</span>
+    <span>Ritmo ${esc((RISK_LBL[d.risco] || 'Leve').toLowerCase())}</span>
+    <span class="ed-meta-dot" aria-hidden="true">·</span>
+    <span class="ed-hero-wx" id="hj-wx-pill"><span id="hj-wx-ic">${rtIc('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', 'wx')}</span><b id="hj-wx-t">-</b><span id="hj-wx-s" class="is-hidden">Clima</span></span>
+   </div>
   </div>
-  <h2 class="ed-hero-title">${esc(cleanFoco)}</h2>
-  ${heroSummary ? `<p class="ed-hero-desc">${esc(heroSummary)}.</p>` : ''}
-  <div class="ed-hero-pills">
-   <span class="ed-hero-pill">Ritmo ${esc((RISK_LBL[d.risco] || 'Leve').toLowerCase())}</span>
-   <span class="ed-hero-pill" id="hj-wx-pill"><span id="hj-wx-ic">${rtIc('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', 'wx')}</span><b id="hj-wx-t">—</b><span id="hj-wx-s" class="is-hidden">Clima</span></span>
-  </div>
- </div>`;
+ </section>`;
 
  let opsCardHTML = '';
  if (nextIdx >= 0 && d.cron[nextIdx]) {
   const nc = d.cron[nextIdx];
   const nKey = `${E.diaV}-${nextIdx}`;
+  const stepParts = splitStepTitleAndDetails(nc.a, nc.como);
   const hasAnyDone = (d.cron || []).some((_, i) => E.cronCheck[`${d.dia}-${i}`]);
-  opsCardHTML = `<div class="ed-group ed-ops-strip" style="margin-top:12px" aria-label="Painel operacional do dia">
-   <div class="board-time-row">
-    <div class="board-clock-col"><span class="board-clock-lbl" style="display:inline-flex;align-items:center;gap:4px"><svg style="width:12px;height:12px;color:var(--accent);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>PRÓXIMA</span><div class="board-clock">${esc(nc.h)}</div></div>
-    <div class="plat-box" style="gap:6px">${getMetroRingHTML(lmPlat, platLabel)}<span class="jr-capsule" style="background:${platBg};color:${platFg};border-color:${platBg}">${esc(platLabel)}</span></div>
+  opsCardHTML = `<section class="ed-ops-panel" aria-label="Painel operacional do dia">
+   <div class="ed-ops-info">
+    <div class="ed-ops-step-copy">
+     <span class="ed-ops-label">Próxima etapa · <span class="num">${esc(nc.h)}</span></span>
+     <strong class="ed-ops-step-title">${esc(stepParts.title)}</strong>
+    </div>
+    <span class="ed-ops-transit"><i style="background:${platBg}" aria-hidden="true"></i><span>${esc(platLabel)}</span></span>
    </div>
-   <div class="board-actions-triple">${hasAnyDone ? `<button type="button" class="btn-undo-step" id="btn-undo-prev-step" title="Voltar etapa anterior" aria-label="Voltar etapa anterior">${svgIcon('undo', 'ui-ico-sm')}</button>` : ''}
-    <button type="button" class="btn-board primary" id="btn-complete-next-now" data-nkey="${nKey}" aria-label="Concluir etapa" title="Concluir etapa">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-    </button>
-    <a class="btn-board" href="${esc(nc.mapUrl || buildDayFullRouteUrl(d) || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Maps" title="Abrir no Maps">${PIN_SVG}</a>
-    <button type="button" class="btn-board" id="btn-hoje-open-meals" aria-label="Refeições do Dia" title="Refeições do Dia">${svgIcon('meal', 'ui-ico')}</button>
+   <div class="ed-ops-actions">
+    <button type="button" class="btn-primary ed-ops-cta" id="btn-complete-next-now" data-nkey="${nKey}">${svgIcon('check', 'ui-ico-sm')}<span>Concluir etapa</span></button>
+    <div class="ed-ops-links">
+     <a class="ed-ops-link" href="${esc(nc.mapUrl || buildDayFullRouteUrl(d) || '#')}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Mapa</span></a>
+     <button type="button" class="ed-ops-link" id="btn-hoje-open-meals">${svgIcon('meal', 'ui-ico-sm')}<span>Refeições</span></button>
+     ${hasAnyDone ? `<button type="button" class="ed-ops-link" id="btn-undo-prev-step" aria-label="Voltar etapa anterior">${svgIcon('undo', 'ui-ico-sm')}<span>Desfazer</span></button>` : ''}
+    </div>
    </div>
-  </div>`;
+  </section>`;
  } else {
-  opsCardHTML = `<div class="ed-group ed-ops-strip" style="margin-top:12px;border-color:var(--ok-border)">
-   <div class="board-time-row" style="border-bottom:0">
-    <div class="board-clock-col"><span class="board-clock-lbl">ETAPAS</span><div class="board-clock" style="color:var(--ok)">100%</div></div>
-    <div class="plat-box"><span class="eki-stamp" title="Dia concluído (済)">済</span></div>
+  opsCardHTML = `<section class="ed-ops-panel is-done" aria-label="Dia concluído">
+   <div class="ed-ops-info">
+    <div class="ed-ops-step-copy">
+     <span class="ed-ops-label">Etapas de hoje</span>
+     <strong class="ed-ops-step-title">Dia concluído · <span class="num">100%</span></strong>
+    </div>
+    <span class="ed-ops-done-mark" title="Dia concluído">済</span>
    </div>
-  </div>`;
+  </section>`;
  }
 
  const startIdx = nextIdx >= 0 ? Math.max(0, Math.min(nextIdx, Math.max(0, (d.cron || []).length - 4))) : 0;
  const previewSteps = (d.cron || []).slice(startIdx, startIdx + 4);
- const seuDiaHTML = `<div class="ed-sec-row">
-   <h3 class="ed-sec-title">Seu dia</h3>
+ const seuDiaHTML = `<div class="ed-sec-row ed-sec-row-first">
+   <h2 class="ed-sec-title">Seu dia</h2>
    <button type="button" class="ed-sec-link" id="btn-hoje-seu-dia-roteiro"><span>Ver roteiro</span>${svgIcon('chevronRight', 'ui-ico-sm')}</button>
   </div>
   <div class="ed-group">
@@ -2919,7 +2926,7 @@ function renderHoje() {
     const done = !!E.cronCheck[`${E.diaV}-${absIdx}`];
     const isNx = !done && absIdx === nextIdx;
     return `<button type="button" class="ed-tl-row${isNx ? ' is-next' : ''}" data-open-hj-cron="1">
-     <span class="ed-tl-time">${esc(st.h || '—')}</span>
+     <span class="ed-tl-time">${esc(st.h || '-')}</span>
      <span class="ed-tl-copy"><b>${esc(parts.title)}</b><small>${esc(subLine)}</small></span>
      <span class="ed-row-chev">${done ? svgIcon('check', 'ui-ico-sm') : svgIcon('chevronRight', 'ui-ico-sm')}</span>
     </button>`;
@@ -2927,35 +2934,38 @@ function renderHoje() {
   </div>
   <button type="button" class="ed-soft-btn" id="btn-hoje-ficha-dia" style="margin-top:12px">Ver ficha completa do dia</button>`;
 
- const baseHotelHTML = hObj ? `<div class="ed-group" style="margin-top:12px">
+ const baseHotelHTML = hObj ? `<div class="ed-group">
   <button type="button" class="ed-row" id="btn-hoje-hotel-taxi" title="Abrir cartão em japonês para táxi">
    <span class="ed-ico-tile">${svgIcon('mapPin', 'ui-ico-sm')}</span>
    <span class="ed-row-copy">
-    <span class="ed-row-kicker">Sua base</span>
     <b class="ed-row-title">${esc(d.hotel)}</b>
-    <small class="ed-row-sub">${esc(d.base)} · ver endereço e cartão táxi</small>
+    <small class="ed-row-sub">Base em ${esc(d.base)} · Endereço e cartão táxi JP</small>
    </span>
    <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
   </button>
- </div>` : `<div class="ed-group" style="margin-top:12px">
+ </div>` : `<div class="ed-group">
   <div class="ed-row" style="cursor:default">
    <span class="ed-ico-tile">${svgIcon('train', 'ui-ico-sm')}</span>
    <span class="ed-row-copy">
-    <span class="ed-row-kicker">Retorno</span>
     <b class="ed-row-title">${esc(d.transporte || 'Retorno KIX → Brasil')}</b>
     <small class="ed-row-sub">${esc(d.horarios || '')}</small>
    </span>
   </div>
  </div>`;
 
- nextWrap.innerHTML = `${edHeadHTML}${heroCardHTML}${opsCardHTML}${seuDiaHTML}${baseHotelHTML}`;
+ nextWrap.innerHTML = `${heroCardHTML}${opsCardHTML}`;
+ const tlSlot = $('hoje-timeline-slot');
+ const baseSlot = $('hoje-base-slot');
+ if (tlSlot) tlSlot.innerHTML = seuDiaHTML;
+ if (baseSlot) baseSlot.innerHTML = baseHotelHTML;
+
  if ($('btn-complete-next-now')) {
   const nKey = `${E.diaV}-${nextIdx}`;
   $('btn-complete-next-now').onclick = () => { E.cronCheck[nKey] = true; save(); renderHoje(); showToast('Etapa concluída'); };
  }
  if ($('btn-hoje-seu-dia-roteiro')) $('btn-hoje-seu-dia-roteiro').onclick = () => { E.rotDia = E.diaV; goTo('roteiro'); };
  if ($('btn-hoje-ficha-dia')) $('btn-hoje-ficha-dia').onclick = () => openDayModal(d.dia);
- nextWrap.querySelectorAll('[data-open-hj-cron]').forEach(b => {
+ $('s-hoje').querySelectorAll('[data-open-hj-cron]').forEach(b => {
   b.onclick = () => { const ca = $('hoje-cron-acc'); if (ca) { ca.open = true; $('btn-app-close-fab')?.classList.remove('is-hidden'); } };
  });
  if ($('btn-hoje-hotel-taxi') && hObj) {
@@ -2966,12 +2976,12 @@ function renderHoje() {
  const gastoDia = sumGastos(E.gastos.filter(g => Number(g.dia) === E.diaV));
  const planDia = sumDiaVar(d);
  const remDia = planDia - gastoDia;
- $('hoje-quick-widgets').innerHTML = `<div class="hj-bud-inline ed-soft-card" style="flex-direction:column;align-items:stretch;gap:10px">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-   <div class="hj-bud-inline-meta" style="flex:1;min-width:0">
-    <span class="hj-bud-inline-lbl">D${d.dia} · Variável (${yenOnly(gastoDia)} / ${yenOnly(planDia)})</span>
-    <span class="hj-bud-inline-val ${remDia < 0 ? 'over' : ''}">${remDia < 0 ? 'Acima ' + yenOnly(Math.abs(remDia)) : 'Livre ' + yenOnly(remDia)} <small style="font-weight:500;font-size:0.78rem;color:var(--text3)">(${brl(Math.abs(remDia))})</small></span>
-    <div style="margin-top:8px;height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden;width:100%"><i style="display:block;height:100%;width:${Math.min(100, Math.round((gastoDia / Math.max(1, planDia)) * 100))}%;background:${gastoDia > planDia ? '#C54B42' : (gastoDia > planDia * 0.75 ? '#D4A359' : '#2FA974')};border-radius:999px;transition:width 0.3s ease"></i></div>
+ $('hoje-quick-widgets').innerHTML = `<div class="hj-bud-inline ed-soft-card">
+  <div class="hj-bud-inline-row">
+   <div class="hj-bud-inline-meta">
+    <span class="hj-bud-inline-lbl">Orçamento de hoje (<span class="num">${yenOnly(gastoDia)}</span> de <span class="num">${yenOnly(planDia)}</span>)</span>
+    <span class="hj-bud-inline-val ${remDia < 0 ? 'over' : ''}">${remDia < 0 ? 'Acima ' + yenOnly(Math.abs(remDia)) : 'Livre ' + yenOnly(remDia)} <small>(${brl(Math.abs(remDia))})</small></span>
+    <div class="hj-bud-track"><i style="width:${Math.min(100, Math.round((gastoDia / Math.max(1, planDia)) * 100))}%;background:${gastoDia > planDia ? 'var(--bad)' : (gastoDia > planDia * 0.75 ? 'var(--warn)' : 'var(--ok)')}"></i></div>
    </div>
    <button type="button" class="hj-bud-inline-btn" id="btn-hoje-top-gasto">${svgIcon('plus', 'ui-ico-sm')}<span>Gasto</span></button>
   </div>
@@ -3710,7 +3720,7 @@ function rtTimeline(d) {
    return `<div class="rt-tl-it meal"><div class="rt-dot">${svgIcon('meal', 'ui-ico-sm')}</div><div class="rt-tl-c"><div class="rt-tl-top"><span class="rt-time">${esc(c.horario || '')}</span><span class="rt-tag">${esc(c.turno)}</span></div><h5>${esc(c.local)}</h5><p>${esc(c.detalhe)}</p><div class="rt-tl-ft">${c.pagamento ? `<span class="rt-pill">${esc(c.pagamento)}</span>` : ''}${c.url ? `<a class="rt-map" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Mapa</span></a>` : ''}</div></div></div>`;
   }
   const tr = /trem|metr|jr |linha|line|ônibus|onibus|shinkansen|skyliner|n'ex/i.test(c.a);
-  return `<div class="rt-tl-it"><div class="rt-dot">${svgIcon(tr ? 'train' : 'ticket', 'ui-ico-sm')}</div><div class="rt-tl-c"><div class="rt-tl-top"><span class="rt-time">${esc(c.h)}</span></div><h5>${esc(c.a)}</h5><details class="rt-step-how" open><summary>Passo a passo</summary>${formatStepByStep(c.como)}</details><div class="rt-step-place"><div><span>PONTO NO MAPA</span><b>${esc(c.mapNome || 'Local indicado')}</b></div>${c.mapUrl ? `<a class="rt-map" href="${esc(c.mapUrl)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir mapa</span></a>` : ''}</div></div></div>`;
+  return `<div class="rt-tl-it"><div class="rt-dot">${svgIcon(tr ? 'train' : 'ticket', 'ui-ico-sm')}</div><div class="rt-tl-c"><div class="rt-tl-top"><span class="rt-time">${esc(c.h)}</span></div><h5>${esc(c.a)}</h5><details class="rt-step-how" open><summary>Passo a passo</summary>${formatStepByStep(c.como)}</details><div class="rt-step-place"><div><span>Ponto no mapa</span><b>${esc(c.mapNome || 'Local indicado')}</b></div>${c.mapUrl ? `<a class="rt-map" href="${esc(c.mapUrl)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir mapa</span></a>` : ''}</div></div></div>`;
  }).join('');
 }
 
@@ -3730,7 +3740,7 @@ function rtDayPanel(d) {
  const est = RT_PASSOS[d.dia] || [0, 0];
  const jpCity = CITY_JP[d.base] || '日本';
  const g = (l, v) => v ? `<div class="rt-g"><span>${l}</span><b>${esc(v)}</b></div>` : '';
- const al = [['Fuso & sono', d.fusoSono], ['Atenção tax-free', d.alertaTaxFree], ['Transição / voo', d.transicaoVoo], ['Nota', d.notaExcel]].filter(x => x[1]).map(x => `<div class="rt-note" style="margin:8px 0 0"><span>${x[0]}</span><p>${esc(x[1])}</p></div>`).join('');
+ const al = [['Fuso e sono', d.fusoSono], ['Atenção tax-free', d.alertaTaxFree], ['Transição / voo', d.transicaoVoo], ['Nota', d.notaExcel]].filter(x => x[1]).map(x => `<div class="rt-note" style="margin:8px 0 0"><span>${x[0]}</span><p>${esc(x[1])}</p></div>`).join('');
  const lm = getTransitLineMeta(d.transporte + ' ' + (sb.trem || ''));
  const dayRes = (d.reservas || []).map((r, i) => {
   const st = getResStatus(`${d.dia}-${i}`, r);
@@ -3750,7 +3760,7 @@ function rtDayPanel(d) {
        <span class="fuji-vis-ico">${svgIcon('sun', 'ui-ico-sm')}</span>
        <span class="fuji-vis-copy"><b>Visibilidade Monte Fuji</b><small>Ref. nuvens · ${fujiStatus}</small></span>
       </div>
-      <span class="fuji-vis-pct mono">${cloudVal}% nuvens</span>
+      <span class="fuji-vis-pct num">${cloudVal}% nuvens</span>
      </div>`
   : '';
 
@@ -3766,14 +3776,14 @@ function rtDayPanel(d) {
 
  const infoBody = `<div class="rt-info" style="margin:0">${g('Janela (est.)', d.horarios)}${g('Atrações', d.atrHorarios)}${g('Refeições', d.refeicoes)}${g('Pagamento', d.pagamento)}${g('Passes', d.passes)}${g('Hotel', d.hotel + (d.hotelEnd ? ' · ' + d.hotelEnd : ''))}</div>${al}`;
 
- const decBody = `${d.manter ? `<div class="rt-s ok"><span>MANTER</span><p>${esc(d.manter)}</p></div>` : ''}
-  ${d.cortar ? `<div class="rt-s bad"><span>CORTAR SE APERTAR</span><p>${esc(d.cortar)}</p></div>` : ''}
-  ${d.dica ? `<div class="rt-s tip"><span>DICA</span><div>${dicaHTML(d.dica)}</div></div>` : ''}
+ const decBody = `${d.manter ? `<div class="rt-s ok"><span>Priorizar</span><p>${esc(d.manter)}</p></div>` : ''}
+  ${d.cortar ? `<div class="rt-s bad"><span>Cortar se apertar</span><p>${esc(d.cortar)}</p></div>` : ''}
+  ${d.dica ? `<div class="rt-s tip"><span>Dica do dia</span><div>${dicaHTML(d.dica)}</div></div>` : ''}
   ${d.planoB ? `<div class="rt-planob" style="margin:8px 0 0"><b>Plano B (chuva)</b><p>${esc(d.planoB)}</p></div>` : ''}`;
 
  const ru = buildDayFullRouteUrl(d);
  const hasCoords = (d.cron || []).some(c => Array.isArray(c.coords) && c.coords.length === 2);
- const mapsBody = `${hasCoords ? `<button type="button" class="route-chain-btn" data-rt-open-map="${d.dia}" style="margin-bottom:8px;background:var(--info-bg);border-color:var(--info-border);color:var(--info-ink)">${svgIcon('map', 'ui-ico')}<span>Abrir Dia ${d.dia} no Mapa Interativo</span></button>` : ''}${(d.mapLinks && d.mapLinks.length) ? `<div style="display:flex;flex-direction:column;gap:8px">${d.mapLinks.map(m => `<a class="ext-link-btn maps-action" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><span class="maps-action-mark">${PIN_SVG}</span><span>${esc(m.nome)}</span><span class="maps-action-tail">Abrir</span></a>`).join('')}</div>` : ''}${ru ? `<a class="route-chain-btn" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota encadeada do Dia ${d.dia}</span></a>` : ''}`;
+ const mapsBody = `${hasCoords ? `<button type="button" class="route-chain-btn" data-rt-open-map="${d.dia}" style="margin-bottom:8px;background:var(--info-bg);border-color:var(--info-border);color:var(--info-ink)">${svgIcon('map', 'ui-ico')}<span>Abrir Dia ${d.dia} no mapa interativo</span></button>` : ''}${(d.mapLinks && d.mapLinks.length) ? `<div style="display:flex;flex-direction:column;gap:8px">${d.mapLinks.map(m => `<a class="ext-link-btn maps-action" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><span class="maps-action-mark">${PIN_SVG}</span><span>${esc(m.nome)}</span><span class="maps-action-tail">Abrir</span></a>`).join('')}</div>` : ''}${ru ? `<a class="route-chain-btn" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}<span>Abrir rota encadeada do Dia ${d.dia}</span></a>` : ''}`;
 
  const dObj = rtDate(d.dia);
  return `<div class="rt-hero-wrap">
@@ -3788,18 +3798,19 @@ function rtDayPanel(d) {
    <div id="rt-landmark-photo"></div>
   </div>${fujiHtml}<div class="rt-day-shell" style="margin:0 0 12px">
   <div class="rt-day" data-city-strip="${esc(d.base)}">
-   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-     <span class="st-code-box">${esc(CITY_CODE[d.base] || 'JPN')}</span>
-     ${d.dia === 11 ? '<span class="hanko-stamp warn">Feriado 3/11</span>' : ''}
-    </div>
+   <div class="rt-day-top">
+    <h2 class="rt-title">${esc(d.foco)}</h2>
     <span class="jp-anchor" aria-hidden="true">${esc(jpCity)}</span>
    </div>
-   <h2 class="rt-title">${esc(d.foco)}</h2>
-   <div class="rt-chips">
-    ${riskBadgeHTML(d.risco)}
-    <span class="dc-tag mono">${yenOnly(sumDiaTotal(d))} (est.)</span>
-    <span class="dc-tag mono rt-steps-chip">~${Math.round(est[0] / 1000)}k passos</span>
+   <div class="rt-meta-line">
+    <span>${esc(d.base)}</span>
+    <span aria-hidden="true">·</span>
+    <span class="rt-risk-txt risk-t-${esc(d.risco)}">Ritmo ${esc((RISK_LBL[d.risco] || 'Leve').toLowerCase())}</span>
+    <span aria-hidden="true">·</span>
+    <span class="num">${yenOnly(sumDiaTotal(d))} est.</span>
+    <span aria-hidden="true">·</span>
+    <span class="num">~${Math.round(est[0] / 1000)}k passos</span>
+    ${d.dia === 11 ? '<span aria-hidden="true">·</span><span class="rt-holiday-note">Feriado 3/11</span>' : ''}
    </div>
    ${d.koyo ? `<div class="rt-day-koyo">${svgIcon('leaf', 'ui-ico-sm')}<span>${esc(d.koyo)}</span></div>` : ''}
    ${dayRes ? `<div class="rt-res-list">${dayRes}</div>` : ''}
@@ -3807,12 +3818,12 @@ function rtDayPanel(d) {
  </div>
  <div class="hoje-acc-stack ed-drawer-stack" style="margin:0 0 12px">
   ${maAcc('ticket', 'var(--accent)', 'Cronograma', `${d.cron.length} etapas`, `<div class="rt-tl">${rtTimeline(d)}</div>`, false, '', 'Etapas passo a passo e refeições')}
-  ${maAcc('train', '#67D8FF', 'Transporte, Saída &amp; Lockers', esc(lm ? lm.name : (CITY_CODE[d.base] || 'JR')), transpBody, false, '', esc(d.plataforma || d.transporte || 'Rota e acessos'))}
-  ${maAcc('info', 'var(--info-ink)', 'Horários, Passes &amp; Hotel', 'Resumo', infoBody, false, '', esc(d.hotel && d.hotel !== '—' ? d.hotel : d.horarios))}
-  ${maAcc('alert', 'var(--warn)', 'Decisões &amp; Plano B', 'Cortes / Chuva', decBody, false, '', 'O que manter, cortar e alternativa')}
-  ${(mapsBody) ? maAcc('map', 'var(--ok)', 'Mapa Interativo &amp; Google Maps', `${(d.mapLinks || []).length} pts`, mapsBody, false, `data-rt-map-acc="${d.dia}"`, 'Abrir pins e rota encadeada') : ''}
+  ${maAcc('train', '#67D8FF', 'Transporte, saída e lockers', esc(lm ? lm.name : (CITY_CODE[d.base] || 'JR')), transpBody, false, '', esc(d.plataforma || d.transporte || 'Rota e acessos'))}
+  ${maAcc('info', 'var(--info-ink)', 'Horários, passes e hotel', 'Resumo', infoBody, false, '', esc(d.hotel && d.hotel !== '—' ? d.hotel : d.horarios))}
+  ${maAcc('alert', 'var(--warn)', 'Decisões e Plano B', 'Cortes / chuva', decBody, false, '', 'O que manter, cortar e alternativa')}
+  ${(mapsBody) ? maAcc('map', 'var(--ok)', 'Mapa interativo e Google Maps', `${(d.mapLinks || []).length} pts`, mapsBody, false, `data-rt-map-acc="${d.dia}"`, 'Abrir pins e rota encadeada') : ''}
  </div>
- <button type="button" class="ed-soft-btn" data-rt-detail="1" style="margin-bottom:4px">Ficha completa, fotos &amp; notas do dia</button>`;
+ <button type="button" class="ed-soft-btn" data-rt-detail="1" style="margin-bottom:4px">Ficha completa, fotos e notas do dia</button>`;
 }
 
 function renderRoteiro() {
@@ -3824,9 +3835,8 @@ function renderRoteiro() {
  syncMapScreenState(false);
  if ($('rt-ed-head')) {
   $('rt-ed-head').innerHTML = `<div class="ed-head">
-   <div class="ed-kicker">24 out — 13 nov 2027</div>
    <h1 class="ed-title">Seu roteiro</h1>
-   <p class="ed-sub">${DIAS.length} dias para descobrir o Japão.</p>
+   <p class="ed-sub">${DIAS.length} dias pelo Japão, de 24 de outubro a 13 de novembro de 2027.</p>
   </div>`;
  }
  const countBy = c => c === 'Todos' ? DIAS.length : DIAS.filter(x => x.base === c).length;
@@ -3856,7 +3866,7 @@ function renderRoteiro() {
   return;
  }
 
- const phaseTitle = b => b === 'Tóquio' ? 'Tóquio & Bate-voltas (24/10 – 01/11)' : b === 'Quioto' ? 'Quioto & Nara (02/11 – 07/11)' : b === 'Osaka' ? 'Osaka, USJ & Hiroshima (08/11 – 12/11)' : 'Retorno KIX → Brasil (13/11)';
+ const phaseTitle = b => b === 'Tóquio' ? 'Tóquio e bate-voltas (24/10 a 01/11)' : b === 'Quioto' ? 'Quioto e Nara (02/11 a 07/11)' : b === 'Osaka' ? 'Osaka, USJ e Hiroshima (08/11 a 12/11)' : 'Retorno KIX → Brasil (13/11)';
  const calRowHtml = (x, opts = {}) => {
   const dt = rtDate(x.dia);
   const mon = RT_MN_SHORT[dt.getMonth()];
@@ -3877,9 +3887,6 @@ function renderRoteiro() {
  };
 
  if (routeViewMode === 'list') {
-  const bannerCity = E.cityF === 'Todos' ? 'Tóquio' : E.cityF;
-  const bannerJp = CITY_JP[bannerCity] || '日本';
-  const bannerLbl = (bannerCity === 'Voo' ? 'Osaka · KIX' : bannerCity).toUpperCase();
   const grouped = [];
   list.forEach(d => {
    const key = tokens.length ? 'Resultados' : d.base;
@@ -3888,17 +3895,13 @@ function renderRoteiro() {
    grp.items.push(d);
   });
   $('roteiro-body').innerHTML = `
-   <div class="ed-banner">
-    <img src="${esc(getDayCoverUrl(list[0].dia, bannerCity))}" alt="${esc(bannerCity)}" decoding="async" onerror="this.onerror=null;this.src='${getCityFallbackBg(bannerCity)}'">
-    <span class="ed-banner-cap">${esc(bannerLbl)} · ${esc(bannerJp)}</span>
-   </div>
-   <div class="ed-sec-row">
-    <h3 class="ed-sec-title">Roteiro completo</h3>
-    <button type="button" class="ed-sec-link" id="btn-rt-back-day">${svgIcon('chevronLeft', 'ui-ico-sm')}<span>Modo Dia (${list.length}d)</span></button>
+   <div class="ed-sec-row ed-sec-row-first">
+    <h2 class="ed-sec-title">Roteiro completo</h2>
+    <button type="button" class="ed-sec-link" id="btn-rt-back-day">${svgIcon('chevronLeft', 'ui-ico-sm')}<span>Modo dia (${list.length}d)</span></button>
    </div>
    ${grouped.map(g => `
-    <div class="ed-kicker" style="margin:12px 0 6px">${esc(g.title)}</div>
-    <div class="ed-group" style="margin-bottom:12px">${g.items.map(d => calRowHtml(d, {isActive: d.dia === (E.diaV || 1), modalMode: true})).join('')}</div>
+    <h3 class="ed-phase-title">${esc(g.title)}</h3>
+    <div class="ed-group" style="margin-bottom:14px">${g.items.map(d => calRowHtml(d, {isActive: d.dia === (E.diaV || 1), modalMode: true})).join('')}</div>
    `).join('')}
    <div class="ed-group" style="margin-top:8px">
     <div class="ed-row" style="cursor:default;align-items:flex-start">
@@ -3918,21 +3921,25 @@ function renderRoteiro() {
  const calItems = list.slice(curPos, curPos + 4);
 
  $('roteiro-body').innerHTML = `
-  ${rtDayPanel(d)}
-  <div class="ed-sec-row">
-   <h3 class="ed-sec-title">Próximos dias</h3>
-   <span style="font-size:0.86rem;font-weight:700;color:var(--accent)">${list.length} dias</span>
-  </div>
-  <div class="ed-group">${calItems.map(x => calRowHtml(x, {isActive: x.dia === d.dia, modalMode: false})).join('')}</div>
-  <button type="button" class="ed-soft-btn" id="btn-rt-full-list" style="margin-top:12px">Ver roteiro completo</button>
-  <div class="ed-group" style="margin-top:12px">
-   <div class="ed-row" style="cursor:default;align-items:flex-start">
-    <span class="ed-ico-tile">${svgIcon('info', 'ui-ico-sm')}</span>
-    <span class="ed-row-copy">
-     <b class="ed-row-title">Planeje com flexibilidade</b>
-     <small class="ed-row-sub">Horários, deslocamentos e valores são estimativas. Confirme perto da viagem.</small>
-    </span>
-   </div>
+  <div class="rt-desktop-grid">
+   <div class="rt-col-main">${rtDayPanel(d)}</div>
+   <aside class="rt-col-side">
+    <div class="ed-sec-row ed-sec-row-first">
+     <h2 class="ed-sec-title">Próximos dias</h2>
+     <span class="rt-count-txt num">${list.length} dias</span>
+    </div>
+    <div class="ed-group">${calItems.map(x => calRowHtml(x, {isActive: x.dia === d.dia, modalMode: false})).join('')}</div>
+    <button type="button" class="ed-soft-btn" id="btn-rt-full-list" style="margin-top:12px">Ver roteiro completo</button>
+    <div class="ed-group" style="margin-top:12px">
+     <div class="ed-row" style="cursor:default;align-items:flex-start">
+      <span class="ed-ico-tile">${svgIcon('info', 'ui-ico-sm')}</span>
+      <span class="ed-row-copy">
+       <b class="ed-row-title">Planeje com flexibilidade</b>
+       <small class="ed-row-sub">Horários, deslocamentos e valores são estimativas. Confirme perto da viagem.</small>
+      </span>
+     </div>
+    </div>
+   </aside>
   </div>`;
 
  if ($('btn-rt-full-list')) $('btn-rt-full-list').onclick = () => { routeViewMode = 'list'; renderRoteiro(); };
@@ -4069,17 +4076,17 @@ function renderGastos() {
     <button type="button" class="gx-scope-btn" data-gx-scope="dia" aria-pressed="${isDay}">Dia D${E.diaV}</button>
     <button type="button" class="gx-scope-btn" data-gx-scope="viagem" aria-pressed="${!isDay}">Viagem (21d)</button>
    </div>
-   <span class="hanko-stamp ${isOver ? '' : 'ok'}">${isOver ? 'ACIMA' : 'NO RITMO'}</span>
+   <span class="gx-status-text ${isOver ? 'is-over' : 'is-ok'}">${isOver ? 'Acima do teto' : 'No ritmo'}</span>
   </div>
   <div class="gx-u-main">
    <div>
     <div class="gx-u-lbl">${isDay ? `Total registrado · D${E.diaV}` : `Total registrado · 21d`}</div>
-    <div class="gx-u-val ${isOver ? 'over' : ''}" style="font-size:clamp(1.65rem,6vw,2rem)">${yenOnly(activeSpent)}</div>
+    <div class="gx-u-val gx-u-val-primary ${isOver ? 'over' : ''}">${yenOnly(activeSpent)}</div>
     <div class="gx-u-sub">${activeSpent === 0 ? 'Nenhum gasto registrado ainda' : `≈ ${brl(activeSpent)} · ${activePct.toLocaleString('pt-BR')}% do teto`}</div>
    </div>
    <div>
     <div class="gx-u-lbl">${isOver ? 'Excedente' : 'Saldo livre'}</div>
-    <div class="gx-u-val ${isOver ? 'over' : ''}" style="font-size:1.22rem">${yenOnly(Math.abs(activeRem))}</div>
+    <div class="gx-u-val ${isOver ? 'over' : ''}">${yenOnly(Math.abs(activeRem))}</div>
     <div class="gx-u-sub">${isDay ? `Teto var.: ${yenOnly(activeCap)}` : `Plan.: ${yenOnly(ORCAMENTO)}`}</div>
    </div>
   </div>
@@ -4353,13 +4360,13 @@ function renderCK() {
  const fil = getFilteredCK();
  const card = (c, idx) => {
   const on = !!E.ck[c.item], mt = CK_META[c.cat] || CK_META.Documentos;
-  return `<div class="ck-item-shell"><button type="button" role="checkbox" aria-checked="${on}" class="ck-item" data-ck-idx="${idx}"><div class="ckx-row1"><span class="ckx-cat" style="color:${mt.c}">${CK_SVG(mt.i)}${esc(c.cat)}</span><span class="hanko-stamp ${on ? 'ok' : 'muted'}">${on ? 'OK' : 'PENDENTE'}</span></div><div class="ckx-row2"><span class="ckx-box ${on ? 'on' : ''}">${on ? CK_SVG('<path d="m5 12 5 5 9-10"/>', '#FFFFFF') : ''}</span><div class="ckx-body"><h5 class="${on ? 'st' : ''}">${esc(c.item)}</h5><p>${esc(c.desc || `${c.qtd} · ${c.pri}`)}</p></div></div></button>${c.custom ? `<button type="button" class="ck-del-custom" data-del-ck="${esc(c.item)}">Remover</button>` : ''}</div>`;
+  return `<div class="ck-item-shell"><button type="button" role="checkbox" aria-checked="${on}" class="ck-item" data-ck-idx="${idx}"><div class="ckx-row1"><span class="ckx-cat" style="color:${mt.c}">${CK_SVG(mt.i)}${esc(c.cat)}</span><span class="ck-status-text ${on ? 'is-done' : ''}">${on ? 'Pronto' : 'Pendente'}</span></div><div class="ckx-row2"><span class="ckx-box ${on ? 'on' : ''}">${on ? CK_SVG('<path d="m5 12 5 5 9-10"/>', '#FFFFFF') : ''}</span><div class="ckx-body"><h5 class="${on ? 'st' : ''}">${esc(c.item)}</h5><p>${esc(c.desc || `${c.qtd} · ${c.pri}`)}</p></div></div></button>${c.custom ? `<button type="button" class="ck-del-custom" data-del-ck="${esc(c.item)}">Remover</button>` : ''}</div>`;
  };
 
  const isOverview = ['Todos', 'Pendentes', 'Concluídos', 'Pré-viagem'].includes(E.ckCat);
  let html = '';
  if (!isOverview) {
-  html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px"><button type="button" class="ed-ck-back" id="btn-ck-back-cats">${svgIcon('arrowLeft', 'ui-ico-sm')} Categorias</button><span class="ed-kicker" style="margin:0">${esc(E.ckCat)} · <span class="mono">${fil.filter(c => E.ck[c.item]).length}/${fil.length}</span></span></div>`;
+  html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px"><button type="button" class="ed-ck-back" id="btn-ck-back-cats">${svgIcon('arrowLeft', 'ui-ico-sm')} Categorias</button><span class="ed-sub-count">${esc(E.ckCat)} · <span class="num">${fil.filter(c => E.ck[c.item]).length}/${fil.length}</span></span></div>`;
  }
  if (!fil.length) {
   html += `<div class="card empty-state-box"><p>Nenhum item em "${esc(E.ckCat)}".</p><button type="button" class="mini-btn" id="btn-ck-empty-reset">Mostrar todos</button></div>`;
@@ -4368,14 +4375,12 @@ function renderCK() {
   const isRes = x => x.c.cat === 'Reservas';
   const isMao = x => !isRes(x) && String(x.c.momento || '').includes('embarque');
   window.__ckOpenGrp = window.__ckOpenGrp || {};
-  const grp = (ico, title, sub, arr, gi) => arr.length ? `<details class="ck-bag-group${prevGi === gi ? ' no-anim' : ''}" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span class="ed-ico-tile">${ico}</span><span class="ed-sum-txt" style="flex:1;min-width:0"><b>${title}</b><small>${sub}</small></span><span class="ed-row-chev" style="margin-left:auto"><span class="mono">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
+  const grp = (ico, title, sub, arr, gi) => arr.length ? `<details class="ck-bag-group${prevGi === gi ? ' no-anim' : ''}" data-ck-gi="${gi}"${window.__ckOpenGrp[gi] ? ' open' : ''}><summary class="ckx-gt"><span class="ed-ico-tile">${ico}</span><span class="ed-sum-txt" style="flex:1;min-width:0"><b>${title}</b><small>${sub}</small></span><span class="ed-row-chev" style="margin-left:auto"><span class="num">${arr.filter(x => E.ck[x.c.item]).length}/${arr.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></summary>${arr.map(x => card(x.c, x.idx)).join('')}</details>` : '';
   const resArr = ix.filter(isRes), maoArr = ix.filter(isMao), despArr = ix.filter(x => !isRes(x) && !isMao(x));
-  const bagStackHtml = (resArr.length ? grp(svgIcon('ticket', 'ui-ico-sm'), 'Etapa 1 · Reservas & Prazos', 'Ingressos, passes e confirmações', resArr, 0) : '')
-   + grp(svgIcon('bag', 'ui-ico-sm'), `${resArr.length ? 'Etapa 2' : 'Etapa 1'} · Mala de bordo`, 'Itens essenciais para o voo', maoArr, resArr.length ? 1 : 0)
-   + grp(svgIcon('box', 'ui-ico-sm'), `${resArr.length ? 'Etapa 3' : 'Etapa 2'} · Mala despachada`, 'Vestuário e objetos maiores', despArr, resArr.length ? 2 : 1);
-  if (bagStackHtml) {
-   html += `<div class="ed-sec-row"><h4 class="ed-sec-title">Por bagagem</h4></div><div class="ed-group ck-bag-stack">${bagStackHtml}</div>`;
-  }
+  const bagStackHtml = (resArr.length ? grp(svgIcon('ticket', 'ui-ico-sm'), 'Reservas e prazos', 'Ingressos, passes e confirmações', resArr, 0) : '')
+   + grp(svgIcon('bag', 'ui-ico-sm'), 'Mala de bordo', 'Itens essenciais para o voo', maoArr, resArr.length ? 1 : 0)
+   + grp(svgIcon('box', 'ui-ico-sm'), 'Mala despachada', 'Vestuário e objetos maiores', despArr, resArr.length ? 2 : 1);
+  const bagCol = bagStackHtml ? `<div class="ck-col"><div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Por bagagem</h2></div><div class="ed-group ck-bag-stack">${bagStackHtml}</div></div>` : '';
   const catSub = {
    'Documentos': 'Passaporte, seguro e reservas',
    'Eletrônicos': 'Adaptadores, carregadores e eSIM',
@@ -4388,14 +4393,14 @@ function renderCK() {
    const mt = CK_META[cat] || CK_META.Documentos;
    const catItems = all.filter(c => c.cat === cat);
    const catDone = catItems.filter(c => E.ck[c.item]).length;
-   return `<button type="button" class="ed-row" data-ck-pick-cat="${esc(cat)}"><span class="ed-ico-tile">${CK_SVG(mt.i)}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(cat)}</span><span class="ed-row-sub">${esc(catSub[cat] || 'Itens essenciais')}</span></span><span class="ed-row-chev"><span class="mono">${catDone}/${catItems.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`;
+   return `<button type="button" class="ed-row" data-ck-pick-cat="${esc(cat)}"><span class="ed-ico-tile">${CK_SVG(mt.i)}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(cat)}</span><span class="ed-row-sub">${esc(catSub[cat] || 'Itens essenciais')}</span></span><span class="ed-row-chev"><span class="num">${catDone}/${catItems.length}</span>${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`;
   }).join('');
-  html += `<div class="ed-sec-row"><h4 class="ed-sec-title">Categorias</h4></div><div class="ed-group">${catsHtml}</div>`;
+  html += `<div class="ck-desktop-grid">${bagCol}<div class="ck-col"><div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Categorias</h2></div><div class="ed-group">${catsHtml}</div></div></div>`;
  } else {
   html += fil.map((c, i) => card(c, i)).join('');
  }
- const quickBar = '<div class="ck-quick-bar">' + ['Todos', 'Pendentes', 'Concluídos'].map(k => '<button type="button" class="ck-quick-chip ' + (E.ckCat === k ? 'active' : '') + '" data-ck-quick="' + k + '">' + k + '</button>').join('') + '</div>';
- $('ck-list').innerHTML = quickBar + html + '<div class="ckx-add-wrap"><button type="button" class="add-btn" id="btn-open-add-ck">+ Adicionar Item</button></div>';
+ const quickBar = '<div class="ck-quick-bar" role="tablist" aria-label="Filtrar checklist">' + ['Todos', 'Pendentes', 'Concluídos'].map(k => '<button type="button" role="tab" aria-selected="' + (E.ckCat === k) + '" class="ck-quick-chip ' + (E.ckCat === k ? 'active' : '') + '" data-ck-quick="' + k + '">' + k + '</button>').join('') + '</div>';
+ $('ck-list').innerHTML = quickBar + html + '<div class="ckx-add-wrap"><button type="button" class="add-btn" id="btn-open-add-ck">+ Adicionar item</button></div>';
  $('ck-list').querySelectorAll('[data-ck-quick]').forEach(b => { b.onclick = () => { E.ckCat = b.dataset.ckQuick; renderCK(); }; });
  $('ck-list').querySelectorAll('[data-ck-pick-cat]').forEach(b => { b.onclick = () => { E.ckCat = b.dataset.ckPickCat; renderCK(); }; });
  if ($('btn-ck-back-cats')) $('btn-ck-back-cats').onclick = () => { E.ckCat = 'Todos'; renderCK(); };
@@ -4489,7 +4494,7 @@ function renderGuias() {
   const frasesBody = frases.map((fr, i) => {
    const urg = /m[eé]dic|socorro|ajuda|alergia/i.test(fr.pt);
    return `<div class="washi-meishi">
-    <div class="washi-meishi-kicker">${urg ? 'URGÊNCIA · ' : ''}${esc(fr.pt)}</div>
+    <div class="washi-meishi-kicker">${urg ? 'Urgência · ' : ''}${esc(fr.pt)}</div>
     <div class="washi-meishi-jp">${esc(fr.jp)}</div>
     <div class="washi-meishi-romaji">${esc(fr.romaji)}</div>
     <div class="washi-meishi-actions">
@@ -4501,7 +4506,7 @@ function renderGuias() {
   }).join('');
   frasesBlock = maAcc('globe', 'var(--info-ink)', 'Cartão em japonês · Frases JP<span class="noren-jp" aria-hidden="true">日本語</span>', `${frases.length} offline`, frasesBody, autoOpen, '', 'Frases essenciais com tela cheia e áudio');
 
-  const valsBody = `<div class="inf-list">${vals.map(v => `<div class="inf-card"><div class="inf-ic">${ic('cash')}</div><div class="inf-tx"><h5>${esc(v.kanji)} — <span style="color:var(--warn)">${esc(v.romaji)}</span> (${esc(v.jp)})</h5><p><b>${esc(v.valor)}</b> · ${esc(v.uso)}</p></div></div>`).join('')}</div>`;
+  const valsBody = `<div class="inf-list">${vals.map(v => `<div class="inf-card"><div class="inf-ic">${ic('cash')}</div><div class="inf-tx"><h5>${esc(v.kanji)} · <span style="color:var(--warn)">${esc(v.romaji)}</span> (${esc(v.jp)})</h5><p><b>${esc(v.valor)}</b> · ${esc(v.uso)}</p></div></div>`).join('')}</div>`;
   ienesBlock = maAcc('cash', 'var(--warn)', 'Ienes', `${vals.length} refs`, valsBody, false, '', 'Notas, moedas e valores de referência');
  }
 
@@ -4513,7 +4518,7 @@ function renderGuias() {
   </div>`;
 
   const consBody = `${sosBtnsHtml}<div class="ut-consulado-card" style="margin:0">
-   <div class="ut-cons-head"><b>Consulado do Brasil (Tóquio)</b><span class="hanko-stamp muted">24H</span></div>
+   <div class="ut-cons-head"><b>Consulado do Brasil (Tóquio)</b><span class="ck-status-text">24h</span></div>
    <p style="margin-top:4px;font-size:0.82rem">2-11-12 Kita-Aoyama, Minato-ku, Tokyo 107-8633</p>
    <div class="jp-card-box"><div class="jp-card-txt"><strong>Táxi:</strong> ${esc(consJpAddr)}</div><button type="button" class="copy-mini-btn" data-copy-phrase="${esc(consJpAddr)}">Copiar JP</button></div>
    <a class="inf-call" href="tel:+819033457211"><div><b>Plantão Consular 24h</b><span class="mono">+81 90-3345-7211</span></div>${ic('phone')}</a>
@@ -4522,7 +4527,7 @@ function renderGuias() {
   </div>
   <div class="inf-seg" style="margin-top:10px">
    <div class="inf-seg-box"><b>Seguro viagem</b><p style="margin-top:4px">Salve apólice e telefone de emergência offline no Cofre de Vouchers.</p></div>
-   <div class="inf-hosp"><b>St. Luke's International Hospital</b><p style="margin-top:4px">聖路加国際病院 (Tsukiji, Chuo-ku) — Pronto-socorro internacional.</p><div class="inf-hb"><a href="tel:+81335415151">${ic('phone')}+81 3-3541-5151</a><a href="https://hospital.luke.ac.jp/eng/" target="_blank" rel="noopener noreferrer">Site oficial</a><a href="https://www.google.com/maps/search/?api=1&query=St.+Luke%27s+International+Hospital+Tokyo" target="_blank" rel="noopener noreferrer">${PIN_SVG}Mapa</a></div></div>
+   <div class="inf-hosp"><b>St. Luke's International Hospital</b><p style="margin-top:4px">聖路加国際病院 (Tsukiji, Chuo-ku): pronto-socorro internacional.</p><div class="inf-hb"><a href="tel:+81335415151">${ic('phone')}+81 3-3541-5151</a><a href="https://hospital.luke.ac.jp/eng/" target="_blank" rel="noopener noreferrer">Site oficial</a><a href="https://www.google.com/maps/search/?api=1&query=St.+Luke%27s+International+Hospital+Tokyo" target="_blank" rel="noopener noreferrer">${PIN_SVG}Mapa</a></div></div>
   </div>`;
   emergenciaBlock = maAcc('alert', '#E0443B', 'Emergência', 'SOS', consBody, autoOpenSos, '', 'Polícia 110, resgate 119 e Consulado');
 
@@ -4546,10 +4551,10 @@ function renderGuias() {
 
  if (show('guias')) {
   const tkHtml = TAKKYUBIN_CARDS.length ? `<div class="tk-wrap" style="margin-top:12px">${renderTakkyubinCardsHtml()}</div>` : '';
-  bagagemBlock = maAcc('bag', 'var(--ok)', 'Bagagem & Takkyubin', `${bagIntl.length + TAKKYUBIN_CARDS.length} itens`, `<div class="inf-list">${bagIntl.join('')}</div>${tkHtml}`, autoOpen, '', 'Regras de voo e cartões de despacho entre hotéis');
+  bagagemBlock = maAcc('bag', 'var(--ok)', 'Bagagem e Takkyubin', `${bagIntl.length + TAKKYUBIN_CARDS.length} itens`, `<div class="inf-list">${bagIntl.join('')}</div>${tkHtml}`, autoOpen, '', 'Regras de voo e cartões de despacho entre hotéis');
   etiquetaBlock = maAcc('info', 'var(--info-ink)', 'Etiqueta', `${restNormas.length} itens`, `<div class="inf-list">${restNormas.join('')}<div class="reference-note"><b>Fonte oficial · Japan Customs</b><p>Reconfirme regras e pontos de atendimento antes de viajar.</p><a class="ext-link-btn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">Regras tax-free</a></div></div>`, false, '', 'Trens, onsen, lixo, tax-free e costumes');
   gastroBlock = maAcc('meal', 'var(--ok)', 'Gastronomia', `${gastro.length} locais`, gastro.map(g => `<div class="acc-row"><b>${esc(g.nome)}</b><p class="acc-item-p">${esc(g.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false, '', 'Restaurantes, mercados e especialidades');
-  lojasBlock = maAcc('bag', '#67D8FF', 'Lojas & Compras', `${lojas.length} lojas`, lojas.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false, '', 'Eletrônicos, farmácias e presentes');
+  lojasBlock = maAcc('bag', '#67D8FF', 'Lojas e compras', `${lojas.length} lojas`, lojas.map(le => `<div class="acc-row"><b>${esc(le.nome)}</b><p class="acc-item-p">${esc(le.desc)}</p><a class="ext-link-btn" style="margin-top:6px" href="${esc(le.url)}" target="_blank" rel="noopener noreferrer">${PIN_SVG}Abrir Maps</a></div>`).join(''), false, '', 'Eletrônicos, farmácias e presentes');
   alfandegaBlock = maAcc('doc', 'var(--text2)', 'Alfândega Brasil (GRU)', 'US$ 1.000', row(GUIAS.alfandega_brasil || []), false, '', 'Cota de isenção e regras de retorno');
  }
 
@@ -4569,38 +4574,39 @@ function renderGuias() {
 
  const quickRows = [
   {q: 'Takkyubin', ico: 'hotel', title: 'Saída do hotel', sub: 'Check-out e envio de malas entre cidades'},
-  {q: 'Suica', ico: 'card', title: 'Saque / Suica', sub: 'Recarga IC no celular e caixas 7-Bank'},
+  {q: 'Suica', ico: 'card', title: 'Saque e Suica', sub: 'Recarga IC no celular e caixas 7-Bank'},
   {q: 'Shinkansen', ico: 'train', title: 'Shinkansen', sub: 'SmartEX, assentos e passes regionais'},
   {q: 'Tax-Free', ico: 'doc', title: 'Tax-Free', sub: 'Passaporte físico e compras isentas'}
  ].map(it => `<button type="button" class="ed-row" data-uteis-q="${esc(it.q)}"><span class="ed-ico-tile">${svgIcon(it.ico, 'ui-ico-sm')}</span><span class="ed-row-copy"><span class="ed-row-title">${esc(it.title)}</span><span class="ed-row-sub">${esc(it.sub)}</span></span><span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span></button>`).join('');
 
  let h = `<div class="ed-head">
-  <div class="ed-kicker">Tudo à mão</div>
   <h1 class="ed-title">Úteis</h1>
-  <p class="ed-sub">Informações práticas para a viagem.</p>
- </div>
- <div class="ed-banner">
-  <img src="./assets/hero-uteis.jpg" alt="Guia prático e referências para o Japão" loading="eager">
-  <span class="ed-banner-cap">Tudo à mão</span>
+  <p class="ed-sub">Emergências, frases em japonês, hotéis para táxi e guias práticos.</p>
  </div>
  <button type="button" class="ed-search-bar" id="btn-uteis-search" aria-label="Buscar no roteiro, guias e checklists">
   ${svgIcon('search', 'ui-ico-sm')}
   <span>Busca e perguntas</span>
  </button>
- <div class="ed-sec-row"><h4 class="ed-sec-title">Acesso rápido</h4></div>
- <div class="ed-group">${quickRows}</div>
- <div class="ed-sec-row"><h4 class="ed-sec-title">Para consultar</h4></div>
- <div class="hoje-acc-stack ed-drawer-stack" id="uteis-drawers-stack">${blocks.join('')}</div>
- <div class="ed-sec-row"><h4 class="ed-sec-title">Ajustes e arquivo</h4></div>
- <div class="ed-group">
-  <button type="button" class="ed-row" data-open-dados="backup">
-   <span class="ed-ico-tile">${svgIcon('grid', 'ui-ico-sm')}</span>
-   <span class="ed-row-copy">
-    <span class="ed-row-title">Dados, Reservas, Tema &amp; Backup</span>
-    <span class="ed-row-sub"><span class="mono">${totalSaved}</span> itens salvos offline · Tema ${E.theme === 'washi' ? 'Washi (claro)' : 'Sumi (escuro)'}</span>
-   </span>
-   <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
-  </button>
+ <div class="ut-desktop-grid">
+  <div class="ut-col-side">
+   <div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Acesso rápido</h2></div>
+   <div class="ed-group">${quickRows}</div>
+   <div class="ed-sec-row"><h2 class="ed-sec-title">Ajustes e arquivo</h2></div>
+   <div class="ed-group">
+    <button type="button" class="ed-row" data-open-dados="backup">
+     <span class="ed-ico-tile">${svgIcon('grid', 'ui-ico-sm')}</span>
+     <span class="ed-row-copy">
+      <span class="ed-row-title">Dados, reservas, tema e backup</span>
+      <span class="ed-row-sub"><span class="num">${totalSaved}</span> itens salvos offline · Tema ${E.theme === 'washi' ? 'Washi (claro)' : 'Sumi (escuro)'}</span>
+     </span>
+     <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
+    </button>
+   </div>
+  </div>
+  <div class="ut-col-main">
+   <div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Para consultar</h2></div>
+   <div class="hoje-acc-stack ed-drawer-stack" id="uteis-drawers-stack">${blocks.join('')}</div>
+  </div>
  </div>`;
 
  $('info-guias').innerHTML = h;
@@ -4684,7 +4690,7 @@ function exportCalendarICS() {
  });
 
  // 3. Lembretes operacionais em viagem + retorno
- addAllDay('op-takk-d8', 2027, 10, 31, '[Japão D8/manhã D9] Despachar mala Takkyubin (Tóquio → Quioto)', 'Entregar na recepção do Sotetsu Fresa Inn Ginza-Sanchome até a manhã do D9 (01/11, confirmando entrega em 24h) — se enviar entre D6 e D8, pedir entrega agendada (otodoke kiboubi) para 02/11/2027 (D10).', 'Sotetsu Fresa Inn Ginza-Sanchome', 1);
+ addAllDay('op-takk-d8', 2027, 10, 31, '[Japão D8/manhã D9] Despachar mala Takkyubin (Tóquio → Quioto)', 'Entregar na recepção do Sotetsu Fresa Inn Ginza-Sanchome até a manhã do D9 (01/11, confirmando entrega em 24h). Se enviar entre D6 e D8, pedir entrega agendada (otodoke kiboubi) para 02/11/2027 (D10).', 'Sotetsu Fresa Inn Ginza-Sanchome', 1);
  addAllDay('op-takk-d15', 2027, 11, 7, '[Japão D15] Despachar mala Takkyubin (Quioto → Osaka)', 'Entregar na recepção do Sotetsu Fresa Inn Kyoto-Shijo Karasuma com destino ao Sotetsu Fresa Inn Osaka-Namba.', 'Sotetsu Fresa Inn Kyoto-Shijo Karasuma', 1);
  addAllDay('op-checkin-d20', 2027, 11, 12, '[Japão D20] Check-in Online Voo Volta + Conferir Tax-Free (Recibo Único)', 'Sem Takkyubin para KIX: mala segue no Nankai Rapi:t no D21. Fazer check-in online KIX → GRU (24h antes) e separar embalagens/recibos Tax-Free.', 'Sotetsu Fresa Inn Osaka-Namba', 1);
  addAllDay('pos-volta', 2027, 11, 14, '[Japão 2027] Chegada ao Brasil (GRU → Sorocaba)', 'Desembarque em GRU e retorno para Sorocaba.', 'Aeroporto Internacional de Guarulhos (GRU)', 0);
@@ -5269,6 +5275,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
  });
 
+ // Desktop brand wordmark & scrolled header separation
+ if ($('btn-brand-home')) {
+  $('btn-brand-home').onclick = () => { goTo('hoje'); window.scrollTo({top: 0, behavior: 'smooth'}); };
+ }
+ const syncScrolledHdr = () => document.body.classList.toggle('is-scrolled', window.scrollY > 12);
+ syncScrolledHdr();
+ window.addEventListener('scroll', syncScrolledHdr, {passive: true});
+
  // Hoje interactions
  $('btn-toggle-completed').onclick = () => { showCompletedSteps = !showCompletedSteps; renderHoje(); };
  $('btn-hoje-ver-roteiro').onclick = () => { E.rotDia = E.diaV; goTo('roteiro'); };
@@ -5705,7 +5719,8 @@ document.addEventListener('DOMContentLoaded', () => {
    const y = Math.max(0, window.scrollY || 0);
    const hdr = $('hdr');
    if (hdr) {
-    if (y < 48 || y < lastScrollY - 6) hdr.classList.remove('hdr-hidden');
+    if (window.innerWidth >= 960) hdr.classList.remove('hdr-hidden');
+    else if (y < 48 || y < lastScrollY - 6) hdr.classList.remove('hdr-hidden');
     else if (y > lastScrollY + 10 && y > 64) hdr.classList.add('hdr-hidden');
    }
    lastScrollY = y;
@@ -6195,7 +6210,11 @@ document.addEventListener('DOMContentLoaded', () => {
    pill.style.transform = 'translateX(' + act.offsetLeft + 'px)';
   };
   setTimeout(syncNavPill, 50);
+  if (document.fonts && document.fonts.ready) {
+   document.fonts.ready.then(syncNavPill).catch(() => {});
+  }
   window.addEventListener('resize', syncNavPill, {passive: true});
+  if ('ResizeObserver' in window) new ResizeObserver(syncNavPill).observe(navEl);
   new MutationObserver(syncNavPill).observe(navEl, {subtree: true, attributes: true, attributeFilter: ['class']});
  }
 
