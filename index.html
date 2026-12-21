@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F4EF">
+<meta name="theme-color" content="#FAF9F6">
 <title>Japão 2027</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,13 +17,17 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 
 </head>
 <body>
 
 <header id="hdr">
+  <button type="button" class="hdr-brand" id="btn-brand-home" aria-label="Japão 2027, voltar para Hoje">
+    <span class="hdr-brand-name">Japão 2027</span>
+    <span class="hdr-brand-jp" aria-hidden="true">日本</span>
+  </button>
   <button type="button" class="hdr-ico" id="btn-dados" aria-label="Abrir dados da viagem">
     <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
   </button>
@@ -31,7 +35,7 @@
     <button type="button" class="hdr-step" id="hdr-prev" aria-label="Dia anterior" hidden><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
     <button type="button" class="hdr-txt" id="btn-open-day-picker" aria-label="Escolher dia da viagem">
       <span class="hdr-main"><span id="hdr-title">Hoje</span><span class="hdr-caret" aria-hidden="true"><svg class="ui-ico-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></span>
-      <span class="hdr-sub" id="hdr-sub">日本 2027 · 24/10 – 13/11</span>
+      <span class="hdr-sub" id="hdr-sub">日本 2027 · 24/10 a 13/11</span>
     </button>
     <button type="button" class="hdr-step" id="hdr-next" aria-label="Próximo dia" hidden><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
   </div>
@@ -51,73 +55,82 @@
   <!-- HOJE -->
   <div id="s-hoje" class="screen active" role="tabpanel" aria-labelledby="tab-hoje" tabindex="0" aria-hidden="false">
     <div id="next-action-wrap"></div>
-    <div id="hoje-quick-widgets"></div>
 
-    <div class="hoje-acc-stack ed-drawer-stack">
-      <details class="hoje-extras-acc" id="hoje-cron-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--accent)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span class="ed-sum-txt"><b>Cronograma completo</b><small>Marcar etapas e horários JST</small></span>
-          </span>
-          <span class="hoje-sum-right"><span class="sub-tag mono" id="steps-counter">0/0</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body">
-          <div style="display:flex;justify-content:flex-end;margin:6px 0 8px">
-            <button type="button" class="hj-link" id="btn-hoje-ver-roteiro"><span>Ver no Roteiro</span><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
-          </div>
-          <div class="day-prog-bar" aria-hidden="true"><i id="hoje-steps-fill" style="width:0%"></i></div>
-          <div class="tl" id="cronograma"></div>
-          <div id="cronograma-done-wrap" class="is-hidden">
-            <div class="tl-done-collapse-bar">
-              <button type="button" class="hj-link" id="btn-toggle-completed" aria-expanded="false">Mostrar concluídos (0)</button>
+    <div class="hoje-desktop-grid">
+      <div class="hoje-col-main">
+        <div id="hoje-timeline-slot"></div>
+
+        <div class="hoje-acc-stack ed-drawer-stack">
+          <details class="hoje-extras-acc" id="hoje-cron-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:var(--accent)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="ed-sum-txt"><b>Cronograma completo</b><small>Marcar etapas e horários JST</small></span>
+              </span>
+              <span class="hoje-sum-right"><span class="sub-tag mono" id="steps-counter">0/0</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body">
+              <div style="display:flex;justify-content:flex-end;margin:6px 0 8px">
+                <button type="button" class="hj-link" id="btn-hoje-ver-roteiro"><span>Ver no roteiro</span><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+              </div>
+              <div class="day-prog-bar" aria-hidden="true"><i id="hoje-steps-fill" style="width:0%"></i></div>
+              <div class="tl" id="cronograma"></div>
+              <div id="cronograma-done-wrap" class="is-hidden">
+                <div class="tl-done-collapse-bar">
+                  <button type="button" class="hj-link" id="btn-toggle-completed" aria-expanded="false">Mostrar concluídos (0)</button>
+                </div>
+                <div class="tl tl-completed-group is-hidden" id="cronograma-done"></div>
+              </div>
             </div>
-            <div class="tl tl-completed-group is-hidden" id="cronograma-done"></div>
-          </div>
+          </details>
+
+          <details class="hoje-extras-acc" id="hoje-rail-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:#67D8FF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8m-4 8-2 3m12 0-2-3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
+                <span class="ed-sum-txt"><b>Eixo ferroviário e saída da estação</b><small>Plataforma, rota e coin lockers</small></span>
+              </span>
+              <span class="hoje-sum-right"><span class="sub-tag" id="hoje-rail-tag">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body"><div id="station-top-banner"></div></div>
+          </details>
+
+          <details class="hoje-extras-acc" id="hoje-planb-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:var(--warn)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Ajustes, caixa ATM e Plano B</span>
+              </span>
+              <span class="hoje-sum-right"><span class="sub-tag mono" id="hoje-planb-tag">Compacto</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body" style="padding-top:10px">
+              <div id="hoje-smart-alerts" class="smart-alert-stack"></div>
+              <div id="planb-list"></div>
+              <div id="hoje-extra" style="margin-top:10px"></div>
+            </div>
+          </details>
+
+          <details class="hoje-extras-acc" id="hoje-meals-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                <span class="ed-sum-txt"><b>Refeições do dia</b><small>Sugestões por turno e GPS</small></span>
+              </span>
+              <span class="hoje-sum-right"><span class="sub-tag" id="hoje-meals-count">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body" style="padding-top:10px">
+              <div id="meal-list"></div>
+              <button type="button" class="expand-btn" id="ver-mais" aria-expanded="false">Ver ficha completa do dia</button>
+              <div id="day-detail" class="is-hidden"></div>
+            </div>
+          </details>
         </div>
-      </details>
+      </div>
 
-      <details class="hoje-extras-acc" id="hoje-rail-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:#67D8FF">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8m-4 8-2 3m12 0-2-3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
-            <span class="ed-sum-txt"><b>Eixo Ferroviário &amp; Saída da Estação</b><small>Plataforma, rota e coin lockers</small></span>
-          </span>
-          <span class="hoje-sum-right"><span class="sub-tag" id="hoje-rail-tag">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body"><div id="station-top-banner"></div></div>
-      </details>
-
-      <details class="hoje-extras-acc" id="hoje-planb-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--warn)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Ajustes, Caixa ATM &amp; Plano B</span>
-          </span>
-          <span class="hoje-sum-right"><span class="sub-tag mono" id="hoje-planb-tag">Compacto</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body" style="padding-top:10px">
-          <div id="hoje-smart-alerts" class="smart-alert-stack"></div>
-          <div id="planb-list"></div>
-          <div id="hoje-extra" style="margin-top:10px"></div>
-        </div>
-      </details>
-
-      <details class="hoje-extras-acc" id="hoje-meals-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-            <span class="ed-sum-txt"><b>Refeições do Dia</b><small>Sugestões por turno e GPS</small></span>
-          </span>
-          <span class="hoje-sum-right"><span class="sub-tag" id="hoje-meals-count">Ver</span><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body" style="padding-top:10px">
-          <div id="meal-list"></div>
-          <button type="button" class="expand-btn" id="ver-mais" aria-expanded="false">Ver ficha completa do dia</button>
-          <div id="day-detail" class="is-hidden"></div>
-        </div>
-      </details>
-
+      <aside class="hoje-col-side">
+        <div id="hoje-base-slot"></div>
+        <div id="hoje-quick-widgets"></div>
+      </aside>
     </div>
   </div>
 
@@ -136,170 +149,163 @@
   <!-- GASTOS -->
   <div id="s-gastos" class="screen" role="tabpanel" aria-labelledby="tab-gastos" tabindex="0" aria-hidden="true">
     <div class="ed-head">
-      <div class="ed-kicker">Seu dinheiro em viagem</div>
       <h1 class="ed-title">Gastos</h1>
-      <p class="ed-sub">Tudo em ordem, em ienes e reais.</p>
+      <p class="ed-sub">Orçamento diário, saldo Suica e conversão em tempo real.</p>
     </div>
 
-    <div class="ed-banner">
-      <img src="./assets/hero-gastos.jpg" alt="Cédulas e moedas de iene japonês com carteira" decoding="async">
-      <span class="ed-banner-cap">Viagem sem pressa</span>
-    </div>
-
-    <div class="ed-soft-card gx-summary-shell">
-      <div id="gx-unified-hero" class="gx-unified-panel"></div>
-      <div class="gx-cta-wrap">
-        <button type="button" class="add-btn" id="btn-gx-quick-open"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Registrar gasto</span></button>
-      </div>
-    </div>
-
-    <div class="ed-sec-row">
-      <h3 class="ed-sec-title">Conversor</h3>
-      <button type="button" class="ed-sec-link" id="btn-refresh-taxa">Atualizar cotação</button>
-    </div>
-    <div class="ed-group" style="padding:14px">
-      <div class="gx-conv-grid">
-        <div class="gx-conv-tile">
-          <label for="cjpy">JPY ¥</label>
-          <input class="conv-inp" id="cjpy" type="number" inputmode="decimal" min="0" placeholder="0">
-        </div>
-        <button type="button" class="gx-conv-swap" id="btn-swap-conv" aria-label="Inverter conversão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4 4m-4-4 4-4"/></svg></button>
-        <div class="gx-conv-tile">
-          <label for="cbrl">BRL R$</label>
-          <input class="conv-inp" id="cbrl" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
-        </div>
-      </div>
-      <div id="conv-jp-read" class="conv-jp-read is-hidden"></div>
-      <div id="conv-taxfree-read" class="conv-taxfree-read is-hidden"></div>
-      <div class="gx-sc-wrap" style="margin-top:10px"><div class="gx-sc-lbl">Atalhos (1 toque)</div><div id="gx-sc" class="gx-sc-3"></div></div>
-      <div class="gx-conv-foot">
-        <span>Referência: 1 JPY = <span id="taxa-display">0,0370</span> BRL (<span id="taxa-status">atualizando…</span>)</span>
-        <button type="button" class="rate-btn" id="btn-edit-taxa" aria-expanded="false" aria-controls="rate-edit-box"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Editar</span></button>
-      </div>
-      <div id="rate-edit-box" class="rate-edit-box is-hidden">
-        <div class="rate-edit-row">
-          <input class="fi" id="inp-manual-taxa" type="number" inputmode="decimal" step="0.0001" min="0.0001" max="1.9999" aria-label="Taxa manual JPY para BRL" aria-describedby="taxa-err" placeholder="Ex: 0.0370">
-          <button type="button" class="rate-save-btn" id="btn-save-taxa">Salvar</button>
-          <button type="button" class="rate-cancel-btn" id="btn-cancel-taxa">Cancelar</button>
-        </div>
-        <div id="taxa-err" class="field-err is-hidden" role="alert"></div>
-      </div>
-    </div>
-
-    <div class="ed-sec-row">
-      <h3 class="ed-sec-title">Lançamentos</h3>
-      <button type="button" class="ed-sec-link" id="btn-toggle-hist">Ver todos <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
-    </div>
-    <div class="hist-filters-stack" id="hist-cat-filters"></div>
-    <div class="ed-group" style="padding:14px"><div id="hist-list"></div></div>
-
-    <div class="hoje-acc-stack ed-drawer-stack">
-      <details class="hoje-extras-acc" id="gx-analytics-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
-            <span class="ed-sum-txt"><b>Análise e saldo livre</b><small>Distribuição, projeções e cota GRU</small></span>
-          </span>
-          <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body" style="padding-top:10px">
-          <div id="gru-quota-box" class="gru-quota-box" style="margin-bottom:12px"></div>
-          <div id="gastos-resumo-simples" style="margin-bottom:14px"></div>
-          <div class="gx-dist-pair" style="margin-bottom:14px">
-            <section class="gx-dist-block"><div id="gx-dist"></div></section>
-            <section class="gx-dist-block"><div id="gx-pay-dist"></div></section>
+    <div class="gx-desktop-grid">
+      <div class="gx-col-main">
+        <div class="ed-soft-card gx-summary-shell">
+          <div id="gx-unified-hero" class="gx-unified-panel"></div>
+          <div class="gx-cta-wrap">
+            <button type="button" class="add-btn" id="btn-gx-quick-open"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Registrar gasto</span></button>
           </div>
-          <div class="smart-card" id="gastos-smart-box"></div>
         </div>
-      </details>
 
-      <details class="hoje-extras-acc" id="gx-atm-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--warn)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            <span class="ed-sum-txt"><b>Estratégia de Saque (ATM) &amp; Zeragem Suica</b><small>Evite taxas de conversão (DCC) e saldo preso</small></span>
-          </span>
-          <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body" id="gx-atm-body" style="padding-top:8px"></div>
-      </details>
+        <div class="ed-sec-row">
+          <h2 class="ed-sec-title">Lançamentos</h2>
+          <button type="button" class="ed-sec-link" id="btn-toggle-hist">Ver todos <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <div class="hist-filters-stack" id="hist-cat-filters"></div>
+        <div class="ed-group" style="padding:14px"><div id="hist-list"></div></div>
+      </div>
 
-      <details class="hoje-extras-acc" id="gx-form-acc">
-        <summary>
-          <span class="hoje-sum-ico" style="--sum-c:var(--accent)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span class="ed-sum-txt"><b>Lançamento completo</b><small>Definir categoria, dia D1–D21 e meio</small></span>
-          </span>
-          <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </summary>
-        <div class="hoje-acc-body" style="padding-top:10px">
-          <div class="fg">
-            <label for="gv">Valor em ienes (¥)</label>
-            <input class="fi" id="gv" type="number" placeholder="Ex: 1500" min="1" inputmode="numeric" aria-describedby="gv-err">
-            <div id="gv-brl-preview" class="brl-live-preview"></div>
-            <div class="quick-yen-row" data-yen-target="gv">
-              <button type="button" class="quick-yen-btn" data-yen="500">¥ 500</button>
-              <button type="button" class="quick-yen-btn" data-yen="1000">¥ 1.000</button>
-              <button type="button" class="quick-yen-btn" data-yen="1500">¥ 1.500</button>
-              <button type="button" class="quick-yen-btn" data-yen="3000">¥ 3.000</button>
+      <aside class="gx-col-side">
+        <div class="ed-sec-row">
+          <h2 class="ed-sec-title">Conversor</h2>
+          <button type="button" class="ed-sec-link" id="btn-refresh-taxa">Atualizar cotação</button>
+        </div>
+        <div class="ed-group" style="padding:14px">
+          <div class="gx-conv-grid">
+            <div class="gx-conv-tile">
+              <label for="cjpy">Ienes (¥)</label>
+              <input class="conv-inp" id="cjpy" type="number" inputmode="decimal" min="0" placeholder="0">
             </div>
-            <div id="gv-err" class="field-err is-hidden" role="alert"></div>
-          </div>
-          <div class="fg-row">
-            <div class="fg">
-              <label for="gcat">Categoria</label>
-              <select class="fi" id="gcat">
-                <option value="alimentacao">Alimentação</option>
-                <option value="transporte">Transporte</option>
-                <option value="compras">Compras</option>
-                <option value="ingresso">Ingresso</option>
-                <option value="hospedagem">Hospedagem</option>
-                <option value="outro">Outro</option>
-              </select>
-            </div>
-            <div class="fg">
-              <label for="gdia">Dia da viagem</label>
-              <select class="fi" id="gdia"></select>
+            <button type="button" class="gx-conv-swap" id="btn-swap-conv" aria-label="Inverter conversão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4 4m-4-4 4-4"/></svg></button>
+            <div class="gx-conv-tile">
+              <label for="cbrl">Reais (R$)</label>
+              <input class="conv-inp" id="cbrl" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
             </div>
           </div>
-          <div class="fg"><label for="gdesc">Descrição (opcional)</label><input class="fi" id="gdesc" type="text" maxlength="80" placeholder="Ex: Ramen Shinjuku / 7-Eleven"></div>
-          <div class="fg">
-            <div class="method-wrap" data-target="met" role="group" aria-label="Método de pagamento">
-              <button type="button" class="mbtn active" data-met="suica" aria-pressed="true">Suica / IC</button>
-              <button type="button" class="mbtn" data-met="cartao" aria-pressed="false">Cartão</button>
-              <button type="button" class="mbtn" data-met="dinheiro" aria-pressed="false">Espécie</button>
-            </div>
+          <div id="conv-jp-read" class="conv-jp-read is-hidden"></div>
+          <div id="conv-taxfree-read" class="conv-taxfree-read is-hidden"></div>
+          <div class="gx-sc-wrap" style="margin-top:10px"><div class="gx-sc-lbl">Atalhos (1 toque)</div><div id="gx-sc" class="gx-sc-3"></div></div>
+          <div class="gx-conv-foot">
+            <span>Referência: 1 JPY = <span id="taxa-display">0,0370</span> BRL (<span id="taxa-status">atualizando…</span>)</span>
+            <button type="button" class="rate-btn" id="btn-edit-taxa" aria-expanded="false" aria-controls="rate-edit-box"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Editar</span></button>
           </div>
-          <button type="button" class="add-btn" id="btn-add-gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Salvar lançamento</span></button>
+          <div id="rate-edit-box" class="rate-edit-box is-hidden">
+            <div class="rate-edit-row">
+              <input class="fi" id="inp-manual-taxa" type="number" inputmode="decimal" step="0.0001" min="0.0001" max="1.9999" aria-label="Taxa manual JPY para BRL" aria-describedby="taxa-err" placeholder="Ex: 0.0370">
+              <button type="button" class="rate-save-btn" id="btn-save-taxa">Salvar</button>
+              <button type="button" class="rate-cancel-btn" id="btn-cancel-taxa">Cancelar</button>
+            </div>
+            <div id="taxa-err" class="field-err is-hidden" role="alert"></div>
+          </div>
         </div>
-      </details>
+
+        <div class="hoje-acc-stack ed-drawer-stack">
+          <details class="hoje-extras-acc" id="gx-analytics-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:var(--ok)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                <span class="ed-sum-txt"><b>Análise e saldo livre</b><small>Distribuição, projeções e cota GRU</small></span>
+              </span>
+              <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body" style="padding-top:10px">
+              <div id="gru-quota-box" class="gru-quota-box" style="margin-bottom:12px"></div>
+              <div id="gastos-resumo-simples" style="margin-bottom:14px"></div>
+              <div class="gx-dist-pair" style="margin-bottom:14px">
+                <section class="gx-dist-block"><div id="gx-dist"></div></section>
+                <section class="gx-dist-block"><div id="gx-pay-dist"></div></section>
+              </div>
+              <div class="smart-card" id="gastos-smart-box"></div>
+            </div>
+          </details>
+
+          <details class="hoje-extras-acc" id="gx-atm-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:var(--warn)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span class="ed-sum-txt"><b>Estratégia de saque (ATM) e zeragem Suica</b><small>Evite taxas de conversão (DCC) e saldo preso</small></span>
+              </span>
+              <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body" id="gx-atm-body" style="padding-top:8px"></div>
+          </details>
+
+          <details class="hoje-extras-acc" id="gx-form-acc">
+            <summary>
+              <span class="hoje-sum-ico" style="--sum-c:var(--accent)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span class="ed-sum-txt"><b>Lançamento completo</b><small>Definir categoria, dia D1 a D21 e pagamento</small></span>
+              </span>
+              <span class="hoje-sum-right"><svg class="hoje-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </summary>
+            <div class="hoje-acc-body" style="padding-top:10px">
+              <div class="fg">
+                <label for="gv">Valor em ienes (¥)</label>
+                <input class="fi" id="gv" type="number" placeholder="Ex: 1500" min="1" inputmode="numeric" aria-describedby="gv-err">
+                <div id="gv-brl-preview" class="brl-live-preview"></div>
+                <div class="quick-yen-row" data-yen-target="gv">
+                  <button type="button" class="quick-yen-btn" data-yen="500">¥ 500</button>
+                  <button type="button" class="quick-yen-btn" data-yen="1000">¥ 1.000</button>
+                  <button type="button" class="quick-yen-btn" data-yen="1500">¥ 1.500</button>
+                  <button type="button" class="quick-yen-btn" data-yen="3000">¥ 3.000</button>
+                </div>
+                <div id="gv-err" class="field-err is-hidden" role="alert"></div>
+              </div>
+              <div class="fg-row">
+                <div class="fg">
+                  <label for="gcat">Categoria</label>
+                  <select class="fi" id="gcat">
+                    <option value="alimentacao">Alimentação</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="compras">Compras</option>
+                    <option value="ingresso">Ingresso</option>
+                    <option value="hospedagem">Hospedagem</option>
+                    <option value="outro">Outro</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label for="gdia">Dia da viagem</label>
+                  <select class="fi" id="gdia"></select>
+                </div>
+              </div>
+              <div class="fg"><label for="gdesc">Descrição (opcional)</label><input class="fi" id="gdesc" type="text" maxlength="80" placeholder="Ex: Ramen Shinjuku / 7-Eleven"></div>
+              <div class="fg">
+                <div class="method-wrap" data-target="met" role="group" aria-label="Método de pagamento">
+                  <button type="button" class="mbtn active" data-met="suica" aria-pressed="true">Suica / IC</button>
+                  <button type="button" class="mbtn" data-met="cartao" aria-pressed="false">Cartão</button>
+                  <button type="button" class="mbtn" data-met="dinheiro" aria-pressed="false">Espécie</button>
+                </div>
+              </div>
+              <button type="button" class="add-btn" id="btn-add-gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Salvar lançamento</span></button>
+            </div>
+          </details>
+        </div>
+        <div class="rt-consolidated-note" style="margin:12px 0 4px"><strong>Referência vs. confirmado:</strong> horários JST, tempos de deslocamento e valores em ienes são estimativas de planejamento. Confirme operação, tarifas e regras de passes perto da viagem.</div>
+      </aside>
     </div>
-    <div class="rt-consolidated-note" style="margin:8px 0 4px"><strong>Referência vs. confirmado:</strong> horários JST, tempos de deslocamento e valores em ienes são estimativas de planejamento. Confirme operação, tarifas e regras de passes perto da viagem.</div>
   </div>
 
   <!-- CHECKLIST -->
   <div id="s-checklist" class="screen" role="tabpanel" aria-labelledby="tab-checklist" tabindex="0" aria-hidden="true">
     <div class="ed-head">
-      <div class="ed-kicker">Antes de embarcar</div>
       <h1 class="ed-title">Tudo pronto?</h1>
-      <p class="ed-sub">Organize os preparativos e as malas.</p>
-    </div>
-
-    <div class="ed-banner">
-      <img src="./assets/hero-checklist.jpg" alt="Mala organizada para viagem ao Japão" decoding="async">
-      <span class="ed-banner-cap">Prepare a viagem</span>
+      <p class="ed-sub">Organize os preparativos e as malas antes do embarque.</p>
     </div>
 
     <div id="ck-hdr" class="ed-soft-card">
       <div class="ck-top" style="align-items:flex-start">
         <div>
-          <div class="ed-kicker" style="margin-bottom:2px">Preparativos</div>
-          <h3 class="ckx-h" style="font-size:1rem">Acompanhe seu progresso</h3>
+          <h2 class="ckx-h">Progresso dos preparativos</h2>
         </div>
-        <div id="ck-pct" style="font-size:1.45rem;font-weight:800;color:var(--text2)">0%</div>
+        <div id="ck-pct" class="ck-pct-val">0%</div>
       </div>
       <div class="ck-prog-wrap" style="margin:12px 0 10px"><div class="ck-prog-fill" id="ck-fill"></div></div>
-      <div class="ckx-foot"><span id="ck-rest" style="font-size:0.84rem;color:var(--text2)">Marque os itens conforme for se preparando.</span><button type="button" class="ck-reset-btn" id="btn-ck-reset"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Reiniciar</span></button></div>
+      <div class="ckx-foot"><span id="ck-rest" class="ck-rest-txt">Marque os itens conforme for se preparando.</span><button type="button" class="ck-reset-btn" id="btn-ck-reset"><svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Reiniciar</span></button></div>
     </div>
     <div id="ck-list"></div>
   </div>
