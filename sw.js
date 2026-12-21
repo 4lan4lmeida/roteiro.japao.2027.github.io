@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v66';
+const CACHE_VERSION = 'japao2027-v67';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const MEDIA_CACHE = 'japao2027-media-v2';
@@ -9,6 +9,11 @@ const APP_SHELL = [
   './index.html',
   './styles.css',
   './app.js',
+  './modules/screens-extra.js',
+  './modules/map-engine.js',
+  './modules/dados-sync.js',
+  './modules/search-qa.js',
+  './modules/meals-catalog.js',
   './data/trip-data.js',
   './data/guias.json',
   './routes.json',

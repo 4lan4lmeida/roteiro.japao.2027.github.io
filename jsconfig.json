@@ -13,6 +13,7 @@
   },
   "include": [
     "app.js",
+    "modules/*.js",
     "sw.js",
     "data/trip-data.js",
     "scripts/build-routes.js"
