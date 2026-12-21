@@ -3455,6 +3455,9 @@ function ensureGuiasLoaded() {
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(data => {
    Object.assign(GUIAS, data);
+   if (typeof window.__onGuiasBaseLoaded === 'function') {
+    try { window.__onGuiasBaseLoaded(data); } catch (_) {}
+   }
    guiasLoaded = true;
    try {
     if (typeof activeScreen !== 'undefined') {
