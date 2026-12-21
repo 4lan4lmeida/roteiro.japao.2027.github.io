@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=65">
+<link rel="stylesheet" href="./styles.css?v=66">
 
 </head>
 <body>
@@ -151,6 +151,11 @@
     <div class="ed-head">
       <h1 class="ed-title">Gastos</h1>
       <p class="ed-sub">Orçamento diário, saldo Suica e conversão em tempo real.</p>
+    </div>
+
+    <div class="ed-banner">
+      <img src="./assets/hero-gastos.jpg" alt="Cédulas e moedas de iene japonês com carteira" width="1200" height="500" decoding="async">
+      <span class="ed-banner-cap">Viagem sem pressa</span>
     </div>
 
     <div class="gx-desktop-grid">
@@ -295,6 +300,11 @@
     <div class="ed-head">
       <h1 class="ed-title">Tudo pronto?</h1>
       <p class="ed-sub">Organize os preparativos e as malas antes do embarque.</p>
+    </div>
+
+    <div class="ed-banner">
+      <img src="./assets/hero-checklist.jpg" alt="Mala organizada para viagem ao Japão" width="1200" height="500" decoding="async">
+      <span class="ed-banner-cap">Prepare a viagem</span>
     </div>
 
     <div id="ck-hdr" class="ed-soft-card">
@@ -606,15 +616,42 @@
 <!-- APP CLOSE FAB -->
 <button type="button" id="btn-app-close-fab" class="is-hidden" aria-label="Fechar aplicativo"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
 
+<!-- NATIVE DIALOG: MODULAR INCREMENTAL IMPORT PREVIEW -->
+<dialog id="trip-import-dialog" class="trip-import-dialog" aria-labelledby="tid-title">
+  <div class="tid-shell">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="tid-title" tabindex="-1">Importar dados da viagem</h3>
+      <button type="button" class="modal-close-ico" id="btn-close-tid" aria-label="Cancelar importação"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="tid-meta" class="tid-meta">Analisando arquivo…</div>
+    <div id="tid-mod-list" class="tid-mod-list"></div>
+    <div class="tid-strategy" role="radiogroup" aria-label="Modo de importação">
+      <label class="tid-strategy-opt">
+        <input type="radio" name="tid-mode" value="merge" checked>
+        <span><b>Mesclar (incremental)</b>Preserva o restante intacto</span>
+      </label>
+      <label class="tid-strategy-opt">
+        <input type="radio" name="tid-mode" value="replace">
+        <span><b>Substituir módulo</b>Troca os módulos marcados</span>
+      </label>
+    </div>
+    <div class="tid-actions">
+      <button type="button" class="backup-btn" id="btn-tid-cancel">Cancelar</button>
+      <button type="button" class="backup-btn primary" id="btn-tid-apply">Aplicar alterações</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- TOAST -->
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="./data/trip-data.js?v=65" defer></script>
-<script src="./app.js?v=65" defer></script>
+<script src="./data/trip-data.js?v=66" defer></script>
+<script src="./app.js?v=66" defer></script>
 <script>
 (function () {
-  var TARGET_VER = 'v65';
-  var SYNC_KEY = 'j27_sw_sync_v65';
+  var TARGET_VER = 'v66';
+  var SYNC_KEY = 'j27_sw_sync_v66';
   function reloadOnce() {
     try {
       if (navigator.onLine === false) return;

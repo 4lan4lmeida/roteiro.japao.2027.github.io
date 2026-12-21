@@ -1,5 +1,5 @@
 // @ts-check
-window['__APP_VERSION'] = 'v65';
+window['__APP_VERSION'] = 'v66';
 
 // Orçamento terrestre reconciliado dinamicamente via DIAS (Teto R$ 20.000)
 let routeViewMode = 'day';
@@ -12,12 +12,12 @@ let mapSelectedStop = null;
 let mapUserGps = null;
 let showCompletedSteps = false;
 
-const ORCAMENTO_META_BRL = 20000;
-const ORCAMENTO = DIAS.reduce((s, d) => s + d.food + d.transp + d.ingressos + d.hotelYen + d.compras, 0);
-const ORCAMENTO_COMPRAS = DIAS.reduce((s, d) => s + d.compras, 0);
+let ORCAMENTO_META_BRL = 20000;
+let ORCAMENTO = DIAS.reduce((s, d) => s + Number(d.food || 0) + Number(d.transp || 0) + Number(d.ingressos || 0) + Number(d.hotelYen || 0) + Number(d.compras || 0), 0);
+let ORCAMENTO_COMPRAS = DIAS.reduce((s, d) => s + Number(d.compras || 0), 0);
 const getOrcamentoTetoYen = () => Math.floor(ORCAMENTO_META_BRL / (TAXA || 0.0370));
 const TRIP = {
- schemaVersion: 62,
+ schemaVersion: 66,
  titulo: 'Japão 2027',
  timezone: 'Asia/Tokyo',
  inicio: '2027-10-24',
@@ -33,9 +33,9 @@ const RISK_LBL = {baixo: 'Leve', medio: 'Moderado', alto: 'Intenso'};
 const RISK_SCORE = {baixo: 1, medio: 2, alto: 3};
 const URG_RANK = {critica: 0, alta: 1, media: 2, baixa: 3};
 const CAT_LABEL = {alimentacao: 'Alimentação', transporte: 'Transporte', compras: 'Compras', ingresso: 'Ingresso', hospedagem: 'Hospedagem', outro: 'Outro'};
-const START_DATE = new Date(2027, 9, 24, 0, 0, 0, 0);
-const START_DAY_UTC = Date.UTC(2027, 9, 24);
-const END_DAY_UTC = Date.UTC(2027, 10, 13);
+let START_DATE = new Date(2027, 9, 24, 0, 0, 0, 0);
+let START_DAY_UTC = Date.UTC(2027, 9, 24);
+let END_DAY_UTC = Date.UTC(2027, 10, 13);
 
 let TAXA = 0.0370;
 let TAXA_SOURCE = 'referência inicial';
@@ -45,7 +45,7 @@ let toastTimer = null;
 const firedReminders = new Set();
 
 const E = {
- gastos: [], ck: {}, customCk: [],
+ gastos: [], ck: {}, customCk: [], customTracks: [],
  met: 'suica', mmet: 'suica', emet: 'suica',
  suicaSaldo: 0, suicaLastNote: 'Sem recarga registrada',
  diaV: 1, rotDia: 1, allHist: false,
@@ -171,25 +171,63 @@ function updateLiveBrlPreview(inputId, previewId) {
  out.textContent = (Number.isFinite(v) && v > 0) ? `≈ ${brl(v)} (câmbio ${TAXA.toFixed(4)})` : '';
 }
 
-// ===== OFFLINE PHOTO & VOUCHER VAULT (IndexedDB) =====
+// ===== OFFLINE PHOTO & VOUCHER VAULT (IndexedDB v2) =====
 const PHOTO_DB_NAME = 'tabi_japao2027_photos';
 const PHOTO_STORE = 'photos';
+const OVERRIDE_STORE = 'trip_overrides';
 let photoViewerCurrentId = null;
+let _photoViewerScopeList = [];
 
 function openPhotoDB() {
  return new Promise((resolve, reject) => {
   if (!('indexedDB' in window)) { reject(new Error('no idb')); return; }
-  const req = indexedDB.open(PHOTO_DB_NAME, 1);
+  const req = indexedDB.open(PHOTO_DB_NAME, 2);
   req.onupgradeneeded = () => {
    const db = req.result;
    if (!db.objectStoreNames.contains(PHOTO_STORE)) {
     const st = db.createObjectStore(PHOTO_STORE, {keyPath: 'id'});
     st.createIndex('scope', 'scope', {unique: false});
    }
+   if (!db.objectStoreNames.contains(OVERRIDE_STORE)) {
+    db.createObjectStore(OVERRIDE_STORE, {keyPath: 'id'});
+   }
   };
   req.onsuccess = () => resolve(req.result);
   req.onerror = () => reject(req.error);
  });
+}
+async function idbSaveTripOverrides(payload) {
+ try {
+  const db = await openPhotoDB();
+  await new Promise((resolve, reject) => {
+   const tx = db.transaction(OVERRIDE_STORE, 'readwrite');
+   tx.objectStore(OVERRIDE_STORE).put({id: 'active', payload, updatedAt: new Date().toISOString()});
+   tx.oncomplete = resolve;
+   tx.onerror = () => reject(tx.error);
+  });
+ } catch (_) {}
+}
+async function idbLoadTripOverrides() {
+ try {
+  const db = await openPhotoDB();
+  return await new Promise((resolve, reject) => {
+   const tx = db.transaction(OVERRIDE_STORE, 'readonly');
+   const req = tx.objectStore(OVERRIDE_STORE).get('active');
+   req.onsuccess = () => resolve(req.result?.payload || null);
+   req.onerror = () => reject(req.error);
+  });
+ } catch (_) { return null; }
+}
+async function idbClearTripOverrides() {
+ try {
+  const db = await openPhotoDB();
+  await new Promise((resolve, reject) => {
+   const tx = db.transaction(OVERRIDE_STORE, 'readwrite');
+   tx.objectStore(OVERRIDE_STORE).delete('active');
+   tx.oncomplete = resolve;
+   tx.onerror = () => reject(tx.error);
+  });
+ } catch (_) {}
 }
 async function idbGetPhotos(scope) {
  try {
@@ -234,7 +272,32 @@ async function idbClearAllPhotos() {
   });
  } catch (_) {}
 }
-function compressImageFile(file, maxDim = 1400, quality = 0.82) {
+async function compressImageFile(file, maxDim = 1400, quality = 0.82) {
+ // Fast path: createImageBitmap + OffscreenCanvas (non-blocking decode)
+ if (typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function') {
+  try {
+   const bmp = await createImageBitmap(file);
+   let w = bmp.width, h = bmp.height;
+   if (w > maxDim || h > maxDim) {
+    if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+    else { w = Math.round(w * maxDim / h); h = maxDim; }
+   }
+   const oc = new OffscreenCanvas(w, h);
+   const ctx = oc.getContext('2d');
+   if (ctx) {
+    ctx.drawImage(bmp, 0, 0, w, h);
+    if (typeof bmp.close === 'function') bmp.close();
+    const blob = await oc.convertToBlob({type: 'image/jpeg', quality});
+    return await new Promise((resolve, reject) => {
+     const fr = new FileReader();
+     fr.onload = () => resolve(String(fr.result || ''));
+     fr.onerror = reject;
+     fr.readAsDataURL(blob);
+    });
+   }
+   if (typeof bmp.close === 'function') bmp.close();
+  } catch (_) {}
+ }
  return new Promise((resolve, reject) => {
   const reader = new FileReader();
   reader.onerror = reject;
@@ -270,6 +333,7 @@ async function renderPhotoGridInto(containerId, scope) {
   const b = e.target.closest('[data-open-photo]');
   if (!b) return;
   const photos = await idbGetPhotos(b.dataset.photoScope);
+  _photoViewerScopeList = photos;
   const found = photos.find(x => x.id === b.dataset.openPhoto);
   if (!found) return;
   photoViewerCurrentId = {id: found.id, containerId, scope: b.dataset.photoScope};
@@ -287,7 +351,18 @@ async function renderPhotoGridInto(containerId, scope) {
  };
 }
 
-function save() {
+// ===== CROSS-TAB SYNC (BroadcastChannel) =====
+const _syncTabId = Math.random().toString(36).slice(2, 10);
+const _syncChannel = (() => {
+ try { return typeof BroadcastChannel === 'function' ? new BroadcastChannel('tabi-japao2027-sync') : null; }
+ catch (_) { return null; }
+})();
+function broadcastSyncEvent(kind) {
+ if (!_syncChannel) return;
+ try { _syncChannel.postMessage({kind, sender: _syncTabId, at: Date.now()}); } catch (_) {}
+}
+
+function save(opts = {}) {
  try {
   const prev = localStorage.getItem('j27');
   if (prev) {
@@ -297,6 +372,7 @@ function save() {
    } catch (_) {}
   }
   localStorage.setItem('j27', JSON.stringify(E));
+  if (!opts.silentSync) broadcastSyncEvent('state');
  } catch (err) {
   showToast('Não foi possível salvar localmente. Exporte um backup.');
  }
@@ -315,7 +391,7 @@ function load() {
     cat: String(g.cat || 'outro'),
     desc: String(g.desc || ''),
     met: ['cartao', 'suica', 'dinheiro'].includes(g.met) ? g.met : 'dinheiro',
-    dia: Math.max(1, Math.min(21, Number(g.dia) || 1)),
+    dia: Math.max(1, Math.min(Math.max(21, DIAS.length), Number(g.dia) || 1)),
     hora: typeof g.hora === 'string' ? g.hora : ''
    }));
   }
@@ -334,6 +410,9 @@ function load() {
     custom: true
    }));
   }
+  if (Array.isArray(parsed.customTracks)) {
+   E.customTracks = parsed.customTracks.filter(tr => tr && typeof tr === 'object' && Array.isArray(tr.segments));
+  }
   if (parsed.cronCheck && typeof parsed.cronCheck === 'object') E.cronCheck = parsed.cronCheck;
   if (parsed.resStatus && typeof parsed.resStatus === 'object') E.resStatus = parsed.resStatus;
   if (parsed.dayNotes && typeof parsed.dayNotes === 'object') E.dayNotes = parsed.dayNotes;
@@ -344,7 +423,8 @@ function load() {
   if (parsed.gxScope === 'dia' || parsed.gxScope === 'viagem') E.gxScope = parsed.gxScope;
   if (parsed.theme === 'washi' || parsed.theme === 'sumi') E.theme = parsed.theme;
   const savedDia = Number(parsed.diaV || parsed.rotDia);
-  if (Number.isInteger(savedDia) && savedDia >= 1 && savedDia <= 21) { E.diaV = savedDia; E.rotDia = savedDia; }
+  const maxDia = Math.max(21, DIAS.length);
+  if (Number.isInteger(savedDia) && savedDia >= 1 && savedDia <= maxDia) { E.diaV = savedDia; E.rotDia = savedDia; }
   E.fxManual = Boolean(parsed.fxManual);
   E.fxUpdatedAt = typeof parsed.fxUpdatedAt === 'string' ? parsed.fxUpdatedAt : '';
   const rate = Number(parsed.fxRate);
@@ -366,7 +446,8 @@ function load() {
 }
 
 function setSelectedDia(diaNum, opts = {}) {
- const n = Math.max(1, Math.min(21, Number(diaNum) || 1));
+ const maxDia = Math.max(1, DIAS.length || 21);
+ const n = Math.max(1, Math.min(maxDia, Number(diaNum) || 1));
  E.diaV = n;
  E.rotDia = n;
  if (!opts.keepMapFilter && routeViewMode === 'map' && activeScreen === 'roteiro') {
@@ -379,10 +460,18 @@ function setSelectedDia(diaNum, opts = {}) {
  if ($('gdia')) $('gdia').value = String(n);
  if (opts.persist !== false) save();
  if (opts.render !== false) {
-  if (activeScreen === 'hoje') renderHoje();
-  else if (activeScreen === 'roteiro') renderRoteiro();
-  else if (activeScreen === 'gastos') renderGastos();
-  else updateHeader(activeScreen);
+  const doRender = () => {
+   if (activeScreen === 'hoje') renderHoje();
+   else if (activeScreen === 'roteiro') renderRoteiro();
+   else if (activeScreen === 'gastos') renderGastos();
+   else updateHeader(activeScreen);
+  };
+  const lowPower = document.documentElement.classList.contains('low-power-mode') || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  if (typeof document.startViewTransition === 'function' && !lowPower && routeViewMode !== 'map') {
+   try { document.startViewTransition(doRender); } catch (_) { doRender(); }
+  } else {
+   doRender();
+  }
  }
 }
 
@@ -2215,6 +2304,26 @@ async function renderMapCanvas(opts = {}) {
    window.L.marker(anchorPill.coords, { icon: aIc, interactive: false, zIndexOffset: 700 }).addTo(grp);
   }
 
+  if (Array.isArray(E.customTracks) && E.customTracks.length) {
+   E.customTracks.forEach(tr => {
+    const col = tr.color || '#0EA5E9';
+    (tr.segments || []).forEach(seg => {
+     if (!Array.isArray(seg) || seg.length < 2) return;
+     window.L.polyline(seg, { color: col, weight: 3.5, opacity: 0.9, dashArray: '8 6' }).addTo(grp);
+    });
+    (tr.points || []).forEach(pt => {
+     if (!Array.isArray(pt?.coords) || pt.coords.length !== 2) return;
+     const pIc = window.L.divIcon({
+      className: '',
+      html: `<div class="rt-pin-dot" style="--pin-c:${col}">★</div>`,
+      iconSize: [22, 22],
+      iconAnchor: [11, 11]
+     });
+     window.L.marker(pt.coords, { icon: pIc, zIndexOffset: 300 }).addTo(grp).bindPopup(`<b>${esc(pt.name || tr.name || 'Ponto')}</b>`);
+    });
+   });
+  }
+
   if (mapUserGps) {
    const uic = window.L.divIcon({ className: '', html: '<div class="rt-user-gps-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
    window.L.marker(mapUserGps, { icon: uic, zIndexOffset: 800 }).addTo(grp);
@@ -2319,6 +2428,22 @@ async function renderMapCanvas(opts = {}) {
      mapSelectedStop = idx;
      renderMapSheetOnly();
     }
+   });
+  });
+ }
+ if (Array.isArray(E.customTracks) && E.customTracks.length) {
+  E.customTracks.forEach(tr => {
+   const col = tr.color || '#0EA5E9';
+   (tr.segments || []).forEach(seg => {
+    if (!Array.isArray(seg) || seg.length < 2) return;
+    lines.push({ coords: seg, color: col, weight: 3.5, opacity: 0.9, dash: '8 6' });
+   });
+   (tr.points || []).forEach(pt => {
+    if (!Array.isArray(pt?.coords) || pt.coords.length !== 2) return;
+    markers.push({
+     lat: pt.coords[0], lng: pt.coords[1], num: '★', sub: tr.name || 'Rota importada',
+     title: pt.name || tr.name || 'Ponto', color: col, selected: false, opacity: 1, dayBadge: false
+    });
    });
   });
  }
@@ -4584,6 +4709,10 @@ function renderGuias() {
   <h1 class="ed-title">Úteis</h1>
   <p class="ed-sub">Emergências, frases em japonês, hotéis para táxi e guias práticos.</p>
  </div>
+ <div class="ed-banner">
+  <img src="./assets/hero-uteis.jpg" alt="Guia prático e referências para o Japão" width="1200" height="500" loading="eager">
+  <span class="ed-banner-cap">Tudo à mão</span>
+ </div>
  <button type="button" class="ed-search-bar" id="btn-uteis-search" aria-label="Buscar no roteiro, guias e checklists">
   ${svgIcon('search', 'ui-ico-sm')}
   <span>Busca e perguntas</span>
@@ -4605,6 +4734,14 @@ function renderGuias() {
      <span class="ed-row-copy">
       <span class="ed-row-title">Dados, reservas, tema e backup</span>
       <span class="ed-row-sub"><span class="num">${totalSaved}</span> itens salvos offline · Tema ${E.theme === 'washi' ? 'Washi (claro)' : 'Sumi (escuro)'}</span>
+     </span>
+     <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
+    </button>
+    <button type="button" class="ed-row" data-open-dados="backup">
+     <span class="ed-ico-tile">${svgIcon('box', 'ui-ico-sm')}</span>
+     <span class="ed-row-copy">
+      <span class="ed-row-title">Exportar ou importar viagem</span>
+      <span class="ed-row-sub">${(typeof getActiveOverrideModules === 'function' && getActiveOverrideModules().length) ? `${getActiveOverrideModules().length} módulo(s) personalizado(s) · JSON` : 'Roteiro completo + estado em JSON'}</span>
      </span>
      <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
     </button>
@@ -4733,44 +4870,725 @@ function exportGastosCSV() {
  showToast('Planilha CSV exportada');
 }
 
-function exportBackupJSON() {
- const payload = JSON.stringify({schemaVersion: TRIP.schemaVersion, viagem: TRIP.titulo, exportadoEm: new Date().toISOString(), dados: E}, null, 2);
+// ===== MODULAR INCREMENTAL TRIP + STATE EXPORT / IMPORT ENGINE =====
+const TRIP_OVERRIDE_KEY = 'j27.tripOverrides';
+const TRIP_OVERRIDE_RECOVERY_KEY = 'j27.tripOverrides.recovery';
+const TRIP_MODULE_KEYS = ['trip', 'dias', 'hoteis', 'reservas', 'checklist', 'estrategias', 'guias', 'estado'];
+const TRIP_MODULE_META = {
+ trip: { label: 'Configuração da viagem', desc: 'Título, datas, fuso e teto BRL' },
+ dias: { label: 'Roteiro completo', desc: 'Dias, cronograma, transporte e orçamento diário' },
+ hoteis: { label: 'Hotéis e alternativas', desc: 'Bases selecionadas e opções econômicas' },
+ reservas: { label: 'Pré-reservas', desc: 'Prazos, canais e links oficiais' },
+ checklist: { label: 'Checklist base', desc: 'Itens padrão de preparo e mala' },
+ estrategias: { label: 'Saque, Malas e Takkyubin', desc: 'ATM, guia Big & Tall e envios' },
+ guias: { label: 'Guias, frases e emergências', desc: '15 categorias em guias.json' },
+ estado: { label: 'Meu progresso e gastos', desc: 'Gastos, checks, reservas, notas, câmbio e rotas GPX' }
+};
+
+function deepClone(v) {
+ if (v === undefined) return undefined;
+ try { return structuredClone(v); }
+ catch (_) { return JSON.parse(JSON.stringify(v)); }
+}
+function replaceArrayInPlace(target, next) {
+ if (!Array.isArray(target) || !Array.isArray(next)) return;
+ target.splice(0, target.length, ...deepClone(next));
+}
+function replaceObjectInPlace(target, next) {
+ if (!target || typeof target !== 'object' || !next || typeof next !== 'object') return;
+ Object.keys(target).forEach(k => delete target[k]);
+ Object.assign(target, deepClone(next));
+}
+function isPlainObj(v) {
+ return Boolean(v && typeof v === 'object' && !Array.isArray(v));
+}
+
+const TRIP_BASE_DEFAULTS = {
+ trip: deepClone({
+  titulo: TRIP.titulo,
+  inicio: TRIP.inicio,
+  fim: TRIP.fim,
+  timezone: TRIP.timezone,
+  orcamentoMetaBrl: TRIP.orcamentoMetaBrl
+ }),
+ dias: deepClone(DIAS),
+ hoteis: { bases: deepClone(HOTEIS), alternativas: deepClone(HOTEIS_ALT) },
+ reservas: deepClone(PRE_RESERVAS),
+ checklist: deepClone(CHECKLIST),
+ estrategias: {
+  saque: deepClone(SAQUE_ESTRATEGIA),
+  malasBigTall: deepClone(MALAS_BIG_TALL),
+  takkyubin: deepClone(TAKKYUBIN_CARDS),
+  bagagem: deepClone(BAGAGEM_ESTRATEGIA)
+ },
+ guias: null
+};
+
+let _tripOverridesState = { schemaVersion: 66, updatedAt: '', modules: {} };
+let _pendingImportPlan = null;
+
+function populateDaySelects() {
+ const dayOpts = DIAS.map(d => `<option value="${d.dia}">Dia ${d.dia} · ${formatDiaDate(d.dia)} (${esc(d.base)})</option>`).join('');
+ if ($('gdia')) $('gdia').innerHTML = dayOpts;
+ if ($('egdia')) $('egdia').innerHTML = dayOpts;
+ if ($('mg-dia')) $('mg-dia').innerHTML = DIAS.map(x => `<option value="${x.dia}">D${String(x.dia).padStart(2, '0')} · ${formatDiaDate(x.dia)} · ${esc(x.base)}</option>`).join('');
+}
+
+function recomputeTripMetrics() {
+ ORCAMENTO_META_BRL = Number(TRIP.orcamentoMetaBrl) > 0 ? Number(TRIP.orcamentoMetaBrl) : 20000;
+ ORCAMENTO = DIAS.reduce((s, d) => s + Number(d.food || 0) + Number(d.transp || 0) + Number(d.ingressos || 0) + Number(d.hotelYen || 0) + Number(d.compras || 0), 0);
+ ORCAMENTO_COMPRAS = DIAS.reduce((s, d) => s + Number(d.compras || 0), 0);
+ TRIP.orcamento = ORCAMENTO;
+ TRIP.orcamentoCompras = ORCAMENTO_COMPRAS;
+ TRIP.orcamentoMetaBrl = ORCAMENTO_META_BRL;
+ if (typeof TRIP.inicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(TRIP.inicio)) {
+  const [yy, mm, dd] = TRIP.inicio.split('-').map(Number);
+  START_DATE = new Date(yy, mm - 1, dd, 0, 0, 0, 0);
+  START_DAY_UTC = Date.UTC(yy, mm - 1, dd);
+  if (typeof TRIP.fim === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(TRIP.fim)) {
+   const [fy, fm, fd] = TRIP.fim.split('-').map(Number);
+   END_DAY_UTC = Date.UTC(fy, fm - 1, fd);
+  } else {
+   END_DAY_UTC = START_DAY_UTC + Math.max(0, DIAS.length - 1) * 86400000;
+  }
+ }
+ populateDaySelects();
+}
+
+function getActiveOverrideModules() {
+ const mods = _tripOverridesState?.modules || {};
+ return TRIP_MODULE_KEYS.filter(k => k !== 'estado' && mods[k] !== undefined);
+}
+
+function readLocalTripOverrides() {
  try {
-  const blob = new Blob([payload], {type: 'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `Japao_2027_backup_${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast('Backup JSON salvo');
+  const raw = localStorage.getItem(TRIP_OVERRIDE_KEY);
+  if (!raw) return null;
+  const parsed = JSON.parse(raw);
+  if (parsed && isPlainObj(parsed.modules)) return parsed;
+ } catch (_) {}
+ return null;
+}
+
+function persistTripOverrides(nextObj, opts = {}) {
+ const payload = {
+  schemaVersion: TRIP.schemaVersion,
+  updatedAt: new Date().toISOString(),
+  modules: isPlainObj(nextObj?.modules) ? nextObj.modules : {}
+ };
+ _tripOverridesState = payload;
+ try {
+  const prev = localStorage.getItem(TRIP_OVERRIDE_KEY);
+  if (prev) localStorage.setItem(TRIP_OVERRIDE_RECOVERY_KEY, prev);
+  localStorage.setItem(TRIP_OVERRIDE_KEY, JSON.stringify(payload));
  } catch (_) {
-  const fb = $('backup-fallback-wrap'), ta = $('backup-fallback-text');
-  if (fb && ta) { ta.value = payload; fb.classList.remove('is-hidden'); ta.select(); }
-  showToast('Copie o texto exibido abaixo');
+  showToast('Override salvo apenas em memória/IndexedDB (localStorage cheio)');
+ }
+ idbSaveTripOverrides(payload);
+ if (!opts.silentSync) broadcastSyncEvent('overrides');
+}
+
+function applySingleModuleToMemory(mod, data) {
+ if (mod === 'trip' && isPlainObj(data)) {
+  if (typeof data.titulo === 'string' && data.titulo.trim()) TRIP.titulo = data.titulo.trim();
+  if (typeof data.inicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.inicio)) TRIP.inicio = data.inicio;
+  if (typeof data.fim === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.fim)) TRIP.fim = data.fim;
+  if (typeof data.timezone === 'string' && data.timezone.trim()) TRIP.timezone = data.timezone.trim();
+  if (Number.isFinite(Number(data.orcamentoMetaBrl)) && Number(data.orcamentoMetaBrl) > 0) TRIP.orcamentoMetaBrl = Number(data.orcamentoMetaBrl);
+ } else if (mod === 'dias' && Array.isArray(data) && data.length) {
+  replaceArrayInPlace(DIAS, data);
+  DIAS.sort((a, b) => Number(a.dia || 0) - Number(b.dia || 0));
+ } else if (mod === 'hoteis') {
+  if (Array.isArray(data)) replaceArrayInPlace(HOTEIS, data);
+  else if (isPlainObj(data)) {
+   if (Array.isArray(data.bases)) replaceArrayInPlace(HOTEIS, data.bases);
+   if (Array.isArray(data.alternativas)) replaceArrayInPlace(HOTEIS_ALT, data.alternativas);
+  }
+ } else if (mod === 'reservas' && Array.isArray(data)) {
+  replaceArrayInPlace(PRE_RESERVAS, data);
+ } else if (mod === 'checklist' && Array.isArray(data)) {
+  replaceArrayInPlace(CHECKLIST, data);
+ } else if (mod === 'estrategias' && isPlainObj(data)) {
+  if (isPlainObj(data.saque)) replaceObjectInPlace(SAQUE_ESTRATEGIA, data.saque);
+  if (isPlainObj(data.malasBigTall)) replaceObjectInPlace(MALAS_BIG_TALL, data.malasBigTall);
+  if (Array.isArray(data.takkyubin)) replaceArrayInPlace(TAKKYUBIN_CARDS, data.takkyubin);
+  if (Array.isArray(data.bagagem)) replaceArrayInPlace(BAGAGEM_ESTRATEGIA, data.bagagem);
+ } else if (mod === 'guias' && isPlainObj(data)) {
+  Object.keys(data).forEach(k => { GUIAS[k] = deepClone(data[k]); });
  }
 }
 
-function importBackupJSON(raw) {
- try {
-  const parsed = JSON.parse(raw);
-  const st = parsed?.dados || parsed?.state || parsed;
-  if (!st || typeof st !== 'object' || !['gastos', 'ck', 'cronCheck', 'fxRate', 'dadosTab', 'resStatus'].some(k => k in st)) throw new Error('Schema incompatível');
-  // Verificação de integridade antes de gravar no localStorage
-  if ('gastos' in st && !Array.isArray(st.gastos)) throw new Error('Lista de gastos inválida');
-  if (Array.isArray(st.gastos)) {
-   st.gastos = st.gastos.filter(g => g && typeof g === 'object' && Number.isFinite(Number(g.v)) && Number(g.v) > 0);
+function applyAllDefaultsToMemory() {
+ applySingleModuleToMemory('trip', TRIP_BASE_DEFAULTS.trip);
+ replaceArrayInPlace(DIAS, TRIP_BASE_DEFAULTS.dias);
+ replaceArrayInPlace(HOTEIS, TRIP_BASE_DEFAULTS.hoteis.bases);
+ replaceArrayInPlace(HOTEIS_ALT, TRIP_BASE_DEFAULTS.hoteis.alternativas);
+ replaceArrayInPlace(PRE_RESERVAS, TRIP_BASE_DEFAULTS.reservas);
+ replaceArrayInPlace(CHECKLIST, TRIP_BASE_DEFAULTS.checklist);
+ replaceObjectInPlace(SAQUE_ESTRATEGIA, TRIP_BASE_DEFAULTS.estrategias.saque);
+ replaceObjectInPlace(MALAS_BIG_TALL, TRIP_BASE_DEFAULTS.estrategias.malasBigTall);
+ replaceArrayInPlace(TAKKYUBIN_CARDS, TRIP_BASE_DEFAULTS.estrategias.takkyubin);
+ replaceArrayInPlace(BAGAGEM_ESTRATEGIA, TRIP_BASE_DEFAULTS.estrategias.bagagem);
+ if (TRIP_BASE_DEFAULTS.guias) replaceObjectInPlace(GUIAS, TRIP_BASE_DEFAULTS.guias);
+}
+
+function applySavedTripOverrides(fromObj) {
+ const ov = fromObj || readLocalTripOverrides();
+ if (!ov || !isPlainObj(ov.modules)) {
+  _tripOverridesState = { schemaVersion: TRIP.schemaVersion, updatedAt: '', modules: {} };
+  applyAllDefaultsToMemory();
+  recomputeTripMetrics();
+  return false;
+ }
+ _tripOverridesState = ov;
+ applyAllDefaultsToMemory();
+ Object.keys(ov.modules).forEach(mod => {
+  if (mod === 'estado' || ov.modules[mod] === undefined) return;
+  if (mod === 'guias' && !TRIP_BASE_DEFAULTS.guias) return; // applied on __onGuiasBaseLoaded
+  applySingleModuleToMemory(mod, ov.modules[mod]);
+ });
+ recomputeTripMetrics();
+ return getActiveOverrideModules().length > 0;
+}
+
+window.__onGuiasBaseLoaded = baseData => {
+ if (!TRIP_BASE_DEFAULTS.guias && isPlainObj(baseData)) {
+  TRIP_BASE_DEFAULTS.guias = deepClone(baseData);
+ }
+ const ovGuias = _tripOverridesState?.modules?.guias;
+ if (isPlainObj(ovGuias)) {
+  applySingleModuleToMemory('guias', ovGuias);
+ }
+};
+
+function rerenderAllVisibleScreens() {
+ updateNotifBadge();
+ if (typeof updateHeader === 'function') updateHeader(activeScreen);
+ if ($('dados-modal')?.classList.contains('open')) renderDados();
+ if (activeScreen === 'hoje') renderHoje();
+ if (activeScreen === 'roteiro') renderRoteiro();
+ if (activeScreen === 'gastos') renderGastos();
+ if (activeScreen === 'checklist') renderCK();
+ if (activeScreen === 'info') renderGuias();
+}
+
+function resetTripOverrides(moduleKey) {
+ if (moduleKey && moduleKey !== 'all') {
+  const nextMods = Object.assign({}, _tripOverridesState.modules || {});
+  delete nextMods[moduleKey];
+  persistTripOverrides({ modules: nextMods });
+  applySavedTripOverrides(_tripOverridesState);
+  rerenderAllVisibleScreens();
+  showToast(`${TRIP_MODULE_META[moduleKey]?.label || moduleKey} restaurado ao padrão`);
+  return;
+ }
+ try { localStorage.removeItem(TRIP_OVERRIDE_KEY); localStorage.removeItem(TRIP_OVERRIDE_RECOVERY_KEY); } catch (_) {}
+ idbClearTripOverrides();
+ _tripOverridesState = { schemaVersion: TRIP.schemaVersion, updatedAt: '', modules: {} };
+ applyAllDefaultsToMemory();
+ recomputeTripMetrics();
+ broadcastSyncEvent('overrides');
+ rerenderAllVisibleScreens();
+ showToast('Roteiro original restaurado (gastos e checks preservados)');
+}
+
+function getCurrentModuleSnapshot(mod) {
+ if (mod === 'trip') return { titulo: TRIP.titulo, inicio: TRIP.inicio, fim: TRIP.fim, timezone: TRIP.timezone, orcamentoMetaBrl: ORCAMENTO_META_BRL };
+ if (mod === 'dias') return deepClone(DIAS);
+ if (mod === 'hoteis') return { bases: deepClone(HOTEIS), alternativas: deepClone(HOTEIS_ALT) };
+ if (mod === 'reservas') return deepClone(PRE_RESERVAS);
+ if (mod === 'checklist') return deepClone(CHECKLIST);
+ if (mod === 'estrategias') return { saque: deepClone(SAQUE_ESTRATEGIA), malasBigTall: deepClone(MALAS_BIG_TALL), takkyubin: deepClone(TAKKYUBIN_CARDS), bagagem: deepClone(BAGAGEM_ESTRATEGIA) };
+ if (mod === 'guias') return deepClone(GUIAS);
+ if (mod === 'estado') return deepClone(E);
+ return undefined;
+}
+
+async function buildTripPackage(selectedModules) {
+ const list = (Array.isArray(selectedModules) && selectedModules.length) ? selectedModules.filter(k => TRIP_MODULE_KEYS.includes(k)) : [...TRIP_MODULE_KEYS];
+ if (list.includes('guias') && !guiasLoaded) {
+  await ensureGuiasLoaded();
+ }
+ const modules = {};
+ list.forEach(k => { modules[k] = getCurrentModuleSnapshot(k); });
+ return {
+  format: 'tabi-japao2027-package',
+  schemaVersion: TRIP.schemaVersion,
+  appVersion: window['__APP_VERSION'] || 'v66',
+  mode: list.length === TRIP_MODULE_KEYS.length ? 'full' : 'modular',
+  exportedAt: new Date().toISOString(),
+  viagem: TRIP.titulo,
+  modules
+ };
+}
+
+async function exportTripPackageJSON(opts = {}) {
+ const sel = Array.isArray(opts.modules) && opts.modules.length ? opts.modules : [...TRIP_MODULE_KEYS];
+ const pkg = await buildTripPackage(sel);
+ const payload = JSON.stringify(pkg, null, 2);
+ const dateStr = new Date().toISOString().slice(0, 10);
+ const tag = pkg.mode === 'full' ? 'completo' : sel.join('-').slice(0, 32);
+ const fname = `Japao_2027_${tag}_${dateStr}.json`;
+ if (opts.share) {
+  try {
+   const file = new File([payload], fname, { type: 'application/json' });
+   if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+    await navigator.share({ title: 'Japão 2027 · Pacote JSON', text: 'Dados da viagem Japão 2027', files: [file] });
+    return;
+   }
+   if (navigator.share) {
+    await navigator.share({ title: 'Japão 2027 · Pacote JSON', text: payload.slice(0, 3000) });
+    return;
+   }
+  } catch (err) {
+   if (err && err.name === 'AbortError') return;
   }
-  if ('fxRate' in st && (!Number.isFinite(Number(st.fxRate)) || Number(st.fxRate) <= 0 || Number(st.fxRate) >= 2)) delete st.fxRate;
-  localStorage.setItem('j27', JSON.stringify(st));
-  load();
-  updateNotifBadge();
-  renderDados();
-  if (activeScreen === 'hoje') renderHoje();
-  if (activeScreen === 'gastos') renderGastos();
-  if (activeScreen === 'checklist') renderCK();
-  if (activeScreen === 'info') renderGuias();
-  if (activeScreen === 'roteiro') renderRoteiro();
-  showToast(`Backup restaurado (${E.gastos.length} gastos · ${Object.keys(E.ck).length} checklist)`);
- } catch (_) { showToast('Arquivo inválido ou corrompido'); }
+ }
+ try {
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(pkg.mode === 'full' ? `Viagem completa exportada (${sel.length} módulos)` : `Exportação modular concluída (${sel.length} módulo(s))`);
+ } catch (_) {
+  const fb = $('backup-fallback-wrap'), ta = $('backup-fallback-text');
+  if (fb && ta) { ta.value = payload; fb.classList.remove('is-hidden'); ta.select(); }
+  showToast('Copie o JSON exibido abaixo');
+ }
+}
+
+function exportBackupJSON() {
+ return exportTripPackageJSON({ modules: [...TRIP_MODULE_KEYS] });
+}
+
+function sanitizeNumFields(obj, keys) {
+ const out = Object.assign({}, obj);
+ keys.forEach(k => {
+  if (k in out) {
+   const n = Number(out[k]);
+   if (Number.isFinite(n) && n >= 0) out[k] = n;
+   else delete out[k];
+  }
+ });
+ return out;
+}
+
+function getArrayItemNaturalKey(it) {
+ if (!it || typeof it !== 'object') return null;
+ if (it.key) return 'k:' + norm(it.key);
+ if (it.id) return 'i:' + norm(it.id);
+ if (it.pt) return 'pt:' + norm(it.pt);
+ if (it.nome) return 'n:' + norm(it.nome);
+ if (it.item) return 'it:' + norm(it.item);
+ if (it.t) return 't:' + norm(it.t);
+ if (it.s) return 's:' + norm(it.s);
+ if (it.cidade) return 'c:' + norm(it.cidade);
+ if (it.c) return 'cd:' + norm(it.c);
+ return null;
+}
+
+function mergeArrayByKey(baseArr, patchArr, keyFn) {
+ const out = deepClone(Array.isArray(baseArr) ? baseArr : []);
+ let updated = 0, added = 0;
+ (Array.isArray(patchArr) ? patchArr : []).forEach(p => {
+  if (!isPlainObj(p)) return;
+  const k = keyFn(p);
+  const idx = k ? out.findIndex(x => keyFn(x) === k) : -1;
+  if (idx >= 0) {
+   out[idx] = Object.assign({}, out[idx], deepClone(p));
+   updated++;
+  } else {
+   out.push(deepClone(p));
+   added++;
+  }
+ });
+ return { data: out, updated, added };
+}
+
+function computeMergedModule(mod, incoming, mode) {
+ const cur = getCurrentModuleSnapshot(mod);
+ if (mod === 'trip') {
+  if (!isPlainObj(incoming)) return { data: cur, summary: 'Nenhum campo válido' };
+  const base = mode === 'replace' ? deepClone(TRIP_BASE_DEFAULTS.trip) : deepClone(cur);
+  const next = Object.assign({}, base);
+  const changed = [];
+  ['titulo', 'inicio', 'fim', 'timezone'].forEach(k => {
+   if (typeof incoming[k] === 'string' && incoming[k].trim()) {
+    next[k] = incoming[k].trim(); changed.push(k);
+   }
+  });
+  if (Number.isFinite(Number(incoming.orcamentoMetaBrl)) && Number(incoming.orcamentoMetaBrl) > 0) {
+   next.orcamentoMetaBrl = Number(incoming.orcamentoMetaBrl); changed.push('orcamentoMetaBrl');
+  }
+  return { data: next, summary: changed.length ? `${changed.length} campo(s): ${changed.join(', ')}` : 'Sem alterações válidas' };
+ }
+ if (mod === 'dias') {
+  const arr = Array.isArray(incoming) ? incoming : (isPlainObj(incoming) && Number.isFinite(Number(incoming.dia)) ? [incoming] : []);
+  if (!arr.length) return { data: cur, summary: 'Nenhum dia válido' };
+  if (mode === 'replace') {
+   const clean = arr.filter(d => isPlainObj(d) && Number.isInteger(Number(d.dia)) && Number(d.dia) >= 1).map(d => sanitizeNumFields(deepClone(d), ['food', 'transp', 'ingressos', 'hotelYen', 'compras', 'dinheiro']));
+   clean.sort((a, b) => Number(a.dia) - Number(b.dia));
+   return { data: clean, summary: `Substitui roteiro por ${clean.length} dia(s)` };
+  }
+  const out = deepClone(cur);
+  const touched = [];
+  let added = 0;
+  arr.forEach(rawD => {
+   if (!isPlainObj(rawD)) return;
+   const dn = Number(rawD.dia);
+   if (!Number.isInteger(dn) || dn < 1) return;
+   const p = sanitizeNumFields(deepClone(rawD), ['food', 'transp', 'ingressos', 'hotelYen', 'compras', 'dinheiro']);
+   const idx = out.findIndex(x => Number(x.dia) === dn);
+   if (idx >= 0) {
+    const merged = Object.assign({}, out[idx]);
+    Object.keys(p).forEach(k => {
+     if (k === 'cron' && Array.isArray(p.cron)) {
+      const isIndexedPatch = p.cron.length > 0 && p.cron.every(ci => isPlainObj(ci) && Number.isInteger(Number(ci.index)));
+      if (isIndexedPatch && Array.isArray(merged.cron)) {
+       const nextCron = deepClone(merged.cron);
+       p.cron.forEach(ci => {
+        const ciIdx = Number(ci.index);
+        if (ciIdx >= 0 && ciIdx < nextCron.length) {
+         const cp = deepClone(ci); delete cp.index;
+         nextCron[ciIdx] = Object.assign({}, nextCron[ciIdx], cp);
+        }
+       });
+       merged.cron = nextCron;
+      } else {
+       merged.cron = p.cron;
+      }
+     } else {
+      merged[k] = p[k];
+     }
+    });
+    out[idx] = merged;
+    touched.push(`D${dn}`);
+   } else {
+    out.push(Object.assign({ base: 'Tóquio', foco: `Dia ${dn}`, risco: 'baixo', hotel: '—', food: 0, transp: 0, ingressos: 0, hotelYen: 0, compras: 0, dinheiro: 0, reservas: [], cron: [] }, p, { dia: dn }));
+    touched.push(`+D${dn}`);
+    added++;
+   }
+  });
+  out.sort((a, b) => Number(a.dia) - Number(b.dia));
+  const previewTags = touched.slice(0, 6).join(', ') + (touched.length > 6 ? ` +${touched.length - 6}` : '');
+  return { data: out, summary: touched.length ? `${touched.length - added} alterado(s)${added ? `, +${added} novo(s)` : ''} (${previewTags})` : 'Sem alterações válidas' };
+ }
+ if (mod === 'hoteis') {
+  const basesIn = Array.isArray(incoming) ? incoming : (isPlainObj(incoming) && Array.isArray(incoming.bases) ? incoming.bases : null);
+  const altIn = isPlainObj(incoming) && Array.isArray(incoming.alternativas) ? incoming.alternativas : null;
+  if (mode === 'replace') {
+   const next = { bases: basesIn ? deepClone(basesIn) : deepClone(cur.bases), alternativas: altIn ? deepClone(altIn) : deepClone(cur.alternativas) };
+   return { data: next, summary: `${next.bases.length} base(s), ${next.alternativas.length} alternativa(s)` };
+  }
+  const mB = basesIn ? mergeArrayByKey(cur.bases, basesIn, x => norm(x.nome || '')) : { data: cur.bases, updated: 0, added: 0 };
+  const mA = altIn ? mergeArrayByKey(cur.alternativas, altIn, x => norm(x.nome || '')) : { data: cur.alternativas, updated: 0, added: 0 };
+  return { data: { bases: mB.data, alternativas: mA.data }, summary: `Bases: ${mB.updated} alt. / +${mB.added} · Alt.: ${mA.updated} alt. / +${mA.added}` };
+ }
+ if (mod === 'reservas') {
+  if (!Array.isArray(incoming)) return { data: cur, summary: 'Formato inválido' };
+  if (mode === 'replace') return { data: deepClone(incoming), summary: `Substitui por ${incoming.length} reserva(s)` };
+  const m = mergeArrayByKey(cur, incoming, x => x.key ? norm(x.key) : norm(x.item || ''));
+  return { data: m.data, summary: `${m.updated} alterada(s), +${m.added} nova(s)` };
+ }
+ if (mod === 'checklist') {
+  if (!Array.isArray(incoming)) return { data: cur, summary: 'Formato inválido' };
+  if (mode === 'replace') return { data: deepClone(incoming), summary: `Substitui por ${incoming.length} item(ns)` };
+  const m = mergeArrayByKey(cur, incoming, x => norm(x.item || ''));
+  return { data: m.data, summary: `${m.updated} alterado(s), +${m.added} novo(s)` };
+ }
+ if (mod === 'estrategias') {
+  if (!isPlainObj(incoming)) return { data: cur, summary: 'Formato inválido' };
+  const next = mode === 'replace' ? deepClone(TRIP_BASE_DEFAULTS.estrategias) : deepClone(cur);
+  const parts = [];
+  ['saque', 'malasBigTall', 'takkyubin', 'bagagem'].forEach(k => {
+   if (k in incoming) {
+    if (mode === 'merge' && isPlainObj(incoming[k]) && isPlainObj(next[k])) next[k] = Object.assign({}, next[k], deepClone(incoming[k]));
+    else if (mode === 'merge' && Array.isArray(incoming[k]) && Array.isArray(next[k])) next[k] = mergeArrayByKey(next[k], incoming[k], getArrayItemNaturalKey).data;
+    else next[k] = deepClone(incoming[k]);
+    parts.push(k);
+   }
+  });
+  return { data: next, summary: parts.length ? `Submódulos: ${parts.join(', ')}` : 'Sem alterações válidas' };
+ }
+ if (mod === 'guias') {
+  if (!isPlainObj(incoming)) return { data: cur, summary: 'Formato inválido' };
+  const next = mode === 'replace' ? {} : deepClone(cur);
+  const cats = Object.keys(incoming);
+  if (mode === 'replace') {
+   Object.assign(next, deepClone(incoming));
+   return { data: next, summary: `Substitui guias (${cats.length} categorias)` };
+  }
+  cats.forEach(cat => {
+   const inc = incoming[cat];
+   if (Array.isArray(inc) && Array.isArray(next[cat]) && inc.length > 0 && inc.every(isPlainObj)) {
+    const hasKeys = inc.some(x => Boolean(getArrayItemNaturalKey(x)));
+    if (hasKeys) next[cat] = mergeArrayByKey(next[cat], inc, getArrayItemNaturalKey).data;
+    else next[cat] = deepClone(inc);
+   } else {
+    next[cat] = deepClone(inc);
+   }
+  });
+  return { data: next, summary: `${cats.length} categoria(s): ${cats.slice(0, 4).join(', ')}${cats.length > 4 ? '…' : ''}` };
+ }
+ if (mod === 'estado') {
+  if (!isPlainObj(incoming)) return { data: cur, summary: 'Formato inválido' };
+  const sanitizeGasto = g => {
+   if (!isPlainObj(g) || !Number.isFinite(Number(g.v)) || Number(g.v) <= 0) return null;
+   return {
+    id: String(g.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+    v: Number(g.v),
+    cat: String(g.cat || 'outro'),
+    desc: String(g.desc || ''),
+    met: ['cartao', 'suica', 'dinheiro'].includes(g.met) ? g.met : 'dinheiro',
+    dia: Math.max(1, Math.min(Math.max(21, DIAS.length), Number(g.dia) || 1)),
+    hora: typeof g.hora === 'string' ? g.hora : ''
+   };
+  };
+  const next = mode === 'replace' ? deepClone(incoming) : deepClone(cur);
+  const parts = [];
+  if (Array.isArray(incoming.gastos)) {
+   const cleanG = incoming.gastos.map(sanitizeGasto).filter(Boolean);
+   if (mode === 'replace') {
+    next.gastos = cleanG;
+    parts.push(`${cleanG.length} gasto(s)`);
+   } else {
+    const curG = Array.isArray(next.gastos) ? next.gastos : [];
+    let addG = 0, updG = 0;
+    cleanG.forEach(g => {
+     const idx = curG.findIndex(x => String(x.id) === String(g.id));
+     if (idx >= 0) { curG[idx] = g; updG++; }
+     else { curG.push(g); addG++; }
+    });
+    next.gastos = curG;
+    parts.push(`+${addG} gasto(s)${updG ? `, ${updG} alt.` : ''}`);
+   }
+  }
+  ['ck', 'cronCheck', 'resStatus', 'dayNotes', 'dayCovers', 'wx'].forEach(k => {
+   if (isPlainObj(incoming[k])) {
+    next[k] = mode === 'replace' ? deepClone(incoming[k]) : Object.assign({}, isPlainObj(next[k]) ? next[k] : {}, deepClone(incoming[k]));
+    const cnt = Object.keys(incoming[k]).length;
+    if (cnt) parts.push(`${k}: ${cnt}`);
+   }
+  });
+  if (Array.isArray(incoming.customCk)) {
+   if (mode === 'replace') next.customCk = deepClone(incoming.customCk);
+   else next.customCk = mergeArrayByKey(next.customCk || [], incoming.customCk, x => norm(x.item || '')).data;
+   parts.push(`customCk: ${incoming.customCk.length}`);
+  }
+  if (Array.isArray(incoming.customTracks)) {
+   if (mode === 'replace') next.customTracks = deepClone(incoming.customTracks);
+   else next.customTracks = mergeArrayByKey(next.customTracks || [], incoming.customTracks, x => String(x.id || '')).data;
+   parts.push(`rotas: ${incoming.customTracks.length}`);
+  }
+  ['suicaSaldo', 'suicaLastNote', 'fxManual', 'fxUpdatedAt', 'fxUsdRate', 'theme', 'diaV', 'rotDia', 'gxScope', 'dadosTab', 'infoTab'].forEach(k => {
+   if (k in incoming) next[k] = deepClone(incoming[k]);
+  });
+  if ('fxRate' in incoming) {
+   const r = Number(incoming.fxRate);
+   if (Number.isFinite(r) && r > 0 && r < 2) next.fxRate = r;
+   else delete next.fxRate;
+  }
+  return { data: next, summary: parts.length ? parts.join(' · ') : 'Campos de estado atualizados' };
+ }
+ return { data: cur, summary: 'Módulo ignorado' };
+}
+
+function parseTripImportInput(raw) {
+ const parsed = JSON.parse(String(raw || '').trim());
+ if (!isPlainObj(parsed)) throw new Error('JSON precisa ser um objeto');
+ let sourceLabel = 'Pacote modular';
+ let schemaVersion = Number(parsed.schemaVersion || 0) || null;
+ const modules = {};
+
+ if (isPlainObj(parsed.modules)) {
+  sourceLabel = parsed.format === 'tabi-japao2027-package' ? `Pacote Japão 2027 (${parsed.mode === 'full' ? 'completo' : 'modular'})` : 'Pacote modular';
+  Object.keys(parsed.modules).forEach(k => {
+   const canon = k === 'roteiro' ? 'dias' : (k === 'dados' || k === 'state' ? 'estado' : k);
+   if (TRIP_MODULE_KEYS.includes(canon) && parsed.modules[k] !== undefined) modules[canon] = parsed.modules[k];
+  });
+ } else {
+  const directKeys = ['trip', 'dias', 'roteiro', 'hoteis', 'reservas', 'checklist', 'estrategias', 'guias', 'estado'];
+  let foundDirect = false;
+  directKeys.forEach(k => {
+   if (k in parsed) {
+    foundDirect = true;
+    const canon = k === 'roteiro' ? 'dias' : k;
+    modules[canon] = parsed[k];
+   }
+  });
+  if (foundDirect) {
+   sourceLabel = 'Patch incremental direto';
+  }
+  if (parsed.dados || parsed.state) {
+   sourceLabel = foundDirect ? 'Patch híbrido + estado' : 'Backup legado de estado';
+   modules.estado = parsed.dados || parsed.state;
+  } else if (!foundDirect && ['gastos', 'ck', 'cronCheck', 'fxRate', 'dadosTab', 'resStatus', 'customCk', 'dayNotes'].some(k => k in parsed)) {
+   sourceLabel = 'Backup legado (estado puro)';
+   modules.estado = parsed;
+  }
+ }
+ if (!Object.keys(modules).length) throw new Error('Nenhum módulo reconhecido no JSON');
+ return { sourceLabel, schemaVersion, exportedAt: parsed.exportedAt || parsed.exportadoEm || '', modules };
+}
+
+function renderTripImportPreviewBody() {
+ if (!_pendingImportPlan) return;
+ const dlg = /** @type {HTMLDialogElement|null} */ ($('trip-import-dialog'));
+ if (!dlg) return;
+ const modeEl = /** @type {HTMLInputElement|null} */ (dlg.querySelector('input[name="tid-mode"]:checked'));
+ const mode = modeEl?.value === 'replace' ? 'replace' : 'merge';
+ const keys = Object.keys(_pendingImportPlan.modules);
+ const meta = $('tid-meta');
+ if (meta) {
+  meta.innerHTML = `<b>Origem:</b> ${esc(_pendingImportPlan.sourceLabel)}${_pendingImportPlan.schemaVersion ? ` · <b>Schema v${_pendingImportPlan.schemaVersion}</b>` : ''}${_pendingImportPlan.exportedAt ? `<br><b>Exportado em:</b> ${esc(String(_pendingImportPlan.exportedAt).slice(0, 19).replace('T', ' '))}` : ''}<br><b>Módulos detectados:</b> ${keys.length} · Estratégia atual: <b>${mode === 'merge' ? 'Mesclar incrementalmente' : 'Substituir módulos marcados'}</b>`;
+ }
+ const list = $('tid-mod-list');
+ if (list) {
+  const prevChecked = new Set([...list.querySelectorAll('input[type="checkbox"]')].filter(c => /** @type {HTMLInputElement} */ (c).checked).map(c => /** @type {HTMLInputElement} */ (c).value));
+  const usePrev = list.children.length > 0;
+  list.innerHTML = keys.map(k => {
+   const res = computeMergedModule(k, _pendingImportPlan.modules[k], mode);
+   const checked = usePrev ? prevChecked.has(k) : true;
+   return `<label class="tid-mod-item"><input type="checkbox" value="${esc(k)}"${checked ? ' checked' : ''}><span class="tid-mod-copy"><b>${esc(TRIP_MODULE_META[k]?.label || k)}</b><small>${esc(res.summary)}</small></span></label>`;
+  }).join('');
+ }
+}
+
+async function openTripImportPreview(raw) {
+ try {
+  const parsed = parseTripImportInput(raw);
+  if (parsed.modules.guias && !guiasLoaded) await ensureGuiasLoaded();
+  _pendingImportPlan = parsed;
+  const dlg = /** @type {HTMLDialogElement|null} */ ($('trip-import-dialog'));
+  if (!dlg) {
+   // Headless / fallback commit in merge mode
+   commitTripImport(Object.keys(parsed.modules), 'merge');
+   return;
+  }
+  const mergeRadio = /** @type {HTMLInputElement|null} */ (dlg.querySelector('input[name="tid-mode"][value="merge"]'));
+  if (mergeRadio) mergeRadio.checked = true;
+  if ($('tid-mod-list')) $('tid-mod-list').innerHTML = '';
+  renderTripImportPreviewBody();
+  if (typeof dlg.showModal === 'function') {
+   if (!dlg.open) dlg.showModal();
+  } else {
+   dlg.setAttribute('open', '');
+  }
+ } catch (err) {
+  showToast(err?.message ? `Erro no JSON: ${err.message}` : 'Arquivo inválido ou corrompido');
+ }
+}
+
+function commitTripImport(selectedKeys, mode) {
+ if (!_pendingImportPlan) return;
+ const chosen = (Array.isArray(selectedKeys) ? selectedKeys : []).filter(k => k in _pendingImportPlan.modules);
+ if (!chosen.length) { showToast('Marque ao menos um módulo'); return; }
+ const nextOvMods = Object.assign({}, _tripOverridesState.modules || {});
+ let contentChanged = false;
+ let stateChanged = false;
+
+ chosen.forEach(k => {
+  const res = computeMergedModule(k, _pendingImportPlan.modules[k], mode);
+  if (k === 'estado') {
+   try { localStorage.setItem('j27', JSON.stringify(res.data)); } catch (_) {}
+   load();
+   stateChanged = true;
+  } else {
+   nextOvMods[k] = res.data;
+   applySingleModuleToMemory(k, res.data);
+   contentChanged = true;
+  }
+ });
+
+ if (contentChanged) {
+  persistTripOverrides({ modules: nextOvMods });
+  recomputeTripMetrics();
+  if (activeFullMap && !activeFullMap.isVector) {
+   try { activeFullMap.remove(); activeFullMap = null; } catch (_) {}
+  }
+ }
+ if (stateChanged) {
+  applyTheme(E.theme || 'washi');
+  broadcastSyncEvent('state');
+ }
+
+ _pendingImportPlan = null;
+ const dlg = /** @type {HTMLDialogElement|null} */ ($('trip-import-dialog'));
+ if (dlg) {
+  if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+  else dlg.removeAttribute('open');
+ }
+ rerenderAllVisibleScreens();
+ showToast(`Importação concluída (${chosen.length} módulo(s) · ${mode === 'merge' ? 'mesclado' : 'substituído'})`);
+}
+
+function importBackupJSON(raw) {
+ return openTripImportPreview(raw);
+}
+
+// ===== GEOJSON / GPX ROUTE IMPORT =====
+function parseGeoJsonOrGpx(raw, fileName = 'Rota') {
+ const txt = String(raw || '').trim();
+ const segments = [];
+ const points = [];
+ if (txt.startsWith('<')) {
+  const doc = new DOMParser().parseFromString(txt, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('GPX inválido');
+  doc.querySelectorAll('trkseg').forEach(seg => {
+   const coords = [];
+   seg.querySelectorAll('trkpt').forEach(pt => {
+    const lat = Number(pt.getAttribute('lat')), lon = Number(pt.getAttribute('lon'));
+    if (Number.isFinite(lat) && Number.isFinite(lon)) coords.push([lat, lon]);
+   });
+   if (coords.length >= 2) segments.push(coords);
+  });
+  const rteCoords = [];
+  doc.querySelectorAll('rtept').forEach(pt => {
+   const lat = Number(pt.getAttribute('lat')), lon = Number(pt.getAttribute('lon'));
+   if (Number.isFinite(lat) && Number.isFinite(lon)) rteCoords.push([lat, lon]);
+  });
+  if (rteCoords.length >= 2) segments.push(rteCoords);
+  doc.querySelectorAll('wpt').forEach(w => {
+   const lat = Number(w.getAttribute('lat')), lon = Number(w.getAttribute('lon'));
+   const name = w.querySelector('name')?.textContent?.trim() || 'Ponto GPX';
+   if (Number.isFinite(lat) && Number.isFinite(lon)) points.push({ name, coords: [lat, lon] });
+  });
+ } else {
+  const gj = JSON.parse(txt);
+  const visitGeom = (geom, name) => {
+   if (!geom || !geom.type) return;
+   if (geom.type === 'LineString' && Array.isArray(geom.coordinates)) {
+    const seg = geom.coordinates.filter(c => Array.isArray(c) && c.length >= 2).map(c => [Number(c[1]), Number(c[0])]).filter(c => Number.isFinite(c[0]) && Number.isFinite(c[1]));
+    if (seg.length >= 2) segments.push(seg);
+   } else if (geom.type === 'MultiLineString' && Array.isArray(geom.coordinates)) {
+    geom.coordinates.forEach(line => {
+     const seg = line.filter(c => Array.isArray(c) && c.length >= 2).map(c => [Number(c[1]), Number(c[0])]).filter(c => Number.isFinite(c[0]) && Number.isFinite(c[1]));
+     if (seg.length >= 2) segments.push(seg);
+    });
+   } else if (geom.type === 'Point' && Array.isArray(geom.coordinates) && geom.coordinates.length >= 2) {
+    const lat = Number(geom.coordinates[1]), lng = Number(geom.coordinates[0]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) points.push({ name: name || 'Ponto', coords: [lat, lng] });
+   }
+  };
+  if (gj.type === 'FeatureCollection' && Array.isArray(gj.features)) {
+   gj.features.forEach(f => visitGeom(f?.geometry, f?.properties?.name || f?.properties?.title));
+  } else if (gj.type === 'Feature') {
+   visitGeom(gj.geometry, gj.properties?.name || gj.properties?.title);
+  } else {
+   visitGeom(gj, gj.name);
+  }
+ }
+ if (!segments.length && !points.length) throw new Error('Nenhum trajeto ou ponto encontrado');
+ const palette = ['#0EA5E9', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6'];
+ const idx = Array.isArray(E.customTracks) ? E.customTracks.length : 0;
+ return {
+  id: 'trk-' + Date.now(),
+  name: String(fileName || 'Rota').replace(/\.(geojson|json|gpx)$/i, '').slice(0, 40),
+  color: palette[idx % palette.length],
+  segments,
+  points
+ };
 }
 
 function handleFactoryResetBtn(b) {
@@ -4795,7 +5613,7 @@ function handleFactoryResetBtn(b) {
  idbClearAllPhotos();
  const d0 = getDia();
  Object.assign(E, {
-  gastos: [], suicaSaldo: 0, suicaLastNote: '', ck: {}, customCk: [], cronCheck: {},
+  gastos: [], suicaSaldo: 0, suicaLastNote: '', ck: {}, customCk: [], customTracks: [], cronCheck: {},
   resStatus: {}, dayNotes: {}, wx: {}, dadosTab: 'reservas', infoTab: 'todos',
   diaV: d0, rotDia: d0, fxManual: false, fxUpdatedAt: '', fxRate: 0.037,
   cityF: 'Todos', showDetail: false, roteiroResF: false, search: '', infoSearch: '', ckSearch: '',
@@ -4805,6 +5623,7 @@ function handleFactoryResetBtn(b) {
  TAXA = 0.037; TAXA_UPDATED = ''; TAXA_SOURCE = 'referência';
  showCompletedSteps = false; routeViewMode = 'day'; mapFilterDia = 'all'; mapHighlightDia = null; mapBaseFilter = 'Todas'; mapBaseUserPicked = false; mapSnapState = 'half'; mapSelectedStop = null; syncMapScreenState(false);
 
+ broadcastSyncEvent('state');
  setModalOpen('dados-modal', false);
  updateNotifBadge();
  goTo('hoje', true);
@@ -4864,7 +5683,7 @@ function renderDados() {
     ${maAcc('externalLink', 'var(--info-ink)', 'Links Oficiais', `${(GUIAS.links || []).length} sites`, linksBody, false, '', 'Parques, trens, vistos e compras')}
    </div>`;
  } else if (tab === 'orcamento') {
-  const sums = DIAS.reduce((a, x) => { a.hotel += x.hotelYen; a.food += x.food; a.transp += x.transp; a.ing += x.ingressos; a.comp += x.compras; return a; }, {hotel: 0, food: 0, transp: 0, ing: 0, comp: 0});
+  const sums = DIAS.reduce((a, x) => { a.hotel += Number(x.hotelYen || 0); a.food += Number(x.food || 0); a.transp += Number(x.transp || 0); a.ing += Number(x.ingressos || 0); a.comp += Number(x.compras || 0); return a; }, {hotel: 0, food: 0, transp: 0, ing: 0, comp: 0});
   const sumDias = sums.hotel + sums.food + sums.transp + sums.ing + sums.comp;
   const tetoYen = getOrcamentoTetoYen();
   const saldoTetoYen = tetoYen - sumDias;
@@ -4878,18 +5697,18 @@ function renderDados() {
    <div class="drow"><div class="dl">Ingressos</div><div class="dv">${moneyDualHTML(sums.ing)}</div></div>
    <div class="drow"><div class="dl">Compras</div><div class="dv">${moneyDualHTML(sums.comp)}</div></div>
    <div class="drow"><div class="dl"><b>Total Planejado (Terrestre)</b></div><div class="dv"><b>${moneyDualHTML(sumDias)}</b></div></div>
-   <div class="drow"><div class="dl">Teto Terrestre (R$ 20.000)</div><div class="dv"><span class="money-brl-primary">R$\u202F20.000,00</span> <span class="money-yen-secondary">(${yenOnly(tetoYen)})</span></div></div>
+   <div class="drow"><div class="dl">Teto Terrestre (R$ ${ORCAMENTO_META_BRL.toLocaleString('pt-BR')})</div><div class="dv"><span class="money-brl-primary">R$\u202F${ORCAMENTO_META_BRL.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span> <span class="money-yen-secondary">(${yenOnly(tetoYen)})</span></div></div>
    <div class="drow"><div class="dl">Saldo vs. Teto</div><div class="dv"><span class="money-brl-primary" style="color:${saldoColor}">${saldoFmtBrl}</span> <span class="money-yen-secondary">(${saldoTetoYen >= 0 ? '+' : '-'}${yenOnly(Math.abs(saldoTetoYen))})</span></div></div>
    <div class="drow"><div class="dl">Taxas Check-in 2027 (Shukuhaku-zei)</div><div class="dv">${moneyDualHTML(3400)}</div></div>`;
   const atenBody = `<p style="font-size:0.86rem"><b>Hospedagem Cenário A (quarto duplo ÷ 2):</b> Tóquio ¥ 10.000/n (9n = ¥ 90k), Quioto ¥ 9.000/n (6n = ¥ 54k) e Osaka ¥ 8.500/n (5n = ¥ 42,5k).</p>
    <p style="margin-top:8px;font-size:0.86rem"><b>Taxas de hospedagem 2027 (Shukuhaku-zei, pagas no check-in/pessoa/noite):</b> Tóquio (desde 01/04/2027): isento &lt; ¥ 13.000 (3% ≥ ¥ 13k → Cenário A = ¥ 0) · Quioto (sem isenção): ¥ 400/noite na faixa ¥ 6k–19.999 (6n = ¥ 2.400) · Osaka: ¥ 200/noite na faixa ¥ 5k–14.999 (5n = ¥ 1.000). Total extra no check-in: <b>¥ 3.400</b> (~${brl(3400)}).</p>
    <p style="margin-top:8px;font-size:0.86rem"><b>Bagagem &amp; extras:</b> os 2 Takkyubin (~¥ 2.500 cada) estão no transporte dos Dias 8 e 15 (no D21 a mala segue direto no Nankai Rapi:t até KIX). Guia de espécie total ajustado para <b>${yenOnly(SAQUE_ESTRATEGIA.totalGuiaYen)}</b>.</p>`;
-  const atmBody = SAQUE_ESTRATEGIA.etapas.map(et => `<div class="drow" style="flex-direction:column;gap:3px;padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(et.titulo)}</b><span class="hanko-stamp muted">${esc(et.valor)}</span></div><p style="font-size:0.84rem">${esc(et.detalhe)}</p></div>`).join('');
+  const atmBody = (SAQUE_ESTRATEGIA.etapas || []).map(et => `<div class="drow" style="flex-direction:column;gap:3px;padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(et.titulo)}</b><span class="hanko-stamp muted">${esc(et.valor)}</span></div><p style="font-size:0.84rem">${esc(et.detalhe)}</p></div>`).join('');
   const voosBody = `<div class="drow"><div class="dl">Ida</div><div class="dv">Saída de Sorocaba sex 22/10/2027 à noite → GRU → Japão 24/10/2027 (Dia 1).</div></div>
    <div class="drow"><div class="dl">Estadia</div><div class="dv">21 dias (24/10 a 13/11/2027), entrando por Tóquio e saindo por KIX.</div></div>
    <div class="drow"><div class="dl">Volta</div><div class="dv">Embarque KIX 13/11/2027 → chegada Brasil 14/11/2027.</div></div>`;
   body = `<div class="hoje-acc-stack ed-drawer-stack">
-   ${maAcc('cash', 'var(--ok)', 'Alocação Terrestre', 'hotel ÷ 2', alocBody, false, '', `Plan. ${yenOnly(sumDias)} · Teto R$ 20.000`)}
+   ${maAcc('cash', 'var(--ok)', 'Alocação Terrestre', 'hotel ÷ 2', alocBody, false, '', `Plan. ${yenOnly(sumDias)} · Teto R$ ${ORCAMENTO_META_BRL.toLocaleString('pt-BR')}`)}
    ${maAcc('bolt', 'var(--warn)', 'Saque (ATM) &amp; Zeragem Suica', 'ATM', atmBody, false, '', 'Estratégia com menos taxas')}
    ${maAcc('train', '#67D8FF', 'Logística Ida e Volta', 'Voos', voosBody, false, '', 'Sorocaba ↔ Japão (22/10–14/11)')}
    ${maAcc('alert', 'var(--accent)', 'Pontos de Atenção', 'Taxas', atenBody, false, '', 'Taxas 2027 (Shukuhaku-zei) e extras')}
@@ -4898,9 +5717,9 @@ function renderDados() {
   const bagsBody = `<div class="drow"><div class="dl">Ida (BR → JP)</div><div class="dv">${esc(MALAS_BIG_TALL.setupIda)}</div></div>
    <div class="drow"><div class="dl">Volta (JP → BR)</div><div class="dv">${esc(MALAS_BIG_TALL.setupVolta)}</div></div>
    <div class="res-group-title" style="margin-top:10px">Valores de Malas &amp; Despachos</div>
-   ${MALAS_BIG_TALL.custos.map(c => `<div class="drow"><div class="dl">${esc(c.item)}</div><div class="dv mono">${esc(c.valor)}</div></div>`).join('')}
+   ${(MALAS_BIG_TALL.custos || []).map(c => `<div class="drow"><div class="dl">${esc(c.item)}</div><div class="dv mono">${esc(c.valor)}</div></div>`).join('')}
    <div class="res-group-title" style="margin-top:10px">Guia Big &amp; Tall (3L–5L / Tênis 29–30 cm)</div>
-   ${MALAS_BIG_TALL.lojasBigTall.map(l => `<div class="drow" style="flex-direction:column;gap:2px;padding:7px 0"><b>${esc(l.local)}</b><p style="font-size:0.84rem">${esc(l.dica)}</p></div>`).join('')}`;
+   ${(MALAS_BIG_TALL.lojasBigTall || []).map(l => `<div class="drow" style="flex-direction:column;gap:2px;padding:7px 0"><b>${esc(l.local)}</b><p style="font-size:0.84rem">${esc(l.dica)}</p></div>`).join('')}`;
 
   const baseHotelsBody = HOTEIS.map(h => `<div class="card hotel-city-card" data-city-strip="${esc(h.cidade)}">
    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px"><h4>${esc(h.nome)}</h4><span class="jp-anchor" aria-hidden="true">${esc(CITY_JP[h.cidade] || '')} · ${esc(h.cidade)}</span></div>
@@ -4935,35 +5754,90 @@ function renderDados() {
    return `<div class="card emerg-card"><div><h4>${esc(e.s)}</h4><div class="emerg-num">${esc(c)}</div></div><div class="emerg-calls">${calls}</div></div>`;
   }).join('');
  } else {
+  const activeOvMods = getActiveOverrideModules();
+  const trackCount = Array.isArray(E.customTracks) ? E.customTracks.length : 0;
   body = `<div class="card">
-   <h4>Salvar ou restaurar registros</h4>
-   <p style="margin-top:4px">Exporta gastos, checklist, etapas concluídas, reservas e câmbio manual.</p>
+   <div class="backup-btn-inline-row">
+    <h4>Exportar ou importar viagem</h4>
+    <button type="button" class="mini-btn" popovertarget="patch-help-pop">Exemplo JSON</button>
+   </div>
+   <div id="patch-help-pop" popover="auto" class="patch-help-popover">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <b>Patch incremental (exemplo mínimo)</b>
+     <button type="button" class="mini-btn" popovertarget="patch-help-pop" popovertargetaction="hide">Fechar</button>
+    </div>
+    <p style="margin-top:6px;font-size:0.82rem;color:var(--text2)">Edite apenas 1 dia ou módulo — o restante permanece intacto:</p>
+    <pre>{
+  "dias": [{ "dia": 4, "foco": "Novo título D4", "food": 6000 }],
+  "estado": { "gastos": [{ "id": "g1", "dia": 4, "v": 1500, "cat": "alimentacao", "met": "suica", "desc": "Ramen" }] }
+}</pre>
+   </div>
+   <p style="margin-top:6px">Pacote modular versionado (schema v${TRIP.schemaVersion}): roteiro (${DIAS.length}d), hotéis, reservas, checklist, guias, estratégias e todo seu estado.</p>
    <div class="backup-grid">
-    <button type="button" class="backup-btn primary" id="btn-export-json">Salvar Backup JSON</button>
+    <button type="button" class="backup-btn primary" id="btn-export-json" style="grid-column:1/-1">Exportar viagem completa (JSON)</button>
+    <button type="button" class="backup-btn" id="btn-import-json">Importar JSON (arquivo)</button>
     <button type="button" class="backup-btn" id="btn-share-json">Compartilhar JSON</button>
-    <button type="button" class="backup-btn" id="btn-import-json">Restaurar JSON</button>
+    <button type="button" class="backup-btn" id="btn-toggle-paste-json">Colar / editar JSON</button>
     <button type="button" class="backup-btn" id="btn-export-csv">Exportar Gastos CSV</button>
     <button type="button" class="backup-btn" id="btn-print-pdf" style="grid-column:1/-1">Imprimir / PDF</button>
    </div>
+   <div id="patch-paste-box" class="patch-paste-box is-hidden">
+    <textarea id="txt-paste-json" placeholder='Cole um JSON completo, módulo ou patch parcial (ex: {"dias":[{"dia":4,"foco":"..."}]})'></textarea>
+    <button type="button" class="backup-btn primary" id="btn-analyze-paste-json">Analisar &amp; Importar</button>
+   </div>
+   <details class="mod-exp-details" id="mod-exp-details">
+    <summary><span>Exportação seletiva por módulo</span><span class="sub-tag">8 módulos</span></summary>
+    <div class="mod-chip-grid" id="mod-exp-grid">
+     ${TRIP_MODULE_KEYS.map(k => `<label class="mod-chip-lbl"><input type="checkbox" value="${k}" checked><span>${esc(k === 'estrategias' ? 'Estratégias' : k === 'checklist' ? 'Checklist' : k === 'reservas' ? 'Reservas' : k === 'hoteis' ? 'Hotéis' : k === 'guias' ? 'Guias' : k === 'estado' ? 'Estado' : k === 'dias' ? 'Roteiro' : 'Viagem')}</span></label>`).join('')}
+    </div>
+    <button type="button" class="backup-btn" id="btn-export-modular-json" style="width:100%;margin-top:8px">Exportar módulos marcados</button>
+   </details>
+   ${activeOvMods.length ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+    <div style="font-size:0.82rem;color:var(--text2)"><b>Módulos personalizados ativos:</b></div>
+    <div class="mod-override-chips">${activeOvMods.map(k => `<span class="mod-override-tag">${esc(TRIP_MODULE_META[k]?.label || k)}</span>`).join('')}</div>
+    <button type="button" class="backup-btn" id="btn-reset-trip-overrides" style="width:100%;margin-top:8px">Restaurar roteiro original (mantém gastos/checks)</button>
+   </div>` : ''}
+   <input type="file" id="inp-import-json" accept=".json,application/json" class="is-hidden">
+   <div id="backup-fallback-wrap" class="is-hidden"><textarea id="backup-fallback-text" class="backup-fallback" readonly></textarea></div>
   </div>
   <div class="card" style="margin-top:12px" id="offline-vault-card">
-   <h4>Blindagem Offline &amp; Armazenamento</h4>
+   <h4>Blindagem Offline, Mapa &amp; Campo</h4>
    <p id="offline-storage-meta" style="margin-top:4px;font-size:0.84rem">Consultando cota de armazenamento local…</p>
    <div class="backup-grid" style="margin-top:10px">
     <button type="button" class="backup-btn primary" id="btn-download-all-media">Baixar mídia offline</button>
     <button type="button" class="backup-btn" id="btn-toggle-sun-contrast">Modo Sol Forte</button>
+    <button type="button" class="backup-btn" id="btn-import-track">Importar rota GeoJSON/GPX</button>
+    <button type="button" class="backup-btn" id="btn-clear-tracks"${trackCount ? '' : ' disabled'}>Limpar rotas (${trackCount})</button>
    </div>
-   <input type="file" id="inp-import-json" accept=".json,application/json" class="is-hidden">
-   <div id="backup-fallback-wrap" class="is-hidden"><textarea id="backup-fallback-text" class="backup-fallback" readonly></textarea></div>
+   <input type="file" id="inp-import-track" accept=".geojson,.json,.gpx,application/geo+json,application/gpx+xml" class="is-hidden">
   </div>
   <div class="card" style="margin-top:12px;border-color:var(--bad-border)">
    <h4 style="color:var(--bad)">Restaurar como primeiro acesso</h4>
-   <p style="margin-top:4px;font-size:0.84rem">Remove todos os checks do cronograma, checklist, gastos, saldo Suica, status de reservas, notas e câmbio manual. O roteiro base de 21 dias permanece intacto.</p>
+   <p style="margin-top:4px;font-size:0.84rem">Remove todos os checks do cronograma, checklist, gastos, saldo Suica, status de reservas, notas e câmbio manual. O roteiro base de ${DIAS.length} dias permanece intacto.</p>
    <button type="button" class="backup-btn" id="btn-factory-reset" style="margin-top:10px;width:100%;border-color:var(--bad-border);background:var(--bad-bg);color:#FF948D">${svgIcon('refresh', 'ui-ico-sm')}<span>Zerar tudo (primeiro acesso)</span></button>
   </div>`;
  }
  $('dm-body').innerHTML = nav + body;
- if ($('btn-export-json')) $('btn-export-json').onclick = exportBackupJSON;
+ if ($('btn-export-json')) $('btn-export-json').onclick = () => exportTripPackageJSON({ modules: [...TRIP_MODULE_KEYS] });
+ if ($('btn-export-modular-json')) $('btn-export-modular-json').onclick = () => {
+  const checked = [...document.querySelectorAll('#mod-exp-grid input[type="checkbox"]:checked')].map(el => /** @type {HTMLInputElement} */ (el).value);
+  if (!checked.length) { showToast('Selecione ao menos um módulo'); return; }
+  exportTripPackageJSON({ modules: checked });
+ };
+ if ($('btn-toggle-paste-json')) $('btn-toggle-paste-json').onclick = () => {
+  $('patch-paste-box')?.classList.toggle('is-hidden');
+  $('txt-paste-json')?.focus();
+ };
+ if ($('btn-analyze-paste-json')) $('btn-analyze-paste-json').onclick = () => {
+  const val = /** @type {HTMLTextAreaElement|null} */ ($('txt-paste-json'))?.value || '';
+  if (!val.trim()) { showToast('Cole um JSON antes de analisar'); return; }
+  openTripImportPreview(val);
+ };
+ if ($('btn-reset-trip-overrides')) $('btn-reset-trip-overrides').onclick = () => {
+  if (confirm('Restaurar roteiro, hotéis, checklist e guias para o padrão original? Seus gastos e checks pessoais serão mantidos.')) {
+   resetTripOverrides('all');
+  }
+ };
  if ($('btn-export-csv')) $('btn-export-csv').onclick = exportGastosCSV;
  if ($('btn-export-ics-top')) $('btn-export-ics-top').onclick = () => {
   if (confirm('Deseja baixar a agenda completa da viagem (.ics) para o seu calendário?')) exportCalendarICS();
@@ -4986,14 +5860,42 @@ function renderDados() {
   $('btn-factory-reset').onclick = () => handleFactoryResetBtn($('btn-factory-reset'));
  }
  if ($('btn-import-json') && $('inp-import-json')) {
-  $('btn-import-json').onclick = () => $('inp-import-json').click();
+  $('btn-import-json').onclick = () => { $('inp-import-json').value = ''; $('inp-import-json').click(); };
   $('inp-import-json').onchange = e => {
    const file = e.target.files?.[0]; if (!file) return;
    const r = new FileReader();
-   r.onload = ev => importBackupJSON(String(ev.target?.result || ''));
+   r.onload = ev => openTripImportPreview(String(ev.target?.result || ''));
    r.readAsText(file);
   };
  }
+ if ($('btn-import-track') && $('inp-import-track')) {
+  $('btn-import-track').onclick = () => { $('inp-import-track').value = ''; $('inp-import-track').click(); };
+  $('inp-import-track').onchange = e => {
+   const file = e.target.files?.[0]; if (!file) return;
+   const r = new FileReader();
+   r.onload = ev => {
+    try {
+     const trk = parseGeoJsonOrGpx(String(ev.target?.result || ''), file.name);
+     E.customTracks = Array.isArray(E.customTracks) ? E.customTracks : [];
+     E.customTracks.push(trk);
+     save();
+     renderDados();
+     if (activeScreen === 'roteiro' && routeViewMode === 'map') renderMapCanvas({ skipFit: true });
+     showToast(`Rota "${trk.name}" adicionada (${trk.segments.length} tr. / ${trk.points.length} pt.)`);
+    } catch (err) {
+     showToast(err?.message || 'GeoJSON/GPX inválido');
+    }
+   };
+   r.readAsText(file);
+  };
+ }
+ if ($('btn-clear-tracks')) $('btn-clear-tracks').onclick = () => {
+  E.customTracks = [];
+  save();
+  renderDados();
+  if (activeScreen === 'roteiro' && routeViewMode === 'map') renderMapCanvas({ skipFit: true });
+  showToast('Rotas importadas removidas');
+ };
 }
 
 function openDados(tab) {
@@ -5013,16 +5915,80 @@ function openDados(tab) {
 
 // ===== BOOTSTRAP & EVENTS =====
 document.addEventListener('DOMContentLoaded', () => {
+ applySavedTripOverrides();
  load();
  applyTheme(E.theme || 'washi');
+ if (!readLocalTripOverrides()) {
+  idbLoadTripOverrides().then(ov => {
+   if (ov && isPlainObj(ov.modules) && Object.keys(ov.modules).length) {
+    applySavedTripOverrides(ov);
+    rerenderAllVisibleScreens();
+   }
+  });
+ }
+ if (_syncChannel) {
+  _syncChannel.addEventListener('message', ev => {
+   const d = ev?.data;
+   if (!d || d.sender === _syncTabId) return;
+   if (d.kind === 'overrides') {
+    applySavedTripOverrides();
+    rerenderAllVisibleScreens();
+   } else if (d.kind === 'state') {
+    load();
+    applyTheme(E.theme || 'washi');
+    rerenderAllVisibleScreens();
+   }
+  });
+ }
+ // Native <dialog> modular import preview controls
+ const tidDlg = /** @type {HTMLDialogElement|null} */ ($('trip-import-dialog'));
+ const closeTid = () => {
+  _pendingImportPlan = null;
+  if (!tidDlg) return;
+  if (typeof tidDlg.close === 'function' && tidDlg.open) tidDlg.close();
+  else tidDlg.removeAttribute('open');
+ };
+ if ($('btn-close-tid')) $('btn-close-tid').onclick = closeTid;
+ if ($('btn-tid-cancel')) $('btn-tid-cancel').onclick = closeTid;
+ if (tidDlg) {
+  tidDlg.addEventListener('change', e => {
+   if (e.target instanceof HTMLInputElement && e.target.name === 'tid-mode') {
+    renderTripImportPreviewBody();
+   }
+  });
+  tidDlg.addEventListener('click', e => {
+   if (e.target === tidDlg) closeTid();
+  });
+ }
+ if ($('btn-tid-apply')) {
+  $('btn-tid-apply').onclick = () => {
+   if (!tidDlg) return;
+   const modeEl = /** @type {HTMLInputElement|null} */ (tidDlg.querySelector('input[name="tid-mode"]:checked'));
+   const mode = modeEl?.value === 'replace' ? 'replace' : 'merge';
+   const chosen = [...tidDlg.querySelectorAll('#tid-mod-list input[type="checkbox"]:checked')].map(el => /** @type {HTMLInputElement} */ (el).value);
+   commitTripImport(chosen, mode);
+  };
+ }
+ // WebGL context lost safety fallback for map surface
+ document.addEventListener('webglcontextlost', ev => {
+  const t = ev.target;
+  if (t instanceof Node && $('rt-map-shell')?.contains(t)) {
+   ev.preventDefault();
+   if (activeFullMap && !activeFullMap.isVector) {
+    try { activeFullMap.remove(); } catch (_) {}
+    activeFullMap = null;
+   }
+   showToast('Mapa recarregado em modo leve offline');
+   if (typeof renderMapCanvas === 'function') renderMapCanvas({ skipFit: true });
+  }
+ }, true);
+
  let hasSavedState = false;
  try { hasSavedState = Boolean(localStorage.getItem('j27')); } catch (_) {}
  if (!hasSavedState) { const d0 = getDia(); E.diaV = d0; E.rotDia = d0; } else { E.rotDia = E.diaV; }
 
  // Populate day selects
- const dayOpts = DIAS.map(d => `<option value="${d.dia}">Dia ${d.dia} · ${formatDiaDate(d.dia)} (${esc(d.base)})</option>`).join('');
- $('gdia').innerHTML = dayOpts;
- $('egdia').innerHTML = dayOpts;
+ populateDaySelects();
 
  updateNotifBadge();
  if (!applyHashRoute()) goTo('hoje', false);
@@ -6376,9 +7342,11 @@ document.addEventListener('DOMContentLoaded', () => {
      mediaCount = (await c.keys()).length;
     } catch (_) {}
    }
-   el.innerHTML = `Status: <b>${persisted ? 'Protegido (persistente)' : 'Padrão'}</b> · Uso: <b>${usageTxt}</b> · Fotos em cache: <b>${mediaCount}</b>`;
+   const nextHtml = `Status: <b>${persisted ? 'Protegido (persistente)' : 'Padrão'}</b> · Uso: <b>${usageTxt}</b> · Fotos em cache: <b>${mediaCount}</b>`;
+   if (el.isConnected && el.innerHTML !== nextHtml) el.innerHTML = nextHtml;
   } catch (_) {
-   el.textContent = 'Armazenamento offline ativo neste dispositivo.';
+   const fallbackTxt = 'Armazenamento offline ativo neste dispositivo.';
+   if (el.isConnected && el.textContent !== fallbackTxt) el.textContent = fallbackTxt;
   }
  };
 
@@ -6387,7 +7355,8 @@ document.addEventListener('DOMContentLoaded', () => {
   else document.documentElement.removeAttribute('data-contrast');
   try { localStorage.setItem('j27_sun_contrast', on ? '1' : '0'); } catch (_) {}
   const b = document.getElementById('btn-toggle-sun-contrast');
-  if (b) b.textContent = on ? 'Sol Forte: ATIVO' : 'Modo Sol Forte';
+  const want = on ? 'Sol Forte: ATIVO' : 'Modo Sol Forte';
+  if (b && b.textContent !== want) b.textContent = want;
  };
  try { if (localStorage.getItem('j27_sun_contrast') === '1') applySunContrast(true); } catch (_) {}
 
@@ -6425,21 +7394,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (t.closest('#btn-share-json')) {
-   try {
-    const raw = localStorage.getItem('j27') || '{}';
-    const payload = JSON.stringify({schemaVersion: (typeof TRIP !== 'undefined' && TRIP.schemaVersion) || 62, exportedAt: new Date().toISOString(), state: JSON.parse(raw)}, null, 2);
-    const file = new File([payload], `japao2027-backup-${new Date().toISOString().slice(0, 10)}.json`, {type: 'application/json'});
-    if (navigator.share && navigator.canShare && navigator.canShare({files: [file]})) {
-     await navigator.share({title: 'Backup Japão 2027', text: 'Backup offline Japão 2027 (JSON)', files: [file]});
-     return;
-    }
-    if (navigator.share) {
-     await navigator.share({title: 'Backup Japão 2027', text: payload.slice(0, 3000)});
-     return;
-    }
-    const bExp = document.getElementById('btn-export-json');
-    if (bExp) bExp.click();
-   } catch (_) {}
+   if (typeof exportTripPackageJSON === 'function') {
+    await exportTripPackageJSON({ modules: [...TRIP_MODULE_KEYS], share: true });
+   }
    return;
   }
 
@@ -6465,24 +7422,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
  const dmBody = document.getElementById('dm-body');
  if (dmBody && 'MutationObserver' in window) {
+  let _lastMetaNode = null;
   new MutationObserver(() => {
-   if (document.getElementById('offline-storage-meta')) {
-    refreshOfflineStorageUI();
-    const b = document.getElementById('btn-toggle-sun-contrast');
-    if (b) b.textContent = document.documentElement.getAttribute('data-contrast') === 'high' ? 'Sol Forte: ATIVO' : 'Modo Sol Forte';
-   }
-  }).observe(dmBody, {childList: true, subtree: true});
+   const metaEl = document.getElementById('offline-storage-meta');
+   if (!metaEl) { _lastMetaNode = null; return; }
+   if (metaEl === _lastMetaNode) return;
+   _lastMetaNode = metaEl;
+   refreshOfflineStorageUI();
+   const b = document.getElementById('btn-toggle-sun-contrast');
+   const want = document.documentElement.getAttribute('data-contrast') === 'high' ? 'Sol Forte: ATIVO' : 'Modo Sol Forte';
+   if (b && b.textContent !== want) b.textContent = want;
+  }).observe(dmBody, {childList: true});
  }
 
  const pvImg = document.getElementById('photo-viewer-img');
  if (pvImg) {
   const ptrs = new Map();
-  let scale = 1, tx = 0, ty = 0, lastDist = 0, lastTap = 0, panStart = null;
+  let scale = 1, tx = 0, ty = 0, lastDist = 0, lastTap = 0, panStart = null, swipeStartX = null;
   const applyTransform = () => {
    pvImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
    pvImg.style.touchAction = scale > 1 ? 'none' : 'pan-y';
   };
-  const resetZoom = () => { scale = 1; tx = 0; ty = 0; lastDist = 0; panStart = null; applyTransform(); };
+  const resetZoom = () => { scale = 1; tx = 0; ty = 0; lastDist = 0; panStart = null; swipeStartX = null; applyTransform(); };
+  const stepScopePhoto = dir => {
+   if (!photoViewerCurrentId || !Array.isArray(_photoViewerScopeList) || _photoViewerScopeList.length < 2) return;
+   const idx = _photoViewerScopeList.findIndex(x => x.id === photoViewerCurrentId.id);
+   if (idx < 0) return;
+   const nextIdx = (idx + dir + _photoViewerScopeList.length) % _photoViewerScopeList.length;
+   const found = _photoViewerScopeList[nextIdx];
+   if (!found) return;
+   photoViewerCurrentId = Object.assign({}, photoViewerCurrentId, { id: found.id });
+   const titleEl = document.getElementById('pv-title');
+   if (titleEl) titleEl.textContent = found.label;
+   pvImg.src = found.dataUrl;
+   const isDayScope = /^dia-(\d+)$/.test(photoViewerCurrentId.scope || '');
+   const setBtn = document.getElementById('btn-pv-set-cover');
+   if (setBtn && isDayScope) {
+    const dn = Number(photoViewerCurrentId.scope.slice(4));
+    const isCur = E.dayCovers && E.dayCovers[String(dn)] === found.id;
+    setBtn.textContent = isCur ? `Capa ativa do D${dn} (remover)` : `Usar como capa do D${dn}`;
+   }
+  };
   pvImg.addEventListener('pointerdown', e => {
    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
    try { pvImg.setPointerCapture(e.pointerId); } catch (_) {}
@@ -6496,11 +7476,13 @@ document.addEventListener('DOMContentLoaded', () => {
      return;
     }
     lastTap = now;
-    if (scale > 1) panStart = {x: e.clientX - tx, y: e.clientY - ty};
+    if (scale > 1) { panStart = {x: e.clientX - tx, y: e.clientY - ty}; swipeStartX = null; }
+    else { swipeStartX = e.clientX; }
    } else if (ptrs.size === 2) {
     const [a, b] = [...ptrs.values()];
     lastDist = Math.hypot(a.x - b.x, a.y - b.y);
     panStart = null;
+    swipeStartX = null;
    }
   });
   pvImg.addEventListener('pointermove', e => {
@@ -6521,7 +7503,15 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTransform();
    }
   });
-  const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) lastDist = 0; if (ptrs.size === 0) panStart = null; };
+  const endPtr = e => {
+   if (ptrs.size === 1 && scale === 1 && swipeStartX !== null) {
+    const dx = e.clientX - swipeStartX;
+    if (Math.abs(dx) > 64) stepScopePhoto(dx < 0 ? 1 : -1);
+   }
+   ptrs.delete(e.pointerId);
+   if (ptrs.size < 2) lastDist = 0;
+   if (ptrs.size === 0) { panStart = null; swipeStartX = null; }
+  };
   pvImg.addEventListener('pointerup', endPtr);
   pvImg.addEventListener('pointercancel', endPtr);
   const pvModal = document.getElementById('photo-viewer-modal');
