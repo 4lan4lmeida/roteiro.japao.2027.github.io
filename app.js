@@ -1,5 +1,5 @@
 // @ts-check
-window['__APP_VERSION'] = 'v64';
+window['__APP_VERSION'] = 'v65';
 
 // Orçamento terrestre reconciliado dinamicamente via DIAS (Teto R$ 20.000)
 let routeViewMode = 'day';
@@ -782,14 +782,18 @@ function updateHeader(screenId = activeScreen) {
   hp.disabled = E.diaV <= 1;
   hn.disabled = E.diaV >= 21;
  }
- if (screenId === 'hoje') $('hdr-sub').textContent = `Dia ${String(d.dia).padStart(2, '0')} de ${DIAS.length}`;
+ const dtHdr = rtDate(d.dia);
+ const wdRaw = RT_WD[dtHdr.getDay()] || '';
+ const wdTitle = wdRaw ? wdRaw[0] + wdRaw.slice(1).toLowerCase() : '';
+ const dateCompact = `${wdTitle}, ${dtHdr.getDate()} ${RT_MN_SHORT[dtHdr.getMonth()].toLowerCase()}`;
+ if (screenId === 'hoje') $('hdr-sub').textContent = `Dia ${String(d.dia).padStart(2, '0')} · ${dateCompact}`;
  else if (screenId === 'roteiro') {
   if (routeViewMode === 'map') {
    $('hdr-sub').textContent = mapFilterDia === 'all'
     ? `Mapa · ${getFilteredMapDias().length} dias`
     : `Mapa · Dia ${String(Number(mapFilterDia) || d.dia).padStart(2, '0')}`;
   } else {
-   $('hdr-sub').textContent = `Dia ${String(d.dia).padStart(2, '0')} de ${DIAS.length}${E.cityF !== 'Todos' ? ` · ${E.cityF}` : ''}`;
+   $('hdr-sub').textContent = E.cityF !== 'Todos' ? `Dia ${String(d.dia).padStart(2, '0')} · ${E.cityF}` : `Dia ${String(d.dia).padStart(2, '0')} · ${dateCompact}`;
   }
  } else if (screenId === 'gastos') $('hdr-sub').textContent = `Saldo: ${brl(ORCAMENTO - sumGastos())}`;
  else if (screenId === 'info') $('hdr-sub').textContent = 'SOS, frases e hotéis';
@@ -2847,8 +2851,6 @@ function renderHoje() {
  const jpCity = CITY_JP[d.base] || '日本';
  const platLabel = (d.plataforma || d.base || 'JR').trim();
  const cleanFoco = cleanDayTitle(d.foco);
- const dtObj = rtDate(d.dia);
- const edSubDate = `${RT_WD[dtObj.getDay()]}, ${dtObj.getDate()} ${RT_MN_SHORT[dtObj.getMonth()].toLowerCase()}`;
  const rawHeroSummary = String(d.manter || d.dica || d.transporte || '').split(/[.;]/)[0].trim();
  const heroWords = rawHeroSummary ? rawHeroSummary.split(/\s+/) : [];
  const heroSummary = heroWords.length > 22 ? heroWords.slice(0, 22).join(' ') + '…' : rawHeroSummary;
@@ -2867,9 +2869,7 @@ function renderHoje() {
    <h1 class="ed-hero-title">${esc(cleanFoco)}</h1>
    ${heroSummary ? `<p class="ed-hero-desc">${esc(heroSummary)}${heroSummary.endsWith('…') || heroSummary.endsWith('.') ? '' : '.'}</p>` : ''}
    <div class="ed-hero-meta">
-    <span>Dia ${String(d.dia).padStart(2, '0')}</span>
-    <span class="ed-meta-dot" aria-hidden="true">·</span>
-    <span>${esc(edSubDate)}</span>
+    <span>${esc(d.base)}</span>
     <span class="ed-meta-dot" aria-hidden="true">·</span>
     <span>Ritmo ${esc((RISK_LBL[d.risco] || 'Leve').toLowerCase())}</span>
     <span class="ed-meta-dot" aria-hidden="true">·</span>
@@ -4589,10 +4589,16 @@ function renderGuias() {
   <span>Busca e perguntas</span>
  </button>
  <div class="ut-desktop-grid">
-  <div class="ut-col-side">
+  <section class="ut-block-quick">
    <div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Acesso rápido</h2></div>
    <div class="ed-group">${quickRows}</div>
-   <div class="ed-sec-row"><h2 class="ed-sec-title">Ajustes e arquivo</h2></div>
+  </section>
+  <section class="ut-block-guides">
+   <div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Para consultar</h2></div>
+   <div class="hoje-acc-stack ed-drawer-stack" id="uteis-drawers-stack">${blocks.join('')}</div>
+  </section>
+  <section class="ut-block-settings">
+   <div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Ajustes e arquivo</h2></div>
    <div class="ed-group">
     <button type="button" class="ed-row" data-open-dados="backup">
      <span class="ed-ico-tile">${svgIcon('grid', 'ui-ico-sm')}</span>
@@ -4603,11 +4609,7 @@ function renderGuias() {
      <span class="ed-row-chev">${svgIcon('chevronRight', 'ui-ico-sm')}</span>
     </button>
    </div>
-  </div>
-  <div class="ut-col-main">
-   <div class="ed-sec-row ed-sec-row-first"><h2 class="ed-sec-title">Para consultar</h2></div>
-   <div class="hoje-acc-stack ed-drawer-stack" id="uteis-drawers-stack">${blocks.join('')}</div>
-  </div>
+  </section>
  </div>`;
 
  $('info-guias').innerHTML = h;
