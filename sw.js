@@ -1,5 +1,5 @@
 /* Japão 2027 — Offline-First PWA Service Worker (Android Chrome & iOS Safari) */
-const CACHE_VERSION = 'japao2027-v67';
+const CACHE_VERSION = 'japao2027-v68';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const MEDIA_CACHE = 'japao2027-media-v2';

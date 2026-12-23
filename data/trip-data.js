@@ -8,7 +8,7 @@ const DIAS = [
   "hotel": "Sotetsu Fresa Inn Ginza-Sanchome",
   "hotelEnd": "3-8-4 Ginza, Chuo-ku, Tokyo 104-0061",
   "transporte": "Saída Sorocaba sex 22/10 à noite → GRU → Japão 24/10 · Keisei Narita Skyaccess / Access Express (direto Higashi-Ginza, ~65 min, sem baldeação) ou N'EX trecho único → Tokyo Station + 1 parada Marunouchi",
-  "horarios": "Desembarque previsto 12:00–16:00 JST · Check-in 15:00 · Jantar leve 19:00",
+  "horarios": "Desembarque previsto 12:00–16:00 JST · Trem ~14:30 · Check-in ~15:40 (libera às 15:00) · Jantar leve 19:00",
   "atrHorarios": "Access Express (Higashi-Ginza): ~06:00–22:45 · N'EX (Tokyo Station): 1º ~07:40, último ~21:45",
   "refeicoes": "Café: voo · Almoço: Sukiya (Ginza/Kyobashi) · Jantar: konbini",
   "pagamento": "Hotel: cartão. Konbini: dinheiro. Metrô: Suica.",
@@ -73,7 +73,7 @@ const DIAS = [
    {
     "h": "14:30",
     "a": "Trem Access Express (direto Higashi-Ginza) ou N'EX trecho único → Tokyo/Ginza",
-    "como": "Orçamento de transporte (¥ 4.500): Access Express ¥ 1.420 + carga inicial Suica ¥ 3.000. Para ir direto sem baldeação com a mala, pegue o Keisei Narita Skyaccess / Access Express (aceita Suica) até Higashi-Ginza (~65 min) e saia pela Saída A8 (~2 min a pé). Alternativa: trecho único do N'EX até Tokyo Station (~55 min) + 1 parada Marunouchi até Ginza (Saída A13, ~3 min) ou táxi curto. (Se chegar por Haneda, Keikyu/Asakusa Line vai direto a Higashi-Ginza em ~30 min.)",
+    "como": "Orçamento de transporte (¥ 4.500): Access Express ¥ 1.420 + carga inicial Suica ¥ 3.000. Para ir direto sem baldeação com a mala, pegue o Keisei Narita Skyaccess / Access Express (aceita Suica) até Higashi-Ginza (~65 min) — ATENÇÃO ao painel da plataforma: embarque no trem com destino Haneda Airport ou Nishi-Magome (via Asakusa Line; trens para Keisei-Ueno não param em Higashi-Ginza). Saia pela Saída A8 (~2 min a pé). Alternativa: trecho único do N'EX até Tokyo Station (~55 min) + 1 parada Marunouchi até Ginza (Saída A13, ~3 min) ou táxi curto. (Se chegar por Haneda, Keikyu/Asakusa Line vai direto a Higashi-Ginza em ~30 min.)",
     "mapNome": "Estação Higashi-Ginza (Saída A8)",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Higashi-Ginza+Station+Exit+A8+Tokyo",
     "coords": [
@@ -82,9 +82,9 @@ const DIAS = [
     ]
    },
    {
-    "h": "15:00",
-    "a": "Check-in Sotetsu Fresa Inn Ginza-Sanchome (15:00; antes disso, deixar mala na recepção)",
-    "como": "Caminhe ~2 min da Saída A8 (Higashi-Ginza) ou ~3 min da Saída A13 (Ginza) até 3-8-4 Ginza. Check-in oficial do quarto às 15:00; se chegar antes, a recepção guarda a mala.",
+    "h": "15:40",
+    "a": "Check-in Sotetsu Fresa Inn Ginza-Sanchome (quarto libera às 15:00)",
+    "como": "Caminhe ~2 min da Saída A8 (Higashi-Ginza) ou ~3 min da Saída A13 (Ginza) até 3-8-4 Ginza. Chegada estimada ~15:40 saindo no trem das 14:30 (se pousar mais cedo e chegar antes das 15:00, a recepção guarda a mala).",
     "mapNome": "Sotetsu Fresa Inn Ginza-Sanchome",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Ginza-Sanchome+3-8-4+Ginza+Tokyo",
     "coords": [
@@ -153,7 +153,7 @@ const DIAS = [
     "url": "https://www.google.com/maps/search/?api=1&query=7-Eleven+Ginza+3-chome+Tokyo"
    }
   ],
-  "rotaGuia": "Pouso típico entre 12:00 e 16:00 JST (não ancore reservas antes das 16:00). Faça imigração no guichê humano, retire Welcome Suica (¥ 0 depósito) e siga de Access Express (¥ 1.420) direto a Higashi-Ginza."
+  "rotaGuia": "Pouso típico entre 12:00 e 16:00 JST (não ancore reservas antes das 16:00). Faça imigração no guichê humano, retire Welcome Suica (¥ 0 depósito) e embarque no Access Express com destino Haneda Airport ou Nishi-Magome (¥ 1.420) direto a Higashi-Ginza."
  },
  {
   "dia": 2,
@@ -1090,7 +1090,7 @@ const DIAS = [
   "hotel": "Sotetsu Fresa Inn Ginza-Sanchome",
   "hotelEnd": "3-8-4 Ginza, Chuo-ku, Tokyo 104-0061",
   "transporte": "Metrô Marunouchi (Ginza → Shinjuku, ~16 min) + envio Takkyubin para Quioto (Sotetsu Fresa Inn Kyoto-Shijo Karasuma)",
-  "horarios": "Lavanderia 08:30 · Takkyubin 10:30 · Sakazen 11:00–20:00",
+  "horarios": "Lavanderia 08:30 · Sakazen 11:00 · Retorno + Takkyubin 17:30 · Jantar 19:00",
   "atrHorarios": "Sakazen Shinjuku: 11:00–20:00",
   "refeicoes": "Café: konbini / padaria local (hotéis sem café incluso) · Almoço: Shinjuku · Jantar: livre",
   "pagamento": "Cartão (devolução de imposto após confirmação alfandegária na saída; processo e pagamento conforme a loja) + dinheiro.",
@@ -1098,11 +1098,11 @@ const DIAS = [
   "planoB": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): Dia mais limpo → Kawaguchiko + Chureito Pagoda; Dia bom/parcialmente nublado (evitar sáb se possível) → Hakone; Dia nublado → Kamakura; Dia chuvoso → Respiro + Lavanderia + Sakazen (3L–5L). Use este dia no dia mais chuvoso entre D6–D9. Independentemente da ordem escolhida no bloco D6–D9, despache a mala Takkyubin para Quioto até a manhã do D9 (01/11, confirmando entrega em 24h) — se enviar entre D6 e D8, peça entrega agendada ('otodoke kiboubi' / お届け希望日) para 02/11/2027.",
   "cortar": "Qualquer compromisso cansativo.",
   "manter": "Lavar roupas da semana 1 (coin laundry), Sakazen Shinjuku (3L–5L) e despacho da mala grande via Takkyubin para Quioto com entrega agendada (otodoke kiboubi) para 02/11/2027 (D10).",
-  "dica": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): Dia mais limpo → Kawaguchiko + Chureito Pagoda; Dia bom/parcialmente nublado (evitar sáb se possível) → Hakone; Dia nublado → Kamakura; Dia chuvoso → Respiro + Lavanderia + Sakazen (3L–5L). Ordem sem zigue-zague: faça a lavanderia (~¥ 500–800) às 08:30 e despache a mala grande via Takkyubin (~¥ 2.500) na recepção do Sotetsu Fresa Inn Ginza às 10:30 ANTES de sair para Shinjuku — peça data de entrega agendada ('otodoke kiboubi' / お届け希望日) para 02/11/2027 (D10). A Sakazen Shinjuku abre às 11:00 (Marunouchi direto de Ginza, ~16 min); malas baratas também na Ginza Karen ou Don Quijote. Regra Tax-Free (01/11/2026+): mínimo ¥ 5.000 (sem imposto) por loja/dia, recibo único, sem saco lacrado; concentre compras em conta global com saldo em JPY (ex.: Wise) para evitar dupla conversão no estorno pós-KIX. Alerta Halloween (dom 31/10): evite Shibuya à noite.",
+  "dica": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): Dia mais limpo → Kawaguchiko + Chureito Pagoda; Dia bom/parcialmente nublado (evitar sáb se possível) → Hakone; Dia nublado → Kamakura; Dia chuvoso → Respiro + Lavanderia + Sakazen (3L–5L). Ordem sem carregar sacolas no Shinkansen: faça a lavanderia (~¥ 500–800) às 08:30, vá à Sakazen Shinjuku às 11:00 (Marunouchi direto de Ginza, ~16 min), volte ao hotel em Ginza às 17:30 para colocar as roupas 3L–5L compradas dentro da mala grande e entregue na recepção para envio Yamato Takkyubin (~¥ 2.500) com entrega agendada ('otodoke kiboubi' / お届け希望日) para 02/11/2027 (D10) — a coleta sai na manhã do D9 sem conflitar com o ônibus das 06:45. Regra Tax-Free (01/11/2026+): mínimo ¥ 5.000 (sem imposto) por loja/dia, recibo único, sem saco lacrado; concentre compras em conta global com saldo em JPY (ex.: Wise) para evitar dupla conversão no estorno pós-KIX. Alerta Halloween (dom 31/10): evite Shibuya à noite.",
   "notaExcel": "Despachar mala grande para Quioto via Takkyubin.",
   "koyo": null,
   "food": 4000,
-  "transp": 3000,
+  "transp": 3700,
   "ingressos": 0,
   "hotelYen": 10000,
   "compras": 42000,
@@ -1122,17 +1122,6 @@ const DIAS = [
     "h": "08:30",
     "a": "Lavanderia (coin laundry ~¥ 500–800) — ciclo 1",
     "como": "Coloque as roupas da semana 1 na máquina de lavar+secar do hotel (Sotetsu Fresa Inn Ginza) logo cedo (~2h de ciclo) enquanto toma café em konbini/padaria próxima.",
-    "mapNome": "Sotetsu Fresa Inn Ginza-Sanchome",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Ginza-Sanchome+3-8-4+Ginza+Tokyo",
-    "coords": [
-     35.6725,
-     139.7681
-    ]
-   },
-   {
-    "h": "10:30",
-    "a": "Despachar mala grande via Takkyubin → Quioto (~¥ 2.500) ANTES de sair",
-    "como": "Feche a mala grande com roupas limpas e compras da semana 1 (deixe mochila com troca para 2 noites) e entregue na recepção do hotel em Ginza para envio Yamato Takkyubin ao Sotetsu Fresa Inn Kyoto-Shijo Karasuma. Peça entrega agendada ('otodoke kiboubi' / お届け希望日) para 02/11/2027 (D10) — despachar agora elimina o zigue-zague e garante a coleta antes do D9.",
     "mapNome": "Sotetsu Fresa Inn Ginza-Sanchome",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Ginza-Sanchome+3-8-4+Ginza+Tokyo",
     "coords": [
@@ -1171,6 +1160,17 @@ const DIAS = [
     "coords": [
      35.7092,
      139.6657
+    ]
+   },
+   {
+    "h": "17:30",
+    "a": "Retorno ao hotel + despachar mala grande via Takkyubin → Quioto (~¥ 2.500)",
+    "como": "Volte ao Sotetsu Fresa Inn Ginza, acomode as compras da Sakazen (3L–5L) e roupas limpas dentro da mala grande (deixe na mochila troca para 2 noites) e entregue na recepção para envio Yamato Takkyubin ao Sotetsu Fresa Inn Kyoto-Shijo Karasuma com entrega agendada ('otodoke kiboubi' / お届け希望日) para 02/11/2027 (D10). A coleta ocorre na manhã do D9, sem conflitar com a saída às 06:45.",
+    "mapNome": "Sotetsu Fresa Inn Ginza-Sanchome",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Ginza-Sanchome+3-8-4+Ginza+Tokyo",
+    "coords": [
+     35.6725,
+     139.7681
     ]
    },
    {
@@ -1264,7 +1264,7 @@ const DIAS = [
     "url": "https://www.google.com/maps/search/?api=1&query=Midori+Sushi+Nihonbashi+Tokyo"
    }
   ],
-  "rotaGuia": "Despache a mala via Takkyubin na recepção em Ginza às 10:30 ANTES de ir a Shinjuku (pedindo entrega agendada 'otodoke kiboubi' para 02/11/2027) para eliminar qualquer zigue-zague."
+  "rotaGuia": "Faça primeiro as compras na Sakazen Shinjuku (11:00), volte ao hotel em Ginza às 17:30 para acomodar as roupas 3L–5L na mala grande e despache o Takkyubin na recepção à noite (entrega agendada 'otodoke kiboubi' para 02/11/2027), indo livre para o jantar."
  },
  {
   "dia": 9,
@@ -1280,10 +1280,10 @@ const DIAS = [
   "refeicoes": "Café: konbini · Almoço: Houtou Fudou (unidade Estação Kawaguchiko) · Jantar: Ginza / Tokyo Station",
   "pagamento": "Ônibus: reserva antecipada/cartão. Comércio local: dinheiro/IC.",
   "passes": "Trecho avulso de ônibus highway.",
-  "planoB": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): Dia mais limpo → Kawaguchiko + Chureito Pagoda; Dia bom/parcialmente nublado (evitar sáb se possível) → Hakone; Dia nublado → Kamakura; Dia chuvoso → Respiro + Lavanderia + Sakazen (3L–5L). Se Fuji fechar: margem do Lago Kawaguchiko + café/Houtou e retorno antecipado.",
+  "planoB": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): Dia mais limpo de semana (evitar sáb D7 pelo trânsito na Chuo Expressway na volta) → Kawaguchiko + Chureito Pagoda; Dia bom/parcialmente nublado → Hakone; Dia nublado → Kamakura; Dia chuvoso → Respiro + Lavanderia + Sakazen (3L–5L). Se o Highway Bus das 06:45 estiver esgotado 48h antes: usar plano B de trem (JR Chuo Line de Shinjuku até Otsuki + Fujikyu Railway direto para Shimoyoshida/Kawaguchiko, ~2h15–2h30). Se Fuji fechar: margem do Lago Kawaguchiko + Houtou e retorno antecipado.",
   "cortar": "Extras distantes se houver neblina.",
   "manter": "Lago Kawaguchiko, Chureito Pagoda e retorno no fim da tarde.",
-  "dica": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): Dia mais limpo → Kawaguchiko + Chureito Pagoda; Dia bom/parcialmente nublado (evitar sáb se possível) → Hakone; Dia nublado → Kamakura; Dia chuvoso → Respiro + Lavanderia + Sakazen (3L–5L). Flexibilidade do ônibus: reserve o Highway Bus com política de remarcação ou compre apenas 2–3 dias antes (fora de fim de semana, após confirmar céu limpo 48h antes). Se D9 for o dia de Kawaguchiko (saída 06:45), despache o Takkyubin até o D8 (sair às 06:45 no D9 arrisca perder o horário de coleta 24h)! Saindo de Ginza, embarque no terminal de ônibus da Tokyo Station Yaesu South Exit (~12 min a pé ou 1 parada Marunouchi de Ginza; alternativa: Busta Shinjuku) no horário reservado. Para o Chureito Pagoda, desça na estação Shimoyoshida da linha Fujikyu e suba cedo para evitar fila no mirante. Confirme o ônibus de retorno antes das 16:45 (pôr do sol). Segunda-feira (01/11) evita o pico de sábado. Leve power bank carregado na mochila. Evento opcional ¥ 0: Tori-no-Ichi (previsão 02/11/2027, começa à 00:00 na virada de 01/11 → 02/11 no Otori Shrine em Asakusa ou Hanazono Shrine em Shinjuku — confirmar data oficial em 2027). Também ocorre o Meiji Jingu Autumn Grand Festival (01–03/11, cerimônias gratuitas às 10:00).",
+  "dica": "Bloco flutuante D6–D9 (29/10–01/11 · decidir pela previsão 48h antes): priorize dia de semana limpo (sex D6 ou seg D9; evite sábado D7 pelo trânsito pesado de retorno na Chuo Expressway, que pode estender a volta para 3h+). Flexibilidade do transporte: reserve o Highway Bus com política de remarcação ou compre 2–3 dias antes após confirmar céu limpo; se os horários da manhã (06:45–08:00) já estiverem esgotados, acione o plano B de trem (JR Chuo Line de Shinjuku → Otsuki + Fujikyu Railway → Shimoyoshida/Kawaguchiko, aceita Suica). Despache o Takkyubin na noite do D8 (após a Sakazen) para não depender de entrega na recepção às 06:45. Saindo de Ginza, embarque no terminal da Tokyo Station Yaesu South Exit (~12 min a pé ou 1 parada Marunouchi; alternativa: Busta Shinjuku). Para o Chureito Pagoda, desça em Shimoyoshida (Fujikyu) cedo. Confirme o retorno antes das 16:45 (pôr do sol). Evento opcional ¥ 0: Tori-no-Ichi (previsão 02/11/2027, começa à 00:00 de 01/11 → 02/11 no Otori Shrine em Asakusa ou Hanazono Shrine em Shinjuku — confirmar 2027) e Meiji Jingu Autumn Grand Festival (01–03/11).",
   "notaExcel": null,
   "koyo": "Início da folhagem nas encostas ao redor do Lago Kawaguchiko.",
   "food": 4500,
@@ -1406,7 +1406,7 @@ const DIAS = [
     "url": ""
    }
   ],
-  "rotaGuia": "Aloque Kawaguchiko no dia de céu mais limpo do bloco flutuante D6–D9 (previsão 48h antes), comprando ônibus com remarcação ou 2–3 dias antes (fora de fim de semana), e garanta envio do Takkyubin até a manhã do D9 (24h). Reserve ida e volta do ônibus expresso saindo da Tokyo Station Yaesu South Exit (ou Busta Shinjuku) e confira os horários de retorno. Na estação Kawaguchiko, confirme a partida do ônibus antes de iniciar a trilha de Chureito."
+  "rotaGuia": "Aloque Kawaguchiko no dia de semana de céu mais limpo do bloco D6–D9 (evite sábado D7 pelo trânsito na volta). Se o Highway Bus das 06:45 esgotar 48h antes, vá de trem (JR Chuo até Otsuki + Fujikyu Railway direto a Shimoyoshida/Kawaguchiko). Garanta o despacho do Takkyubin na noite anterior (D8)."
  },
  {
   "dia": 10,
@@ -1429,9 +1429,9 @@ const DIAS = [
   "notaExcel": "Base 2: Sotetsu Fresa Inn Kyoto-Shijo Karasuma (6 noites).",
   "koyo": null,
   "food": 4500,
-  "transp": 13500,
+  "transp": 14100,
   "ingressos": 4800,
-  "hotelYen": 9000,
+  "hotelYen": 9400,
   "compras": 0,
   "dinheiro": 3000,
   "reservas": [
@@ -1510,8 +1510,8 @@ const DIAS = [
    },
    {
     "h": "18:15",
-    "a": "Pôr do sol e lanternas em Gion / Shirakawa / Pontocho",
-    "como": "Saindo do hotel já sem bagagem, caminhe direto ao eixo Gion / Hanamikoji / canal Shirakawa e Pontocho para ver as lanternas tradicionais acesas no início da noite.",
+    "a": "Caminhada noturna e lanternas em Gion / Shirakawa / Pontocho",
+    "como": "Saindo do hotel já sem bagagem, caminhe direto ao eixo Gion / Hanamikoji / canal Shirakawa e Pontocho (em 02/11 o pôr do sol ocorre ~17:03, então você já pega as ruas tradicionais totalmente iluminadas pelas lanternas noturnas).",
     "mapNome": "Gion Shirakawa",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gion+Shirakawa+Kyoto",
     "coords": [
@@ -1615,7 +1615,7 @@ const DIAS = [
   "food": 4500,
   "transp": 500,
   "ingressos": 1000,
-  "hotelYen": 9000,
+  "hotelYen": 9400,
   "compras": 0,
   "dinheiro": 3500,
   "reservas": [],
@@ -1759,7 +1759,7 @@ const DIAS = [
   "food": 4000,
   "transp": 1500,
   "ingressos": 500,
-  "hotelYen": 9000,
+  "hotelYen": 9400,
   "compras": 0,
   "dinheiro": 2500,
   "reservas": [],
@@ -1885,7 +1885,7 @@ const DIAS = [
   "food": 4500,
   "transp": 3500,
   "ingressos": 1100,
-  "hotelYen": 9000,
+  "hotelYen": 9400,
   "compras": 0,
   "dinheiro": 3500,
   "reservas": [],
@@ -2027,13 +2027,13 @@ const DIAS = [
   "planoB": "Parque dos cervos + Todai-ji.",
   "cortar": "Templos extras.",
   "manter": "Parque dos cervos e Todai-ji.",
-  "dica": "Sábado (06/11): embarque às 08:30 na Kintetsu Nara Line (Express ~45 min, aceita Suica) na Kyoto Station — a estação Kintetsu-Nara deixa você a apenas ~5 min a pé do Parque dos Cervos, Todai-ji (¥ 800) e Nakatanidou (mochi fresco na Sanjo-dori). Horário-alvo de retorno a Quioto: 16:00 (escurece ~16:45).",
+  "dica": "Sábado (06/11): embarque às 08:30 na Kintetsu Nara Line (Express ~45 min, aceita Suica) na Kyoto Station — a estação Kintetsu-Nara deixa você a ~5 min a pé do Parque dos Cervos. Ordem sem zigue-zague (economiza ~3 km): faça Todai-ji (09:30, ¥ 800) → siga pela trilha interna do parque direto para Kasuga Taisha (11:30) → desça para a Sanjo-dori para almoço + Nakatanidou (13:30) → volte a pé para a estação Kintetsu-Nara (horário-alvo 15:45–16:00; escurece ~16:45).",
   "notaExcel": null,
   "koyo": "Meio do pico em Nara.",
   "food": 4500,
   "transp": 2000,
   "ingressos": 800,
-  "hotelYen": 9000,
+  "hotelYen": 9400,
   "compras": 0,
   "dinheiro": 4000,
   "reservas": [],
@@ -2052,7 +2052,7 @@ const DIAS = [
    {
     "h": "08:30",
     "a": "Kintetsu Nara Line (Express) Quioto → Kintetsu-Nara (~45 min)",
-    "como": "Na Kyoto Station, siga as placas da Kintetsu Railway e pegue a Kintetsu Nara Line (Express ~45 min, aceita Suica direto na catraca, sem precisar de bilhete Limited Express). A estação Kintetsu-Nara deixa você a apenas ~5 min a pé do Parque de Nara e do Nakatanidou!",
+    "como": "Na Kyoto Station, siga as placas da Kintetsu Railway e pegue a Kintetsu Nara Line (Express ~45 min, aceita Suica direto na catraca, sem precisar de bilhete Limited Express). A estação Kintetsu-Nara deixa você a apenas ~5 min a pé do Parque de Nara e da Sanjo-dori.",
     "mapNome": "Estação Kintetsu-Nara",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kintetsu-Nara+Station+Nara",
     "coords": [
@@ -2063,7 +2063,7 @@ const DIAS = [
    {
     "h": "09:30",
     "a": "Parque dos Cervos + Todai-ji (Grande Buda)",
-    "como": "Saindo da estação Kintetsu-Nara, caminhe ~20 min (1,5 km) pelo Parque dos Cervos até o Todai-ji (horário de novembro: 08:00–17:00; ingresso ¥ 800 em dinheiro). Compre biscoitos shika-senbei (¥ 200) se quiser interagir, mas esconda mapas e sacolas de papel!",
+    "como": "Saindo da estação Kintetsu-Nara, caminhe ~20 min (1,5 km) pelo Parque dos Cervos até o Todai-ji (horário de novembro: 08:00–17:00; ingresso ¥ 800 em dinheiro). Compre biscoitos shika-senbei (¥ 200) se quiser interagir, mas esconda mapas e sacolas de papel.",
     "mapNome": "Todai-ji",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Todai-ji+Nara",
     "coords": [
@@ -2072,20 +2072,9 @@ const DIAS = [
     ]
    },
    {
-    "h": "12:30",
-    "a": "Nakatanidou (mochi batido na hora) + almoço na Sanjo-dori",
-    "como": "Na rua comercial Sanjo-dori, prove o yomogi mochi fresco do Nakatanidou (~¥ 200/un em dinheiro (referência)) e almoce nos restaurantes da avenida.",
-    "mapNome": "Nakatanidou (Mochi Nara)",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nakatanidou+Nara",
-    "coords": [
-     34.6821,
-     135.8295
-    ]
-   },
-   {
-    "h": "14:00",
-    "a": "Santuário Kasuga Taisha",
-    "como": "Caminhe ~15–20 min pelo bosque do parque até o Kasuga Taisha (em nov: 07:00–17:00; área paga fecha 16:00, ¥ 700; área externa grátis), famoso pelas lanternas de pedra e bronze.",
+    "h": "11:30",
+    "a": "Trilha interna do parque → Santuário Kasuga Taisha (sem zigue-zague)",
+    "como": "Do Todai-ji, siga direto pela trilha arborizada ao sul (~15–20 min a pé, passando perto do Nigatsu-do/floresta) até o Kasuga Taisha (em nov: 07:00–17:00; área paga fecha 16:00, ¥ 700; área externa com lanternas grátis). Evita ir e voltar duas vezes pela Sanjo-dori.",
     "mapNome": "Kasuga Taisha",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kasuga+Taisha+Nara",
     "coords": [
@@ -2094,9 +2083,20 @@ const DIAS = [
     ]
    },
    {
-    "h": "16:00",
+    "h": "13:30",
+    "a": "Descida para Sanjo-dori: Almoço + Nakatanidou (mochi batido na hora)",
+    "como": "Desça pelo caminho de lanternas rumo à rua comercial Sanjo-dori (~20 min a pé). Almoce nos restaurantes da avenida (já após o pico das 12:30) e prove o yomogi mochi fresco do Nakatanidou (~¥ 200/un em dinheiro).",
+    "mapNome": "Nakatanidou (Mochi Nara)",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nakatanidou+Nara",
+    "coords": [
+     34.6821,
+     135.8295
+    ]
+   },
+   {
+    "h": "15:45",
     "a": "Retorno Kintetsu-Nara → Quioto (horário-alvo: 16:00)",
-    "como": "Volte à estação Kintetsu-Nara com margem e embarque no próximo Express para Kyoto Station (horário-alvo 16:00; referência de planejamento, confirmar painel na estação).",
+    "como": "Do Nakatanidou até a estação Kintetsu-Nara são apenas ~5 min a pé. Embarque no próximo Express para Kyoto Station (horário-alvo 16:00; confirmar painel na estação).",
     "mapNome": "Estação Kintetsu-Nara",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kintetsu-Nara+Station+Nara",
     "coords": [
@@ -2156,7 +2156,7 @@ const DIAS = [
     "url": "https://www.google.com/maps/search/?api=1&query=Katsukura+Tonkatsu+Kyoto"
    }
   ],
-  "rotaGuia": "Use a Kintetsu Nara Line (Express, aceita Suica) de Kyoto Station até Kintetsu-Nara (a ~5 min a pé do Parque e Nakatanidou). Mire o retorno às 16:00 e confirme o trem no próprio dia."
+  "rotaGuia": "Use a Kintetsu Nara Line (Express, aceita Suica) até Kintetsu-Nara. Faça o circuito contínuo sem voltar pelo mesmo caminho: Todai-ji → trilha interna até Kasuga Taisha → descida pela Sanjo-dori (almoço + Nakatanidou) → retorno na estação às ~15:45–16:00."
  },
  {
   "dia": 15,
@@ -2173,15 +2173,15 @@ const DIAS = [
   "pagamento": "Mix (dinheiro e IC card).",
   "passes": "IC card.",
   "planoB": "Se chuva forte à tarde: manter lavanderia + Takkyubin e trocar Kiyomizu-dera por cafés/galerias perto de Shijo.",
-  "cortar": "Subida a Kiyomizu-dera se houver cansaço ou chuva forte.",
-  "manter": "Lavar roupas (ciclo 2), despachar a mala grande para o Sotetsu Fresa Inn Osaka-Namba, Palácio Imperial + Kiyomizu-dera/Higashiyama e iluminação noturna no Kodai-ji (¥ 800).",
+  "cortar": "Palácio Imperial (se atrasar na lavanderia/almoço) ou subida a Kiyomizu-dera se houver chuva forte.",
+  "manter": "Lavar roupas (ciclo 2), despachar a mala grande para o Sotetsu Fresa Inn Osaka-Namba, Kiyomizu-dera/Higashiyama às 14:00 e iluminação noturna no Kodai-ji (¥ 800).",
   "dica": "Lavanderia (~¥ 500–800) + Takkyubin (~¥ 2.500) pela manhã para o Sotetsu Fresa Inn Osaka-Namba (confirmar recebimento por e-mail). À tarde, após o almoço e caminhada leve no Palácio Imperial de Quioto (grátis, fecha às 16:00), siga de táxi (~15 min) até a base do Kiyomizu-dera (¥ 500) às ~14:00 (evitando o pior pico de domingo às 15:30) e desça pelas ladeiras históricas de Sannenzaka, Ninenzaka e Higashiyama até Gion ao entardecer (~16:45). Encaixe perfeito no fim da tarde: descendo de Kiyomizu-dera/Sannenzaka/Ninenzaka rumo a Gion, entre no Templo Kodai-ji às ~17:30 para a iluminação especial de outono com o reflexo espelhado no lago Garyo-ike (ref. 2026: 23/10–13/12, 17:00–22:00, última entrada 21:30, ¥ 800 — confirmar datas oficiais 2027 perto da viagem; Kiyomizu-dera e Eikando só iluminam após 20/11).",
   "notaExcel": "Despachar mala grande de Quioto para Osaka via Takkyubin.",
   "koyo": "Folhagens na varanda do Kiyomizu-dera + reflexo espelhado iluminado no lago Garyo-ike do Kodai-ji (ref. 2026: 23/10–13/12; Kiyomizu-dera e Eikando só iluminam pós-20/11).",
   "food": 4000,
-  "transp": 3500,
+  "transp": 4200,
   "ingressos": 1300,
-  "hotelYen": 9000,
+  "hotelYen": 9400,
   "compras": 0,
   "dinheiro": 2500,
   "reservas": [
@@ -2219,8 +2219,8 @@ const DIAS = [
    },
    {
     "h": "12:30",
-    "a": "Almoço cedo (11:30) + Palácio Imperial de Quioto (grátis · 12:30)",
-    "como": "Almoce cedo às 11:30 perto de Karasuma e pegue o Metrô Karasuma Line de Shijo até Marutamachi (~5 min) para caminhar nos jardins do Palácio Imperial (09:00–16:00, última entrada 15:20, aberto aos domingos).",
+    "a": "Almoço cedo (11:30) + Palácio Imperial de Quioto (opcional · grátis)",
+    "como": "Almoce cedo às 11:30 perto de Karasuma. O Palácio Imperial (Metrô Karasuma até Marutamachi ~5 min; 09:00–16:00, últ. 15:20, aberto aos domingos) é OPCIONAL: entre apenas se já estiver no portão até 12:30 (o circuito de sentido único leva ~45–60 min). Se atrasar, corte o Palácio para não perder o horário das 14:00 no Kiyomizu-dera.",
     "mapNome": "Palácio Imperial de Quioto (Grátis)",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kyoto+Imperial+Palace",
     "coords": [
@@ -2342,7 +2342,7 @@ const DIAS = [
   "food": 4000,
   "transp": 17500,
   "ingressos": 0,
-  "hotelYen": 8500,
+  "hotelYen": 8700,
   "compras": 0,
   "dinheiro": 2500,
   "reservas": [
@@ -2473,14 +2473,14 @@ const DIAS = [
   "passes": "IC card + Area Timed Entry Ticket gratuito no app USJ (se necessário).",
   "planoB": "Se alguma fila Single Rider fechar temporariamente por lotação, alternar para Space Fantasy ou shows.",
   "cortar": "CityWalk longo após o parque.",
-  "manter": "Chegar 1h–1h30 antes da abertura (06:45–07:45), correr direto ao Super Nintendo World na 1ª leva (ou pegar Area Timed Entry Ticket no app) e usar fila Single Rider nas 8 atrações elegíveis + Compeed.",
-  "dica": "Estratégia USJ para 2 adultos sem gastar fortuna em Express Pass (3ª feira 09/11, dia de semana comum): chegue 1h a 1h30 antes da abertura oficial (06:45–07:45; portões costumam abrir 30 a 60 min antes) com os ingressos cadastrados no app oficial da USJ. Ao passar a catraca às 08:00, caminhe rápido direto para o Super Nintendo World antes do controle de acesso ativar (se já estiver ativo, pegue o Area Timed Entry Ticket gratuito no app na mesma hora). Lista completa das 8 atrações com Single Rider na USJ: 1) Mine Cart Madness (Donkey Kong Country), 2) Mario Kart: Koopa's Challenge, 3) Harry Potter and the Forbidden Journey, 4) The Flying Dinosaur, 5) Hollywood Dream – The Ride (apenas versão para frente; Backdrop de costas não tem), 6) Space Fantasy – The Ride, 7) Despicable Me: Minion Mayhem e 8) JAWS. (Nota: em dias muito cheios ou perto do fechamento, funcionários podem fechar temporariamente a fila Single Rider se atingir o limite. Express Pass só compensa em fim de semana, feriado ou alta temporada — e deve incluir Nintendo World ou Donkey Kong no nome.) Bateria: ative o Modo de Baixo Consumo e leve o power bank (10k–20k mAh) carregado na mochila de mão. Regra importante de almoço: NÃO há reentrada no Super Nintendo World após sair. Para comer no Kinopio's Cafe, pegue o QR assim que entrar às 08:15 e almoce cedo (~10:30) antes de sair — ou almoce no Three Broomsticks (Harry Potter) às 12:00.",
+  "manter": "Chegar 1h–1h30 antes da abertura (06:45–07:45), ir direto para fila Standby de Mine Cart Madness (Donkey Kong) no Rope Drop das 08:00 e usar Single Rider nas demais atrações elegíveis + Compeed.",
+  "dica": "Estratégia USJ para 2 adultos sem Express Pass (3ª feira 09/11, dia de semana comum): chegue 1h a 1h30 antes da abertura oficial (06:45–07:45; portões costumam abrir 30 a 60 min antes) com os ingressos cadastrados no app oficial da USJ. Ao passar a catraca às 08:00, vá rápido ao Super Nintendo World antes do controle ativar (se já ativo, pegue o Area Timed Entry Ticket gratuito no app). Ajuste crítico em Donkey Kong: como os carrinhos de Mine Cart Madness têm layout 2×2 (4 lugares), sobram poucos assentos avulsos e a fila Single Rider costuma andar quase igual à comum ou fechar cedo — faça Mine Cart Madness na fila STANDBY logo no Rope Drop (08:00) e use Single Rider em Mario Kart e no restante do parque! Lista completa das 9 atrações com Single Rider na USJ: 1) Mine Cart Madness, 2) Mario Kart: Koopa's Challenge, 3) Harry Potter and the Forbidden Journey, 4) The Flying Dinosaur, 5) Jurassic Park – The Ride, 6) Hollywood Dream – The Ride (só para frente; Backdrop não tem), 7) Space Fantasy – The Ride, 8) Despicable Me: Minion Mayhem e 9) JAWS. Bateria: Modo de Baixo Consumo + power bank (10k–20k mAh). Regra de almoço: NÃO há reentrada no Super Nintendo World; só almoce no Kinopio's Cafe se o QR das 08:15 liberar janela antes das 11:00 — caso contrário, pule e almoce no Three Broomsticks (12:00) para não ficar preso na área.",
   "notaExcel": null,
   "koyo": null,
   "food": 5000,
   "transp": 500,
   "ingressos": 10900,
-  "hotelYen": 8500,
+  "hotelYen": 8700,
   "compras": 0,
   "dinheiro": 4000,
   "reservas": [
@@ -2529,8 +2529,8 @@ const DIAS = [
    },
    {
     "h": "08:15",
-    "a": "Donkey Kong + Mario Kart via Single Rider + Almoço antecipado no Kinopio's Cafe (~10:30)",
-    "como": "Dentro do Super Nintendo World, pegue logo às 08:15 o QR de horário do Kinopio's Cafe se quiser comer lá (NÃO há reentrada na área após sair!). Faça Mine Cart Madness (Donkey Kong) e Mario Kart: Koopa's Challenge via Single Rider e almoce cedo (~10:30) antes de sair da área.",
+    "a": "Donkey Kong (Standby no Rope Drop) + Mario Kart (Single Rider) + Kinopio's Cafe (se QR < 11:00)",
+    "como": "Dentro do Super Nintendo World: 1) pegue o QR do Kinopio's Cafe na entrada (só almoce lá se o horário liberado for antes das 11:00 — não há reentrada na área após sair); 2) vá direto à fila STANDBY de Mine Cart Madness (carrinhos 2×2 deixam o Single Rider lento ou fechado em picos); 3) na saída, faça Mario Kart: Koopa's Challenge via Single Rider.",
     "mapNome": "Donkey Kong Country (USJ)",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Donkey+Kong+Country+Universal+Studios+Japan",
     "coords": [
@@ -2645,9 +2645,9 @@ const DIAS = [
   "notaExcel": null,
   "koyo": null,
   "food": 4000,
-  "transp": 600,
+  "transp": 1300,
   "ingressos": 0,
-  "hotelYen": 8500,
+  "hotelYen": 8700,
   "compras": 12000,
   "dinheiro": 2500,
   "reservas": [],
@@ -2797,7 +2797,7 @@ const DIAS = [
   "food": 4500,
   "transp": 1000,
   "ingressos": 600,
-  "hotelYen": 8500,
+  "hotelYen": 8700,
   "compras": 0,
   "dinheiro": 4000,
   "reservas": [],
@@ -2960,7 +2960,7 @@ const DIAS = [
   "food": 4500,
   "transp": 1000,
   "ingressos": 2600,
-  "hotelYen": 8500,
+  "hotelYen": 8700,
   "compras": 10000,
   "dinheiro": 3500,
   "reservas": [],
@@ -3329,7 +3329,7 @@ const SAQUE_ESTRATEGIA = {
   {"titulo": "Saque 1 · D1 (Aeroporto Narita / 7-Eleven)", "valor": "¥ 25.000", "detalhe": "Use caixa 7-Bank (7-Eleven) ou Lawson Bank. Taxa fixa ~¥ 110–220 por saque. SEMPRE selecione 'Charge in JPY' (nunca aceitar conversão em BRL/DCC!). Cobre D1–D9 (templos, Houtou Fudou, recarga inicial Welcome Suica físico (¥ 0 depósito))."},
   {"titulo": "Saque 2 · D10 (Quioto · 7-Eleven / JP Bank)", "valor": "¥ 25.000", "detalhe": "Quioto e Nara têm mais templos, mercados (Nishiki) e restaurantes tradicionais que preferem espécie. Faça 1 saque consolidado em vez de vários saques pequenos para evitar taxas repetidas."},
   {"titulo": "Saque 3 (Opcional) · D16 (Osaka)", "valor": "¥ 10.000–15.000", "detalhe": "Só saque se o saldo físico cair abaixo de ¥ 8.000 (meta total: 2× ¥ 25.000 + 1 opcional de ¥ 10.000–15.000 = ¥ 65.000, evitando sobra no D21). Osaka aceita cartão/Suica quase em todo lugar."},
-  {"titulo": "Zeragem D18–D21 (Não sobrar dinheiro nem Suica!)", "valor": "Regra de saída KIX", "detalhe": "ATENÇÃO: Welcome Suica / Suica físico (JR East) NÃO tem reembolso em Osaka/KIX (área JR West)! A partir do D18, recarregue o Suica apenas de ¥ 500 em ¥ 500 (ou use Apple/Google Wallet). Nos D20–D21, gaste todas as moedas/notas e o resto do Suica em konbinis ou no Duty Free de KIX (eles aceitam pagamento misto: entrega toda a espécie/Suica e paga a diferença no cartão!)."}
+  {"titulo": "Zeragem D18–D21 (Não sobrar dinheiro nem Suica!)", "valor": "Regra de saída KIX", "detalhe": "ATENÇÃO: Welcome Suica / Suica físico (JR East) NÃO tem reembolso em Osaka/KIX (área JR West)! A partir do D18, recarregue o Welcome Suica físico apenas de ¥ 500 em ¥ 500 (no iPhone com Apple Wallet, recarregue sob demanda). Nos D20–D21, gaste todas as moedas/notas e o resto do Suica em konbinis ou no Duty Free de KIX (eles aceitam pagamento misto: entrega toda a espécie/Suica e paga a diferença no cartão!)."}
  ]
 };
 
@@ -3353,9 +3353,9 @@ const MALAS_BIG_TALL = {
 
 const TAKKYUBIN_CARDS = [
  {
-  dia: 'D8 (ou até manhã D9)',
+  dia: 'D8 à noite (após Sakazen)',
   rota: 'Tóquio → Quioto',
-  checkin: 'Entrega agendada (Otodoke kiboubi): 02/11/2027 · enviar até manhã de 01/11 (24h)',
+  checkin: 'Entrega agendada (Otodoke kiboubi): 02/11/2027 · deixar na recepção na noite de 31/10 (coleta manhã 01/11)',
   hotel: 'Sotetsu Fresa Inn Kyoto-Shijo Karasuma',
   jp: 'この荷物を次のホテルへ送りたいです（宅急便）\nお届け希望日：2027年11月2日\n\n宛先：相鉄フレッサイン 京都四条烏丸\n〒600-8421 京都府京都市下京区綾小路通烏丸西入童侍者町160\nチェックイン日：2027年11月2日',
   romaji: 'Kono nimotsu o tsugi no hoteru e okuritai desu (Takkyubin) · Otodoke kiboubi: 02/11/2027 · Sotetsu Fresa Inn Kyoto-Shijo Karasuma'
@@ -3374,7 +3374,7 @@ const BAGAGEM_ESTRATEGIA = [
  {"etapa": "Regra de espaço na saída do Brasil", "detalhe": "Sair do Brasil com a mala grande ocupando no máximo 55%–60% do volume (roupas para 6–7 dias em sacos organizadores), reservando ~40% de espaço livre para roupas 3L–5L, tênis 29–30 cm, eletrônicos e lembrancinhas."},
  {"etapa": "Onde comprar malas baratas (se precisar de volume extra)", "detalhe": "Em Tóquio e Osaka, procure Ginza Karen (Asakusa/Nihonbashi), Don Quijote (Dotonbori/Shinjuku), BicCamera e Yodobashi Camera — compras elegíveis a Tax-Free (≥ ¥ 5.000 sem imposto por loja/dia; recibo único; reembolso cai após validação em KIX). Para economizar mais, avalie levar uma mala vazia dentro de outra desde o Brasil."},
  {"etapa": "Lavanderias programadas (3 ciclos)", "detalhe": "Lavar roupa nas coin laundries dos hotéis: Bloco D6–D9 no dia chuvoso (padrão D8, Tóquio), Dia 15 (Quioto) e Dia 18 (Osaka) — ¥ 500 a ¥ 800 por ciclo lavar+secar (referência)."},
- {"etapa": "Bloco D6–D9 (enviar até manhã D9 · Tóquio → Quioto) — Takkyubin 1 (~¥ 2.500)", "detalhe": "Despachar a mala grande na recepção do Sotetsu Fresa Inn Ginza-Sanchome para o Sotetsu Fresa Inn Kyoto-Shijo Karasuma até a manhã do D9 (01/11, confirmando entrega em 24h) — se enviar entre D6 e D8, peça entrega agendada ('otodoke kiboubi') para 02/11/2027 (D10)! Mantenha os bens Tax-Free (com embalagens originais) acessíveis até KIX no D21."},
+ {"etapa": "Dia 8 à noite (após Sakazen · Tóquio → Quioto) — Takkyubin 1 (~¥ 2.500)", "detalhe": "Após voltar das compras na Sakazen (3L–5L), acomodar as roupas novas na mala grande e entregar na recepção do Sotetsu Fresa Inn Ginza-Sanchome na noite do D8 (coleta sai na manhã do D9 sem conflitar com Kawaguchiko 06:45). Pedir entrega agendada ('otodoke kiboubi') para 02/11/2027 (D10) no Sotetsu Fresa Inn Kyoto-Shijo Karasuma e manter embalagens Tax-Free preservadas até KIX."},
  {"etapa": "Dia 15 (Quioto → Osaka) — Takkyubin 2 (~¥ 2.500)", "detalhe": "Após o 2º ciclo de lavanderia, despachar a mala grande para o Sotetsu Fresa Inn Osaka-Namba (confirmar recebimento por e-mail), chegando leve à base de Osaka e ao USJ (D17)."},
  {"etapa": "Dia 19 (Hiroshima + Miyajima)", "detalhe": "Manter a mala grande em Osaka durante o bate-volta com o Kansai-Hiroshima Area Pass (ativado no D16)."},
  {"etapa": "Dias 20 e 21 (Osaka → KIX → Brasil) — Sem Takkyubin (Nankai Rapi:t)", "detalhe": "SEM Takkyubin para KIX: no D21, leve a mala grande direto no trem Nankai Rapi:t (estação Nankai Namba fica a 2 min do hotel, 34–38 min direto até KIX, economiza ¥ 2.500 e mantém os itens Tax-Free acessíveis!). Em KIX, ANTES do check-in: 1) Validação Tax-Free no quiosque/Visit Japan Web (tela verde = liberado; vermelha = inspeção física) → 2) Check-in e despacho. Cota aérea Brasil: US$ 1.000 + até 12L de bebidas."},
@@ -3387,7 +3387,7 @@ const CHECKLIST = [
  {"item": "Apólice do seguro viagem (impressa e offline)", "cat": "Documentos", "pri": "Essencial", "qtd": "1 un", "ico": "shield", "momento": "Dia do embarque (mão/corpo)"},
  {"item": "Comprovantes de voos, 3 hotéis e ingressos/passes", "cat": "Documentos", "pri": "Essencial", "qtd": "Pasta offline", "ico": "doc", "momento": "Dia do embarque (mão/corpo)"},
  {"item": "Cartão internacional principal + reserva", "cat": "Documentos", "pri": "Essencial", "qtd": "2 cartões", "ico": "card", "momento": "Dia do embarque (mão/corpo)"},
- {"item": "Cartão IC configurado (Suica / PASMO no celular)", "cat": "Documentos", "pri": "Essencial", "qtd": "1 un", "ico": "card", "momento": "Dia do embarque (mão/corpo)"},
+ {"item": "Cartão IC: Welcome Suica físico no aeroporto (Android int.) ou Suica no Apple Wallet (iPhone)", "cat": "Documentos", "pri": "Essencial", "qtd": "1 por pessoa", "ico": "card", "momento": "Dia do embarque (mão/corpo)"},
  {"item": "Dinheiro para emergência / saque ATM 7-Bank na chegada", "cat": "Documentos", "pri": "Essencial", "qtd": "Conforme plano", "ico": "cash", "momento": "Dia do embarque (mão/corpo)"},
  {"item": "Camisetas básicas / segunda pele leve (para camadas)", "cat": "Roupas", "pri": "Essencial", "qtd": "6 un", "ico": "bag", "momento": "Mala despachada (antes do voo)"},
  {"item": "Camisas de manga longa ou suéter leve", "cat": "Roupas", "pri": "Essencial", "qtd": "2 un", "ico": "bag", "momento": "Mala despachada (antes do voo)"},
