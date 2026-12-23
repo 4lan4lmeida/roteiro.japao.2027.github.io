@@ -1,5 +1,5 @@
 // @ts-check
-window['__APP_VERSION'] = 'v67';
+window['__APP_VERSION'] = 'v68';
 
 // Orçamento terrestre reconciliado dinamicamente via DIAS (Teto R$ 20.000)
 let routeViewMode = 'day';
@@ -71,7 +71,7 @@ function ensureModule(name) {
  if (_lazyModPromises.has(name)) return _lazyModPromises.get(name);
  const path = LAZY_MODULES[name];
  if (!path) return Promise.reject(new Error('Unknown module: ' + name));
- const ver = encodeURIComponent(String(window['__APP_VERSION'] || 'v67').replace(/^v/, ''));
+ const ver = encodeURIComponent(String(window['__APP_VERSION'] || 'v68').replace(/^v/, ''));
  const p = new Promise((resolve, reject) => {
   const s = document.createElement('script');
   s.src = `${path}?v=${ver}`;
@@ -89,7 +89,7 @@ function prefetchModule(name) {
  const path = LAZY_MODULES[name];
  if (!path) return;
  _prefetchedMods.add(name);
- const ver = encodeURIComponent(String(window['__APP_VERSION'] || 'v67').replace(/^v/, ''));
+ const ver = encodeURIComponent(String(window['__APP_VERSION'] || 'v68').replace(/^v/, ''));
  const lnk = document.createElement('link');
  lnk.rel = 'prefetch';
  lnk.as = 'script';
